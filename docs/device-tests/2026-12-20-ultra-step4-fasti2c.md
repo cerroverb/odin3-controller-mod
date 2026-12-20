@@ -1,0 +1,7 @@
+Step 4 (fast stick read, image fd11ebf9...) on the Ultra, 2026-12-20.
+1. First flash attempt failed ("no answer to the file info") while the test module was loaded with link_baud=1000000; reloaded without link_baud, power_cycle, 3 s, flash: done, 472 reports in 1000 ms at 115200.
+2. Reload with link_baud=1000000: the MCU did not answer the link request this time; link stayed at 115200.
+3. Stick axes at rest read through EVIOCGABS: LX 257, LY 1025, RX 257, RY 1025 (1025 is outside the -1024..1024 range): the 200 kHz bit timing does not read the KTH577X sensors correctly on this device.
+4. Reverted at once to the step 3 image (ad84599e...): flash first try, 474 reports in 1000 ms; with link_baud=1000000 "mcu link at 1000000 baud"; sticks at rest LX -4, LY -212, RX -50, RY 227 (plausible values).
+5. Left running: step 3 image, test module (mcu-update a9a9891 build 7384e0f7) loaded with the usual module.args and link_baud=1000000, without mcu_update; rsinput-motion and odin3-paddles restarted. A reboot brings back the normal driver at 115200 (still works with the step 3 image, about 465 reports/s).
+Next: the stick read speed-up needs work in the emulator against the sensor timing (slower than 200 kHz, or the stock timing with only the waits trimmed), then a new step 4. Also: flash only works with the driver loaded without link_baud; the link request is sometimes not answered right after a flash.

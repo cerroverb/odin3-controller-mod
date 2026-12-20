@@ -1,0 +1,21 @@
+load 1 irq/s 17246 unanswered=0 fast=1
+load 2 irq/s 17174 unanswered=0 fast=1
+load 3 irq/s 17184 unanswered=0 fast=1
+load 4 irq/s 17236 unanswered=0 fast=1
+load 5 irq/s 17229 unanswered=0 fast=1
+load 6 irq/s 17161 unanswered=0 fast=1
+load 7 irq/s 17252 unanswered=0 fast=1
+load 8 irq/s 17136 unanswered=0 fast=1
+load 9 irq/s 17230 unanswered=0 fast=1
+load 10 irq/s 17204 unanswered=0 fast=1
+load 11 irq/s 17210 unanswered=0 fast=1
+load 12 irq/s 17191 unanswered=0 fast=1
+load 13 irq/s 17220 unanswered=0 fast=1
+load 14 irq/s 17229 unanswered=0 fast=1
+load 15 irq/s 17109 unanswered=0 fast=1
+load 16 irq/s 17182 unanswered=0 fast=1
+load 17 irq/s 17159 unanswered=0 fast=1
+load 18 irq/s 17175 unanswered=0 fast=1
+load 19 irq/s 17150 unanswered=0 fast=1
+load 20 irq/s 17222 unanswered=0 fast=1
+done

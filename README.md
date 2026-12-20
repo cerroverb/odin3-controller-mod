@@ -1,0 +1,45 @@
+Controller firmware mod for the AYN Odin 3 and Odin 3 Portal. 1000 reports per second instead of 344, with a CRC on every report. No AYN code or bytes are included, the patcher builds the images from your own stock firmware.
+
+| Odin 3 Ultra | stock | uncapped | capped (recommended) |
+|---|---|---|---|
+| reports/s idle | 343-344 | 2734-2752 | 997-998 |
+| reports/s, all 8 cores busy | 344 | 2727-2767 | 997-1000 |
+| stick value changes at rest in 30 s, deadzones off | 0 | 1 | 0 |
+| gap between reports, mean / sd / max (us) | 2909 / 804 / 6768 | 364 / 109 / 3700 | 1002 / 113 / 3485 |
+
+- The uncapped image dropped to 861-1352/s for about 80 s in a game, hence the cap.
+- Idle draw is 1.99 W at 1000/s, 2.17 W uncapped, 1.98 W at 115200.
+- No ghost input in 60 s idle checks. The Portal measured the same.
+
+Needs Armada with the rsinput patches 1325 to 1331 (cerroverb/armada-rsinput) and the stock /vendor/firmware/mcuapp_firmware.bin (10.001.01, sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f).
+
+```
+echo "=== build the images from the stock file ==="
+python3 -I patcher/apply_patch.py mcuapp_firmware.bin
+```
+
+Use odin3-controller-mod-crc-cap.bin. The others are the uncapped and no-CRC variants. ~/rsinput.ko below is the armada-rsinput module for your kernel.
+
+```
+echo "=== stage the image ==="
+sudo install -D -m 0644 patcher/out/odin3-controller-mod-crc-cap.bin /var/opt/odin3-controller-mod/rsinput-mcu-update.bin
+echo -n /var/opt/odin3-controller-mod | sudo tee /sys/module/firmware_class/parameters/path
+echo "=== flash ==="
+sudo rmmod rsinput
+sudo insmod ~/rsinput.ko mcu_update=1
+echo enter_bootloader | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+echo flash | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+echo "=== reload with the fast link and CRC, expect: mcu link at 1000000 baud, reports with CRC ==="
+sudo rmmod rsinput
+sudo insmod ~/rsinput.ko link_baud=1000000 frame_check=1
+sudo systemctl restart armada-input-calibration.service
+sudo dmesg | grep "mcu link at" | tail -n 1
+```
+
+Flash the stock file the same way to go back. If a flash fails, write power_cycle to mcu_update and flash again.
+
+Tested on one Ultra and one Portal. Use at your own risk.
+
+Thanks to AYNThorOS/thor-gamepad-mcu (BSD-3-Clause) for the recovery and link code, Iscle's thor-gamepad.c (GPL-2.0-only) for mcuflash.py, Zephyr's crc16_sw.c (Apache-2.0), and portare-ch/portareos issue 447 for the update protocol notes.
+
+MIT for my own code. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr). The stock firmware belongs to AYN and is not part of this repository.

@@ -1,0 +1,200 @@
+[ 4156.581710] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 4156.794831] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 4156.894288] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 4156.904340] rsinput serial1-0: MCU parameters set successfully
+[ 4157.928856] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 4157.934105] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 4158.960675] rsinput serial1-0: mcu 349 reports in 1000 ms
+[ 4158.960689] rsinput serial1-0: mcu_update probe: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 4158.989027] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 4159.508670] rsinput serial1-0: mcu_status: no status reply (stock firmware)
+[ 4159.508681] rsinput serial1-0: mcu_update mcu_status: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 4173.186485] rsinput serial1-0: mcu_update enter_bootloader: start, input reports paused
+[ 4173.193656] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)": sending 0xE9, which erases its info page
+[ 4174.215292] rsinput serial1-0: mcu bootloader ready (0xEA)
+[ 4174.215305] rsinput serial1-0: mcu_update enter_bootloader: result 0, mcu bootloader "V02.10.001.01 (2025-12-12)", input path restored
+[ 4174.297149] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 4174.297418] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 19680 bytes, CRC-16/XMODEM 0x3e82, sha256 91febbf3b6c6371eb0b7e583cb6215bad7e6879d1ec0bec216416b9763e563c5, version V%02d.10.001.01, 2025-12-12
+[ 4177.702416] rsinput serial1-0: mcu bootloader ready, sending 19680 bytes in 77 frames
+[ 4180.375609] rsinput serial1-0: mcu 0xEE received: the image is marked valid
+[ 4180.998936] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 4182.033507] rsinput serial1-0: mcu 355 reports in 1000 ms
+[ 4182.033541] rsinput serial1-0: mcu_update flash: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 4195.730099] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 4195.740521] rsinput serial1-0: mcu_status: boot_count 1 boot_failures 0 record 1 reset_flags 0x1c800000 (v12,pin,por,sw) fault_pc 0x00000000 fault_lr 0x00000000
+[ 4195.740525] rsinput serial1-0: mcu_update mcu_status: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 4195.781151] rsinput serial1-0: mcu_update enter_bootloader: start, input reports paused
+[ 4195.787444] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)": sending 0xE9, which erases its info page
+[ 4196.797609] rsinput serial1-0: Checksum mismatch
+[ 4197.800307] rsinput serial1-0: mcu bootloader ready (0xEA)
+[ 4197.800320] rsinput serial1-0: mcu_update enter_bootloader: result 0, mcu bootloader "V02.10.001.01 (2025-12-12)", input path restored
+[ 4197.844889] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 4199.874273] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 4199.874291] rsinput serial1-0: mcu_update probe: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 4199.874926] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 4199.880068] rsinput serial1-0: MCU Version: \x02B02.01.001.01 2023-10-07 10:36:36
+[ 4199.958748] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 4199.958978] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 19680 bytes, CRC-16/XMODEM 0x3e82, sha256 91febbf3b6c6371eb0b7e583cb6215bad7e6879d1ec0bec216416b9763e563c5, version V%02d.10.001.01, 2025-12-12
+[ 4203.562163] rsinput serial1-0: mcu bootloader ready, sending 19680 bytes in 77 frames
+[ 4206.253839] rsinput serial1-0: mcu 0xEE received: the image is marked valid
+[ 4206.958999] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 4207.986338] rsinput serial1-0: mcu 353 reports in 1000 ms
+[ 4207.986370] rsinput serial1-0: mcu_update flash: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 4208.029493] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 4208.038000] rsinput serial1-0: mcu_status: boot_count 2 boot_failures 0 record 1 reset_flags 0x10000000 (sw) fault_pc 0x00000000 fault_lr 0x00000000
+[ 4208.038005] rsinput serial1-0: mcu_update mcu_status: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 4221.098981] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 4221.326454] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 4221.434284] rsinput serial1-0: MCU parameters set successfully
+[ 4221.633362] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 4221.847995] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 4221.956090] rsinput serial1-0: MCU parameters set successfully
+[ 4941.557281] workqueue: work func rsinput_chord_work [rsinput] enqueued on deprecated workqueue. Use system_{percpu|dfl}_wq instead.
+[ 5251.363966] rsinput serial1-0: Checksum mismatch
+[ 5251.428726] rsinput serial1-0: Checksum mismatch
+[ 5251.443663] rsinput serial1-0: Checksum mismatch
+[ 5251.448199] rsinput serial1-0: Checksum mismatch
+[ 5251.449017] rsinput serial1-0: Checksum mismatch
+[ 5566.425954] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 5566.641267] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 5566.741259] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 5566.749381] rsinput serial1-0: MCU parameters set successfully
+[ 5567.773613] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 5567.781662] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 5568.803524] rsinput serial1-0: mcu 351 reports in 1000 ms
+[ 5568.803538] rsinput serial1-0: mcu_update probe: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 5568.831811] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 5568.841022] rsinput serial1-0: mcu_status: boot_count 2 boot_failures 0 record 1 reset_flags 0x10000000 (sw) fault_pc 0x00000000 fault_lr 0x00000000
+[ 5568.841026] rsinput serial1-0: mcu_update mcu_status: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 5577.938185] rsinput serial1-0: mcu_update enter_bootloader: start, input reports paused
+[ 5577.945022] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)": sending 0xE9, which erases its info page
+[ 5578.955132] rsinput serial1-0: Checksum mismatch
+[ 5579.957146] rsinput serial1-0: mcu bootloader ready (0xEA)
+[ 5579.957155] rsinput serial1-0: mcu_update enter_bootloader: result 0, mcu bootloader "V02.10.001.01 (2025-12-12)", input path restored
+[ 5579.991935] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 5579.992103] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 19800 bytes, CRC-16/XMODEM 0xb023, sha256 df054b1e81f165d09abf01d8900f5674b82c8864b4cd678b8208c197f419f7f9, version V%02d.10.001.01, 2025-12-12
+[ 5582.036702] rsinput serial1-0: mcu bootloader ready, sending 19800 bytes in 78 frames
+[ 5584.353952] rsinput serial1-0: mcu no acknowledgement at 1792 of 19800 bytes: -110, the bootloader stays resident
+[ 5584.354020] rsinput serial1-0: mcu_update flash: result -110, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5584.361083] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5584.434516] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 5586.433937] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 5586.433946] rsinput serial1-0: mcu_update probe: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5586.433975] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5586.439208] rsinput serial1-0: MCU Version: \x02B02.01.001.01 2023-10-07 10:36:36
+[ 5586.494637] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 5588.510518] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 5588.510531] rsinput serial1-0: mcu_update probe: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5588.513155] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5588.587164] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 5590.586933] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 5590.586945] rsinput serial1-0: mcu_update probe: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5590.647379] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 5591.170072] rsinput serial1-0: mcu_status: no status reply (stock firmware)
+[ 5591.170083] rsinput serial1-0: mcu_update mcu_status: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5591.189314] rsinput serial1-0: MCU Version: \x02B02.01.001.01 2023-10-07 10:36:36
+[ 5591.590149] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5592.590213] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5593.590245] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5594.590284] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5595.590338] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5596.590354] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5597.590457] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5598.590541] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5599.590557] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5600.590616] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5601.590696] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5602.590737] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5603.590917] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5604.590895] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5605.590954] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5606.591020] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5607.591007] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5608.591060] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5608.846622] rsinput serial1-0: mcu_update power_cycle: start, input reports paused
+[ 5608.846978] rsinput serial1-0: mcu supply stays on (shared or always-on): the MCU may not lose power
+[ 5609.962812] rsinput serial1-0: mcu power cycled (1000 ms off)
+[ 5612.064349] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 5612.064366] rsinput serial1-0: mcu_update power_cycle: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5612.115642] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 5612.115924] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 19800 bytes, CRC-16/XMODEM 0xb023, sha256 df054b1e81f165d09abf01d8900f5674b82c8864b4cd678b8208c197f419f7f9, version V%02d.10.001.01, 2025-12-12
+[ 5614.748862] rsinput serial1-0: mcu bootloader ready, sending 19800 bytes in 78 frames
+[ 5616.771038] rsinput serial1-0: mcu no answer to the file info: -110, the bootloader stays resident
+[ 5616.771081] rsinput serial1-0: mcu_update flash: result -110, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5617.761585] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5618.761710] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5619.761596] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5620.761770] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5621.761824] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5622.761790] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5623.761941] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5624.762069] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5625.762062] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5626.762098] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5627.762142] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5628.762248] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5629.762204] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5630.762323] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5631.762381] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5632.762390] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5633.762491] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5634.762552] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5635.762648] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5636.762726] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5637.762728] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5638.762831] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5638.806977] rsinput serial1-0: mcu_update power_cycle: start, input reports paused
+[ 5638.807210] rsinput serial1-0: mcu supply stays on (shared or always-on): the MCU may not lose power
+[ 5639.915785] rsinput serial1-0: mcu power cycled (1000 ms off)
+[ 5640.171790] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5640.375796] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5640.483772] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5640.691738] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5640.799784] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5641.103761] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5641.723841] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5641.827996] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5641.936386] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 5641.936392] rsinput serial1-0: mcu_update power_cycle: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 5642.036319] rsinput serial1-0: MCU Version: \x02B02.01.001.01 2023-10-07 10:36:36
+[ 5642.136324] rsinput serial1-0: MCU Version: \x02B02.01.001.01 2023-10-07 10:36:36
+[ 5642.837174] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5643.837208] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 5643.959325] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 5643.959487] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 19800 bytes, CRC-16/XMODEM 0xb023, sha256 df054b1e81f165d09abf01d8900f5674b82c8864b4cd678b8208c197f419f7f9, version V%02d.10.001.01, 2025-12-12
+[ 5644.347919] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5644.451920] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5644.967936] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5645.175949] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5645.280000] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5645.484002] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5645.591953] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5645.695965] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5645.799959] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5645.903976] rsinput serial1-0: mcu no reply 02/02: -110
+[ 5647.322529] rsinput serial1-0: mcu bootloader ready, sending 19800 bytes in 78 frames
+[ 5650.008654] rsinput serial1-0: mcu 0xEE received: the image is marked valid
+[ 5650.625449] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 5651.656160] rsinput serial1-0: mcu 469 reports in 1000 ms
+[ 5651.656177] rsinput serial1-0: mcu_update flash: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 5659.049778] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 5659.058851] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 5660.072458] rsinput serial1-0: mcu 461 reports in 1000 ms
+[ 5660.072467] rsinput serial1-0: mcu_update probe: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 5660.119023] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 5660.126450] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 5661.157167] rsinput serial1-0: mcu 468 reports in 1000 ms
+[ 5661.157181] rsinput serial1-0: mcu_update probe: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 5661.233816] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 5661.241981] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 5662.280508] rsinput serial1-0: mcu 473 reports in 1000 ms
+[ 5662.280523] rsinput serial1-0: mcu_update probe: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 5662.364600] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 5662.375086] rsinput serial1-0: mcu_status: boot_count 3 boot_failures 0 record 1 reset_flags 0x10000000 (sw) fault_pc 0x00000000 fault_lr 0x00000000
+[ 5662.375091] rsinput serial1-0: mcu_update mcu_status: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 5662.760884] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 5662.979965] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 5663.086620] rsinput serial1-0: MCU parameters set successfully
+[ 5663.299332] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 5663.514189] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 5663.619578] rsinput serial1-0: MCU parameters set successfully

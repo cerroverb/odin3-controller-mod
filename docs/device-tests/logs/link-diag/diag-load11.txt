@@ -1,0 +1,5 @@
+[43372.562485] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43372.562493] rsinput serial1-0: link diag at 115200: 56 bytes 07 00 d2 00 38 00 15 ff 16 a5 d3 5a 3d d0 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 09 a5 d3 5a 3d d1 01 01 00 05 d4 a5 d3 5a 3d d2 01 07 00 f1 00 40 42 0f 00
+[43372.562496] rsinput serial1-0: link diag parser: rx_len 14 head a5 d3 5a 3d d2 01 07 00 f1 00 40 42 0f 00
+[43372.618516] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
+[43373.166111] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC

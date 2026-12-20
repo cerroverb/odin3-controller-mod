@@ -1,0 +1,112 @@
+[ 5839.080246] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 5839.294741] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 5839.496232] rsinput serial1-0: mcu no reply f1/f1: -110
+[ 5839.496245] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 5839.496278] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 5863.048693] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 5863.058650] rsinput serial1-0: mcu_status: boot_count 4 boot_failures 0 record 1 reset_flags 0x10000000 (sw) fault_pc 0x00000000 fault_lr 0x00000000
+[ 5863.058654] rsinput serial1-0: mcu_update mcu_status: result 0, mcu unknown "", input path restored
+[ 5886.188104] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 5886.411359] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 5886.522276] rsinput serial1-0: MCU parameters set successfully
+[ 5886.698669] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 5886.914421] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 5887.020425] rsinput serial1-0: MCU parameters set successfully
+[ 7069.988212] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7070.204643] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 7070.300241] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7070.310366] rsinput serial1-0: MCU parameters set successfully
+[ 7071.335085] rsinput serial1-0: mcu_update enter_bootloader: start, input reports paused
+[ 7071.342949] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)": sending 0xE9, which erases its info page
+[ 7072.353192] rsinput serial1-0: Checksum mismatch
+[ 7072.355077] rsinput serial1-0: mcu bootloader ready (0xEA)
+[ 7072.355086] rsinput serial1-0: mcu_update enter_bootloader: result 0, mcu bootloader "V02.10.001.01 (2025-12-12)", input path restored
+[ 7072.391295] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 7072.391468] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 20488 bytes, CRC-16/XMODEM 0xdcbb, sha256 ad84599e735cc99f48f28e575c70b3e9c2a48d812d79f297ebe1c830ef78c29d, version V%02d.10.001.01, 2025-12-12
+[ 7075.848428] rsinput serial1-0: mcu bootloader ready, sending 20488 bytes in 81 frames
+[ 7078.630859] rsinput serial1-0: mcu 0xEE received: the image is marked valid
+[ 7079.262302] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 7080.280523] rsinput serial1-0: mcu 466 reports in 1000 ms
+[ 7080.280565] rsinput serial1-0: mcu_update flash: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 7085.833016] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7086.048072] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 7086.166403] rsinput serial1-0: mcu link at 1000000 baud
+[ 7086.166430] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7181.368155] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7181.679935] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7181.686428] rsinput serial1-0: MCU parameters set successfully
+[ 7189.727990] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 7189.735086] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 7190.744265] rsinput serial1-0: mcu 462 reports in 1000 ms
+[ 7190.744279] rsinput serial1-0: mcu_update probe: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 7191.165079] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7191.385110] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 7191.499080] rsinput serial1-0: mcu link at 1000000 baud
+[ 7191.499277] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7216.450074] rsinput serial1-0: mcu_update enter_bootloader: start, input reports paused
+[ 7216.467946] rsinput serial1-0: mcu link at 115200 baud
+[ 7216.476476] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)": sending 0xE9, which erases its info page
+[ 7217.486470] rsinput serial1-0: Checksum mismatch
+[ 7218.486352] rsinput serial1-0: mcu bootloader ready (0xEA)
+[ 7218.486363] rsinput serial1-0: mcu_update enter_bootloader: result 0, mcu bootloader "V02.10.001.01 (2025-12-12)", input path restored
+[ 7218.519772] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 7218.519947] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 20016 bytes, CRC-16/XMODEM 0x7c27, sha256 fd11ebf9085cbfee3ab2ad9f92d602db4284342367715490684bc48dde1f7381, version V%02d.10.001.01, 2025-12-12
+[ 7220.853318] rsinput serial1-0: mcu bootloader ready, sending 20016 bytes in 79 frames
+[ 7222.873342] rsinput serial1-0: mcu no answer to the file info: -110, the bootloader stays resident
+[ 7222.873369] rsinput serial1-0: mcu_update flash: result -110, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 7222.953968] rsinput serial1-0: mcu_update mcu_status: start, input reports paused
+[ 7223.481477] rsinput serial1-0: mcu_status: no status reply (stock firmware)
+[ 7223.481489] rsinput serial1-0: mcu_update mcu_status: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 7236.405095] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7236.641635] rsinput serial1-0: MCU Version: \x02B02.01.001.01 2023-10-07 10:36:36
+[ 7236.721854] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7238.762485] rsinput serial1-0: mcu_update probe: start, input reports paused
+[ 7240.816017] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 7240.816035] rsinput serial1-0: mcu_update probe: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 7240.893263] rsinput serial1-0: mcu_update power_cycle: start, input reports paused
+[ 7240.893388] rsinput serial1-0: mcu supply stays on (shared or always-on): the MCU may not lose power
+[ 7242.023684] rsinput serial1-0: mcu power cycled (1000 ms off)
+[ 7244.083477] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 7244.083491] rsinput serial1-0: mcu_update power_cycle: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 7247.128134] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 7247.128396] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 20016 bytes, CRC-16/XMODEM 0x7c27, sha256 fd11ebf9085cbfee3ab2ad9f92d602db4284342367715490684bc48dde1f7381, version V%02d.10.001.01, 2025-12-12
+[ 7250.562329] rsinput serial1-0: mcu bootloader ready, sending 20016 bytes in 79 frames
+[ 7253.285722] rsinput serial1-0: mcu 0xEE received: the image is marked valid
+[ 7253.973676] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 7255.002488] rsinput serial1-0: mcu 472 reports in 1000 ms
+[ 7255.002531] rsinput serial1-0: mcu_update flash: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 7263.276748] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7263.495920] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 7263.602314] rsinput serial1-0: Checksum mismatch
+[ 7263.694697] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 7263.694729] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7284.215085] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7284.430340] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 7284.527464] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7284.534711] rsinput serial1-0: MCU parameters set successfully
+[ 7286.560806] rsinput serial1-0: mcu_update enter_bootloader: start, input reports paused
+[ 7286.569353] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)": sending 0xE9, which erases its info page
+[ 7287.579536] rsinput serial1-0: Checksum mismatch
+[ 7287.581484] rsinput serial1-0: mcu bootloader ready (0xEA)
+[ 7287.581497] rsinput serial1-0: mcu_update enter_bootloader: result 0, mcu bootloader "V02.10.001.01 (2025-12-12)", input path restored
+[ 7287.627213] rsinput serial1-0: mcu_update power_cycle: start, input reports paused
+[ 7287.627335] rsinput serial1-0: mcu supply stays on (shared or always-on): the MCU may not lose power
+[ 7288.747567] rsinput serial1-0: mcu power cycled (1000 ms off)
+[ 7290.747913] rsinput serial1-0: mcu bootloader answers "B02.01.001.01 2023-10-07 10:36:36"
+[ 7290.747927] rsinput serial1-0: mcu_update power_cycle: result 0, mcu bootloader "B02.01.001.01 2023-10-07 10:36:36", input path restored
+[ 7291.648514] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 7292.648643] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 7293.648667] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0xea
+[ 7293.783947] rsinput serial1-0: mcu_update flash: start, input reports paused
+[ 7293.784186] rsinput serial1-0: mcu image rsinput-mcu-update.bin: 20488 bytes, CRC-16/XMODEM 0xdcbb, sha256 ad84599e735cc99f48f28e575c70b3e9c2a48d812d79f297ebe1c830ef78c29d, version V%02d.10.001.01, 2025-12-12
+[ 7297.239851] rsinput serial1-0: mcu bootloader ready, sending 20488 bytes in 81 frames
+[ 7300.030045] rsinput serial1-0: mcu 0xEE received: the image is marked valid
+[ 7300.656182] rsinput serial1-0: mcu application answers "V02.10.001.01 (2025-12-12)"
+[ 7301.691943] rsinput serial1-0: mcu 474 reports in 1000 ms
+[ 7301.691971] rsinput serial1-0: mcu_update flash: result 0, mcu application "V02.10.001.01 (2025-12-12)", input path restored
+[ 7306.282121] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7306.499758] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 7306.618915] rsinput serial1-0: mcu link at 1000000 baud
+[ 7306.618939] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 7326.989940] rsinput serial1-0: DT axis-range override applied: \xc2\xb11024
+[ 7327.326353] rsinput serial1-0: mcu link at 1000000 baud

@@ -1,0 +1,28 @@
+[43220.361371] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43220.361380] rsinput serial1-0: link diag at 115200: 64 bytes d2 00 38 00 15 ff 9c a5 d3 5a 3d 46 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 9f a5 d3 5a 3d 47 01 01 00 05 42 a5 d3 5a 3d 48 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 91 a5
+[43220.361384] rsinput serial1-0: link diag parser: rx_len 13 head a5 d3 5a 3d 49 01 07 00 f1 00 40 42 0f
+[43220.417294] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
+[43221.025379] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43221.025389] rsinput serial1-0: link diag at 115200: 36 bytes a5 d3 5a 3d 2e 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff f7 a5 d3 5a 3d 2f 01 07 00 f1 00 40 42 0f
+[43221.025393] rsinput serial1-0: link diag parser: rx_len 13 head a5 d3 5a 3d 2f 01 07 00 f1 00 40 42 0f
+[43221.081341] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
+[43222.209486] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43222.209500] rsinput serial1-0: link diag at 115200: 52 bytes 00 27 07 f4 06 07 00 d2 00 38 00 15 ff c3 a5 d3 5a 3d 1b 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff c2 a5 d3 5a 3d 1c 01 07 00 f1 00 40 42 0f 00 01
+[43222.209511] rsinput serial1-0: link diag parser: rx_len 15 head a5 d3 5a 3d 1c 01 07 00 f1 00 40 42 0f 00 01
+[43222.269468] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
+[43224.385576] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43224.385593] rsinput serial1-0: link diag at 115200: 52 bytes 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 2c a5 d3 5a 3d f6 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 2f a5 d3 5a 3d f7 01 07 00 f1 00 40 42 0f 00
+[43224.385602] rsinput serial1-0: link diag parser: rx_len 14 head a5 d3 5a 3d f7 01 07 00 f1 00 40 42 0f 00
+[43224.441520] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
+[43228.673605] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43228.673627] rsinput serial1-0: link diag at 115200: 52 bytes 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 2a a5 d3 5a 3d f4 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 2d a5 d3 5a 3d f5 01 07 00 f1 00 40 42 0f 00 01
+[43228.673638] rsinput serial1-0: link diag parser: rx_len 15 head a5 d3 5a 3d f5 01 07 00 f1 00 40 42 0f 00 01
+[43228.729679] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
+[43236.866047] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43236.866066] rsinput serial1-0: link diag at 115200: 52 bytes 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 4d a5 d3 5a 3d 95 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff 4c a5 d3 5a 3d 96 01 07 00 f1 00 40 42 0f 00 01
+[43236.866076] rsinput serial1-0: link diag parser: rx_len 15 head a5 d3 5a 3d 96 01 07 00 f1 00 40 42 0f 00 01
+[43236.921958] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
+[43253.250518] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[43253.250537] rsinput serial1-0: link diag at 115200: 36 bytes a5 d3 5a 3d 38 02 0e 00 00 00 27 07 f4 06 07 00 d2 00 38 00 15 ff e1 a5 d3 5a 3d 39 01 07 00 f1 00 40 42 0f
+[43253.250548] rsinput serial1-0: link diag parser: rx_len 13 head a5 d3 5a 3d 39 01 07 00 f1 00 40 42 0f
+[43253.306604] rsinput serial1-0: link diag at 1000000 for 50 ms: 0 valid frames, 0 rejected, 0 bytes 
