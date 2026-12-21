@@ -12,3 +12,10 @@ Portal, 2026-12-21: flash first try, link at 1000000 with CRC, 998-1000 reports/
 GPU load, Ultra, key-edge image: vkmark headless 2560x1600 (effect2d about 1247 FPS, GPU at 832 MHz) in a toolbox. GPU only 997-999 reports/s, GPU plus all 8 cores busy 996-999. Back on the release module, link at 1000000 with CRC.
 
 Gameplay, Ultra, key-edge image: Monster Hunter Generations Ultimate (mhgurecomp) for 55 of 62 samples (10 s each, logs/2026-12-21-ultra-play-log-keyfast.txt), 996 to 1005 reports/s, median 998. The uncapped image dipped to 861 in the same game. The device was charging for most samples, so the power column is not a draw measurement.
+
+Portal autonomous run, 2026-12-21 (logs/2026-12-21-portal-auto.txt, logs/2026-12-21-portal-reload-dmesg.txt), key-edge image, test module 1331:
+- 20 back-to-back reloads: 18 on the fast link. On load 19 the link came up at 1000000, then "no answer at 1000000 baud, link back to 115200". Every request after that (loads 19 and 20 and the 1330 retries, about 17 s) got no answer while reports kept arriving at 115200 (498/s). The next sleep and wake (MCU power cycle) brought the fast link back. Cause found off-device, ../../mod/README.md change 10 (bytes lost to the ADC interrupt at 1000000, both parsers then in a 258-byte frame).
+- Sleep and wake, 3 cycles (2 real sleeps of 28 s): fast link back each time, 999/s, gyro service active.
+- Rumble: 996-998/s during it, no errors.
+- GPU load (vkmark headless 2560x1600, about 1319 FPS): 996-999/s, GPU and all cores 996-999/s.
+- Back on the release module, fast link with CRC.

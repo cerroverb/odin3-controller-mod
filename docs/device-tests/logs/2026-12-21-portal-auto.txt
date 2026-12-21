@@ -1,0 +1,21 @@
+== 20 reloads
+fast link on 18 of 20 loads, rate now 498
+== sleep and wake
+cycle 1 rate=999 motion=active [ 2775.720484] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+cycle 2 rate=999 motion=active [ 2787.144756] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+cycle 3 rate=999 motion=active [ 2798.568453] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+Dec 21 05:23:34 odin3portal kernel: PM: suspend entry (s2idle)
+Dec 21 05:24:02 odin3portal kernel: PM: suspend exit
+Dec 21 05:24:39 odin3portal kernel: PM: suspend entry (s2idle)
+Dec 21 05:24:39 odin3portal kernel: PM: suspend exit
+Dec 21 05:24:48 odin3portal kernel: PM: suspend entry (s2idle)
+Dec 21 05:25:16 odin3portal kernel: PM: suspend exit
+== rumble
+effect id 0 report rate during rumble [998, 998, 996]
+== gpu
+gpu busy: 998 996 998 999 997 998 997 997 998 998 997 998 998 996 996 
+gpu and cpu busy: 998 998 998 996 998 997 998 998 998 998 999 998 997 998 999 
+[effect2d] duration=60: FPS: 1319 FrameTime: 0.758 ms
+== back to the normal driver
+[ 2879.102118] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+

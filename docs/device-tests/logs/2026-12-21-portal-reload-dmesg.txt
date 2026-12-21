@@ -1,0 +1,174 @@
+[ 2639.392072] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2639.392496] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input18
+[ 2639.392568] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input17
+[ 2639.732370] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2639.732390] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2639.732746] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2641.669581] audit: type=1130 audit(1797848482.302:409): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2645.903812] audit: type=1131 audit(1797848486.538:410): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2645.917277] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2645.917796] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input21
+[ 2645.917874] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input20
+[ 2646.032052] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2646.244611] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2646.244636] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2648.165742] audit: type=1130 audit(1797848488.798:413): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2652.505107] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2652.505528] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input24
+[ 2652.505633] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input23
+[ 2652.527204] audit: type=1131 audit(1797848493.162:414): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2652.844074] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2652.844089] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2654.693826] audit: type=1130 audit(1797848495.326:417): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2659.109104] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2659.109516] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input27
+[ 2659.109582] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input26
+[ 2659.154988] audit: type=1131 audit(1797848499.790:418): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2659.428923] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2659.440034] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2659.440050] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2659.440066] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2661.165010] audit: type=1130 audit(1797848501.798:421): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2665.705024] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2665.705463] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input30
+[ 2665.705528] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input29
+[ 2665.734975] audit: type=1131 audit(1797848506.370:422): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2666.034463] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2666.034480] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2667.947397] audit: type=1130 audit(1797848508.578:425): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2672.324895] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2672.325342] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input33
+[ 2672.325411] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input32
+[ 2672.374962] audit: type=1131 audit(1797848513.010:426): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2672.659886] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2672.660166] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2674.421082] audit: type=1130 audit(1797848515.054:429): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2678.932891] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2678.933345] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input36
+[ 2678.933454] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input35
+[ 2678.958931] audit: type=1131 audit(1797848519.594:430): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2679.259971] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2679.259988] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2681.185088] audit: type=1130 audit(1797848521.818:433): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2685.476811] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2685.477233] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input39
+[ 2685.477305] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input38
+[ 2685.526777] audit: type=1131 audit(1797848526.162:434): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2685.808002] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2685.808023] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2687.665493] audit: type=1130 audit(1797848528.298:437): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2691.959424] audit: type=1131 audit(1797848532.594:438): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2691.961032] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2691.961541] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input42
+[ 2691.961645] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input41
+[ 2692.296700] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2692.296719] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2694.024486] audit: type=1130 audit(1797848534.658:441): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2698.532718] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2698.533175] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input45
+[ 2698.533242] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input44
+[ 2698.570974] audit: type=1131 audit(1797848539.206:442): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2698.860030] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2698.860046] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2700.669766] audit: type=1130 audit(1797848541.302:445): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2705.056828] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2705.057309] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input48
+[ 2705.057377] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input47
+[ 2705.098717] audit: type=1131 audit(1797848545.734:446): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2705.383683] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2705.383700] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2707.181300] audit: type=1130 audit(1797848547.814:449): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2711.674851] audit: type=1131 audit(1797848552.310:450): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2711.676599] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2711.677008] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input51
+[ 2711.677111] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input50
+[ 2712.007967] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2712.007987] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2713.928555] audit: type=1130 audit(1797848554.562:453): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2718.276564] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2718.277005] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input54
+[ 2718.277078] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input53
+[ 2718.318513] audit: type=1131 audit(1797848558.954:454): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2718.604475] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2718.604493] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2720.433137] audit: type=1130 audit(1797848561.066:457): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2724.795041] audit: type=1131 audit(1797848565.430:458): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2724.824712] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2724.825212] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input57
+[ 2724.825297] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input56
+[ 2725.151383] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2725.151659] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2726.857855] audit: type=1130 audit(1797848567.490:461): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2731.428408] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2731.428835] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input60
+[ 2731.428955] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input59
+[ 2731.454352] audit: type=1131 audit(1797848572.090:462): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2731.744097] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2731.755077] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2731.755096] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2733.676638] audit: type=1130 audit(1797848574.310:465): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2737.910755] audit: type=1131 audit(1797848578.547:466): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2737.936568] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2737.937154] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input63
+[ 2737.937240] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input62
+[ 2738.252011] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2738.263868] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2738.263885] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2739.977721] audit: type=1130 audit(1797848580.611:469): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2744.552130] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2744.552548] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input66
+[ 2744.552627] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input65
+[ 2744.602525] audit: type=1131 audit(1797848585.239:470): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2744.881280] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2744.881297] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2746.677209] audit: type=1130 audit(1797848587.311:473): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2751.084174] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2751.084653] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input69
+[ 2751.084726] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input68
+[ 2751.114283] audit: type=1131 audit(1797848591.751:474): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2751.414884] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2751.414905] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2751.415218] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2753.162174] audit: type=1130 audit(1797848593.799:477): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2757.652241] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2757.652662] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input72
+[ 2757.652771] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input71
+[ 2757.690307] audit: type=1131 audit(1797848598.327:478): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2758.114009] rsinput serial1-0: no answer at 1000000 baud, link back to 115200
+[ 2759.049971] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2759.049995] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2759.912811] audit: type=1130 audit(1797848600.547:481): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2760.169957] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2762.281940] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2763.033640] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2765.284053] rsinput serial1-0: DT axis-range override applied: ±1024
+[ 2765.284387] input: AYN Odin3 Portal Gamepad Motion Sensors as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input75
+[ 2765.284455] input: AYN Odin3 Portal Gamepad as /devices/platform/soc@0/8c0000.geniqup/89c000.serial/89c000.serial:0/89c000.serial:0.0/serial1/serial1-0/input/input74
+[ 2765.314211] audit: type=1131 audit(1797848605.951:482): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[ 2765.701934] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2766.032428] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2766.313952] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2766.313973] rsinput serial1-0: mcu_update attribute created, no step runs until written
+[ 2767.414500] audit: type=1130 audit(1797848608.051:487): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2767.433924] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2768.033476] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2769.545901] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2770.033643] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2773.450280] audit: type=1131 audit(1797848614.087:488): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2773.464281] audit: type=1130 audit(1797848614.099:489): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsinput-motion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2773.737841] rsinput serial1-0: mcu does not answer the link speed request (-110), link stays at 115200 baud
+[ 2773.836246] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2775.604110] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 2775.609616] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0x01
+[ 2775.720484] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2787.027977] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 2787.037335] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0x01
+[ 2787.133800] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2787.144756] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2787.144843] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2796.690468] rsinput serial1-0: frame rejected, 1 so far
+[ 2798.451830] rsinput serial1-0: MCU Version: \x02V02.10.001.01 (2025-12-12)
+[ 2798.460039] rsinput serial1-0: Unhandled CMD_COMMOD sub-command: 0x01
+[ 2798.557505] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
+[ 2798.568453] rsinput serial1-0: mcu link at 1000000 baud, reports with CRC
+[ 2798.568571] qcom_geni_serial 89c000.serial: serial engine reports 0 RX bytes in!
