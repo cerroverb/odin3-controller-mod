@@ -1,4 +1,4 @@
-The firmware changes, as built in the decompile and described while they were made (2026-12-19 and 2026-12-20). The decompiled stock source is not part of this repository, so paths under src/ name files that exist only there, except src/recovery, src/link, src/diag, src/i2c_kth/stick_async.c and .h and src/include/mod_config.h, which are here. The published images are 4i-q (sha256 2995ca1d...), change 8 with the padded link reply (sha256 87ccd52e...) and the same with the 1 ms floor kept (MOD_CRC_CAP, sha256 48ab5985...). Section Tests refers to test/run_tests.py, which needs the decompile's build tree.
+The firmware changes, as built in the decompile and described while they were made (2026-12-19 and 2026-12-20). The decompiled stock source is not part of this repository, so paths under src/ name files that exist only there, except src/recovery, src/link, src/diag, src/i2c_kth/stick_async.c and .h, src/main/key_fast.c and .h and src/include/mod_config.h, which are here. The published images are 4i-q (sha256 2995ca1d...), change 8 with the padded link reply (sha256 87ccd52e...) and the same with the 1 ms floor kept (MOD_CRC_CAP, sha256 48ab5985...) and that with change 9 (MOD_KEY_FAST, sha256 836a418c...). Section Tests refers to test/run_tests.py, which needs the decompile's build tree.
 
 Change 1, recovery layer (MOD_RECOVERY, src/recovery)
 
@@ -102,6 +102,14 @@ Change 8, report CRC on request (MOD_FRAME_CRC, needs MOD_LINK_SPEED, src/link)
 - CRC code: crc16_itu_t of zephyrproject-rtos/zephyr subsys/crc/crc16_sw.c (commit 0c5af6f, Apache-2.0, src/link/LICENSE-Zephyr). Host side: crc_itu_t(0, ...), already used by patch 1325, checked by armada-rsinput patch 1329 (frame_check).
 - Model (test/run_tests.py, step 7 speed 2.10 cycles per instruction): 3291 reports/s on the line, 0 key and 0 axis changes in 60 s idle through the host UART model with frame_check (781 frames rejected), against key word f107 for e8f99940 with the XOR check. Every loss of 1 to 24 bytes inside a report, with and without an overrun 0 byte, for every sequence number: the XOR check (also with the exact length check) accepts 1207 spliced reports, 556 with keys; with the CRC none.
 - The Odin 3 device tree carries qcom,rx-dma-len = 4 (Armada patch 1303), so reports reach the driver without bursts. On the Ultra (../docs/device-tests/2026-12-20-ultra-step8-crc.md) 2724 to 2750 accepted reports/s, about 17000 UART interrupts/s, 0 events in 60 s idle.
+
+Change 9, keys sampled in SysTick, key edges sent at once (MOD_KEY_FAST, needs MOD_STICK_ASYNC and MOD_FRAME_CRC, src/main/key_fast.c)
+
+- Ported from AYNThorOS/thor-gamepad-mcu commit 8b3df3f (BSD-3-Clause, src/recovery/LICENSE-ThorOS), tick_hook and read_raw of src/keys.c, debounce_update of src/stickmath.c, the urgent edge report of input_poll in src/input.c.
+- Every second SysTick tick (5 kHz) key_fast_sample reads GPIOA_ISTAT and GPIOB_ISTAT, read-only, so the stick buses and the ADC are not disturbed. A key that differs from its debounced state changes at once, then ignores its pin for 25 samples (5 ms, the ThorOS default). A bouncing press is one press and one release.
+- An edge makes joystick_process send a report as soon as the line is free, only while reports carry the CRC (frame_check=1). Otherwise the keys go out with the next 1 ms report. Same frame, no driver change.
+- Model, edge to the first byte of its report at 1000000 with the CRC: crc-cap median 597 us, most 1102 us, change 9 median 199 us, most 397 us. 1101 reports/s with 124 edges/s, 0 frames rejected, 60 s idle 0 key and 0 axis changes.
+- On the Ultra (../docs/device-tests/2026-12-21-ultra-step16-keyfast.md) 996 to 999 reports/s, every button one press and one release, fast taps alternating with no extra edge.
 
 Change 4, stick read (MOD_FAST_I2C, needs MOD_RECOVERY, src/i2c_kth/iic_fast.c)
 

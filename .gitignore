@@ -10,6 +10,10 @@ mod/src/*/
 mod/src/i2c_kth/*
 !mod/src/i2c_kth/stick_async.c
 !mod/src/i2c_kth/stick_async.h
+!mod/src/main/
+mod/src/main/*
+!mod/src/main/key_fast.c
+!mod/src/main/key_fast.h
 mod/src/include/*
 !mod/src/include/mod_config.h
 mod/work/

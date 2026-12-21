@@ -1,6 +1,6 @@
 Controller firmware mod for the AYN Odin 3 and Odin 3 Portal. 1000 reports per second instead of 344, with a CRC on every report. No AYN code or bytes are included, the patcher builds the images from your own stock firmware.
 
-| Odin 3 Ultra | stock | uncapped | capped (recommended) |
+| Odin 3 Ultra | stock | uncapped | capped |
 |---|---|---|---|
 | reports/s idle | 343-344 | 2734-2752 | 997-998 |
 | reports/s, all 8 cores busy | 344 | 2727-2767 | 997-1000 |
@@ -18,11 +18,11 @@ echo "=== build the images from the stock file ==="
 python3 -I patcher/apply_patch.py mcuapp_firmware.bin
 ```
 
-Use odin3-controller-mod-crc-cap.bin. The others are the uncapped and no-CRC variants. ~/rsinput.ko below is the armada-rsinput module for your kernel.
+Use odin3-controller-mod-crc-cap-keyfast.bin, the capped image that reports a button press or release at once. Emulator press latency median about 0.2 ms against 0.6 ms for crc-cap, tap tests on the Ultra clean. The others are crc-cap, the uncapped and the no-CRC variants. ~/rsinput.ko below is the armada-rsinput module for your kernel.
 
 ```
 echo "=== stage the image ==="
-sudo install -D -m 0644 patcher/out/odin3-controller-mod-crc-cap.bin /var/opt/odin3-controller-mod/rsinput-mcu-update.bin
+sudo install -D -m 0644 patcher/out/odin3-controller-mod-crc-cap-keyfast.bin /var/opt/odin3-controller-mod/rsinput-mcu-update.bin
 echo -n /var/opt/odin3-controller-mod | sudo tee /sys/module/firmware_class/parameters/path
 echo "=== flash ==="
 sudo rmmod rsinput
@@ -40,6 +40,6 @@ Flash the stock file the same way to go back. If a flash fails, write power_cycl
 
 Tested on one Ultra and one Portal. Use at your own risk.
 
-Thanks to AYNThorOS/thor-gamepad-mcu (BSD-3-Clause) for the recovery and link code, Iscle's thor-gamepad.c (GPL-2.0-only) for mcuflash.py, Zephyr's crc16_sw.c (Apache-2.0), and portare-ch/portareos issue 447 for the update protocol notes.
+Thanks to AYNThorOS/thor-gamepad-mcu (BSD-3-Clause) for the recovery, link and key code, Iscle's thor-gamepad.c (GPL-2.0-only) for mcuflash.py, Zephyr's crc16_sw.c (Apache-2.0), and portare-ch/portareos issue 447 for the update protocol notes.
 
 MIT for my own code. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr). The stock firmware belongs to AYN and is not part of this repository.

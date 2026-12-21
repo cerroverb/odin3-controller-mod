@@ -77,6 +77,10 @@
 #define MOD_CRC_CAP 0
 #endif
 
+#ifndef MOD_KEY_FAST
+#define MOD_KEY_FAST 0
+#endif
+
 #if MOD_TX_DMA && !MOD_RECOVERY
 #error "MOD_TX_DMA needs MOD_RECOVERY: no image without the recovery layer may be flashed"
 #endif
@@ -118,6 +122,9 @@
 #endif
 #if MOD_CRC_CAP && !(MOD_FRAME_CRC && MOD_STICK_ASYNC)
 #error "MOD_CRC_CAP keeps the report floor of change 7 (MOD_STICK_ASYNC) with change 8 (MOD_FRAME_CRC)"
+#endif
+#if MOD_KEY_FAST && !(MOD_STICK_ASYNC && MOD_FRAME_CRC)
+#error "MOD_KEY_FAST sends key edges from the report path of change 7 (MOD_STICK_ASYNC), only with the CRC of change 8"
 #endif
 #if MOD_I2C_DELAY && (MOD_I2C_DELAY < 1 || MOD_I2C_DELAY > 7)
 #error "MOD_I2C_DELAY is 1 to 7, below the stock delay_us(8)"
