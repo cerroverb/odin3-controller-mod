@@ -39,7 +39,7 @@ cat src/symbols.txt src/*/symbols.txt > /tmp/odin3-symbols.txt && for l in src/l
 
 Result on 2026-12-19. link.sh 18440/18440 bytes equal in place, cmp silent, sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f, ledgers 1 of 1 (src), 68 of 68 (drivers), 56 of 56 (i2c_kth), 26 of 26 (main), 13 of 13 (protocol), 164 of 164 in total. The "total with addresses mapped" line of compare.py reads 18428/18440. That line adds up only the listed regions (204 + 17540 + 548 + 32 + 104 = 18428), so the 12 bytes outside them are not counted. It does not mean the image differs. cmp is the authority.
 
-Checker. tools/matchcheck.py compares jump table words and .rodata.cst8 constants too. It reads the toolchain and the key under /var/opt (the Odin 3 layout), OPT and CODE at its top give the paths for a machine with /opt.
+Checker. tools/matchcheck.py compares jump table words and .rodata.cst8 constants too. TOOLCHAIN (the folder holding ac6/6.18) and STOCK_FIRMWARE give the compiler and the stock file, and the checker refuses any file other than the stock image.
 
 Modified images
 

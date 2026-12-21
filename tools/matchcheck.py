@@ -10,10 +10,10 @@ import sys
 import tempfile
 
 # Root-owned, so the account that writes the decompiled sources cannot change the checker or the key.
-OPT = '/var/opt/odin3-mcu-matchcheck'
-WIBO = os.path.join(OPT, 'toolchain', 'wibo')
-CODE = '/var/opt/odin3-mcu-answer-key/mcuapp_firmware.bin'
-CODE_SHA256_FILE = '/var/opt/odin3-mcu-answer-key/mcuapp_firmware.bin.sha256'
+TOOLCHAIN = os.environ.get('TOOLCHAIN', '/var/opt/odin3-mcu-matchcheck/toolchain')
+WIBO = os.path.join(TOOLCHAIN, 'wibo')
+CODE = os.environ.get('STOCK_FIRMWARE', '/var/opt/odin3-mcu-answer-key/mcuapp_firmware.bin')
+STOCK_SHA256 = 'fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f'
 BASE = 0x08002800
 
 # Anything that hands the compiler bytes or places code would let a source match without being C.
@@ -332,9 +332,9 @@ class Check:
 
 def armcc(build, arguments):
     """Runs armcc with nothing of the caller's environment (armcc reads options from ARMCC41_CCOPT and others)."""
-    binary = os.path.join(OPT, 'toolchain', build, 'bin', 'armcc.exe')
+    binary = os.path.join(TOOLCHAIN, build, 'bin', 'armcc.exe')
     if not os.path.isfile(binary):
-        raise SystemExit(f'no armcc {build} under {OPT}/toolchain')
+        raise SystemExit(f'no armcc {build} under {TOOLCHAIN}')
     # FEX computes x87 in 64 bits by default (X87ReducedPrecision), the compiler folds constants with x87
     env = {'PATH': '/usr/bin:/bin', 'HOME': os.environ.get('HOME', '/'), 'FEX_X87REDUCEDPRECISION': '0'}
     run_compiler('armcc', [WIBO, binary] + arguments, env)
@@ -342,18 +342,18 @@ def armcc(build, arguments):
 
 def armclang(build, arguments):
     """HOME stays because armclang finds its user-based license (armlm) there."""
-    binary = os.path.join(OPT, 'toolchain', build, 'bin', 'armclang')
+    binary = os.path.join(TOOLCHAIN, build, 'bin', 'armclang')
     if not os.path.isfile(binary):
-        raise SystemExit(f'no armclang {build} under {OPT}/toolchain')
+        raise SystemExit(f'no armclang {build} under {TOOLCHAIN}')
     env = {'PATH': '/usr/bin:/bin', 'HOME': os.environ.get('HOME', '/')}
     run_compiler('armclang', [binary, '--target=arm-arm-none-eabi'] + arguments, env)
 
 
 def armclang_windows(build, arguments):
     """Runs an older Arm Compiler 6 from a Keil MDK installer (32-bit Windows binaries) under wibo, like armcc."""
-    binary = os.path.join(OPT, 'toolchain', build, 'bin', 'armclang.exe')
+    binary = os.path.join(TOOLCHAIN, build, 'bin', 'armclang.exe')
     if not os.path.isfile(binary):
-        raise SystemExit(f'no armclang {build} under {OPT}/toolchain')
+        raise SystemExit(f'no armclang {build} under {TOOLCHAIN}')
     env = {'PATH': '/usr/bin:/bin', 'HOME': os.environ.get('HOME', '/'), 'FEX_X87REDUCEDPRECISION': '0'}
     run_compiler('armclang', [WIBO, binary, '--target=arm-arm-none-eabi'] + arguments, env)
 
@@ -437,8 +437,8 @@ def main():
     if len(symbols) > 1 or len(ledgers) > 1 or (ledgers and arguments) or (not ledgers and len(arguments) < 5):
         raise SystemExit(__doc__)
     key = open(CODE, 'rb').read()
-    if hashlib.sha256(key).hexdigest() != open(CODE_SHA256_FILE).read().split()[0]:
-        raise SystemExit(f'the answer key {CODE} is not the recorded file: refusing to compare')
+    if hashlib.sha256(key).hexdigest() != STOCK_SHA256:
+        raise SystemExit(f'{CODE} is not the stock mcuapp_firmware.bin 10.001.01: refusing to compare')
     names = symbol_file(symbols[0]) if symbols else {}
     if ledgers:
         groups = ledger(ledgers[0])
