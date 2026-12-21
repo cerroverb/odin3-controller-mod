@@ -15,7 +15,7 @@ from unicorn.arm_const import (UC_ARM_REG_IPSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC
                                UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_SP, UC_CPU_ARM_CORTEX_M0)
 
 MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TC = "/opt/odin3-mcu-matchcheck/toolchain/ac6/6.18/bin"         # Linux build machine
+TC = os.environ.get("TOOLCHAIN", "/opt/odin3-mcu-matchcheck/toolchain") + "/ac6/6.18/bin"
 if not os.path.isdir(TC):
     TC = "/var/opt/odin3-mcu-matchcheck/toolchain/ac6/6.18/bin"  # the Ultra
 if not os.path.isdir(TC):

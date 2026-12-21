@@ -3,8 +3,8 @@
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd); P=$(dirname "$(dirname "$HERE")")
 ROOT=/opt; [ -d /opt/odin3-mcu-matchcheck ] || ROOT=/var/opt
-TC=$ROOT/odin3-mcu-matchcheck/toolchain/ac6/6.18/bin
-KEY=$ROOT/odin3-mcu-answer-key/mcuapp_firmware.bin
+TC=${TOOLCHAIN:-$ROOT/odin3-mcu-matchcheck/toolchain}/ac6/6.18/bin
+KEY=${STOCK_FIRMWARE:-$ROOT/odin3-mcu-answer-key/mcuapp_firmware.bin}
 SCRATCH=${SCRATCH:-/tmp/odin3-hybrid}
 KEEP=${KEEP:---keep=uart1_send_byte}
 rm -rf "$SCRATCH"; mkdir -p "$SCRATCH/build/obj"; cp -r "$P/src" "$SCRATCH/src"

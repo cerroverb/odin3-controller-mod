@@ -5,9 +5,9 @@ STEP7_SHA256=e8f99940e37f5ff3a9fe7a8a51e18d0c37c5b827660f72edf981b087769d7261
 set -eu
 # /opt is read-only on the Odin 3
 ROOT=/opt; [ -d /opt/odin3-mcu-matchcheck ] || ROOT=/var/opt
-TOOLCHAIN=$ROOT/odin3-mcu-matchcheck/toolchain
+TOOLCHAIN=${TOOLCHAIN:-$ROOT/odin3-mcu-matchcheck/toolchain}
 TC=$TOOLCHAIN/ac6/6.18/bin
-KEY=$ROOT/odin3-mcu-answer-key/mcuapp_firmware.bin
+KEY=${STOCK_FIRMWARE:-$ROOT/odin3-mcu-answer-key/mcuapp_firmware.bin}
 FLAGS="--target=arm-arm-none-eabi -mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g"
 STOCK_STACK=2048
 STOCK_SP=0x20001120

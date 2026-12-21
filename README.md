@@ -13,6 +13,8 @@ Controller firmware mod for the AYN Odin 3 and Odin 3 Portal. 1000 reports per s
 
 Needs Armada with the rsinput patches 1325 to 1331 (cerroverb/armada-rsinput) and the stock /vendor/firmware/mcuapp_firmware.bin (10.001.01, sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f).
 
+To rebuild the decompile and the images from source instead, set TOOLCHAIN to your Arm Compiler 6.18 folder (holding ac6/6.18/bin) and STOCK_FIRMWARE to your stock file, then run build/link.sh and mod/build.sh (docs/BUILD.md).
+
 ```
 echo "=== build the images from the stock file ==="
 python3 -I patcher/apply_patch.py mcuapp_firmware.bin

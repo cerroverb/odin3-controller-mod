@@ -2,8 +2,8 @@
 set -eu
 # /opt is read-only on the Odin 3
 ROOT=/opt; [ -d /opt/odin3-mcu-matchcheck ] || ROOT=/var/opt
-TC=$ROOT/odin3-mcu-matchcheck/toolchain/ac6/6.18/bin
-KEY=$ROOT/odin3-mcu-answer-key/mcuapp_firmware.bin
+TC=${TOOLCHAIN:-$ROOT/odin3-mcu-matchcheck/toolchain}/ac6/6.18/bin
+KEY=${STOCK_FIRMWARE:-$ROOT/odin3-mcu-answer-key/mcuapp_firmware.bin}
 cd "$(dirname "$0")"
 python3 -I ../tools/functions.py "$KEY" > key-functions.txt
 { cat ../src/symbols.txt ../src/*/symbols.txt
