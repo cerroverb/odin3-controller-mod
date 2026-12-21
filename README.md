@@ -1,4 +1,4 @@
-Controller firmware mod for the AYN Odin 3 and Odin 3 Portal. 1000 reports per second instead of 344, with a CRC on every report. No AYN code or bytes are included, the patcher builds the images from your own stock firmware.
+Controller firmware mod for the AYN Odin 3 and Odin 3 Portal. 1000 reports per second instead of 344, with a CRC on every report. No AYN firmware bytes are included, the patcher builds the images from your own stock firmware.
 
 | Odin 3 Ultra | stock | uncapped | capped |
 |---|---|---|---|
@@ -40,8 +40,10 @@ Flash the stock file the same way to go back. If a flash fails, write power_cycl
 
 Tested on one Ultra and one Portal. Use at your own risk.
 
+src/ is the matching decompile of the stock firmware. With Arm Compiler 6.18 and the stock file in place (docs/BUILD.md), build/link.sh rebuilds it byte-identical and mod/build.sh builds the mod images.
+
 docs/ has the firmware analysis, the build notes and every device test.
 
 Thanks to AYNThorOS/thor-gamepad-mcu (BSD-3-Clause) for the recovery, link and key code, Iscle's thor-gamepad.c (GPL-2.0-only) for mcuflash.py, Zephyr's crc16_sw.c (Apache-2.0), and portare-ch/portareos issue 447 for the update protocol notes.
 
-GPL-3.0-or-later for my own code, except mod/src which is MIT (mod/src/LICENSE) so it can be built into AYN's firmware. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr). The stock firmware belongs to AYN and is not part of this repository.
+GPL-3.0-or-later for my own code, except mod/src which is MIT (mod/src/LICENSE) so it can be built into AYN's firmware. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr). The GD32E23x library and startup file keep their BSD-3-Clause headers. The decompiled firmware code reproduces AYN's program and is not licensed by me. The stock firmware binary belongs to AYN and is not part of this repository.

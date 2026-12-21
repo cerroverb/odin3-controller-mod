@@ -1,4 +1,4 @@
-"""Usage, from mod/: .venv/bin/python -I test/run_tests.py (needs the decompile build tree). Exit status 1 when a check fails."""
+"""Usage, from mod/: .venv/bin/python -I test/run_tests.py. Exit status 1 when a check fails."""
 import binascii
 import bisect
 import math

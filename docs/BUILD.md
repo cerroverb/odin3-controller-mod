@@ -1,4 +1,4 @@
-Rebuilding the Odin 3 controller MCU application image from src/ and checking that it is the stock firmware byte for byte. State 2026-12-19, checked on an aarch64 Arch Linux ARM machine. src/ is decompiled AYN code and is not in this repository.
+Rebuilding the Odin 3 controller MCU application image from src/ and checking that it is the stock firmware byte for byte. State 2026-12-19, checked on an aarch64 Arch Linux ARM machine. src/ is decompiled AYN code.
 
 The result is build/odin.bin, 18440 bytes, sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f, the same file as the stock mcuapp_firmware.bin (version 10.001.01, 2025-12-12) that AYN ships for the Odin 3 and the Odin 3 Portal. The image is linked at 0x08002800, behind the 10 KB bootloader, which is not part of it.
 

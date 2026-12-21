@@ -1,6 +1,6 @@
 Odin 3 controller MCU application firmware, how it works (state 2026-12-19)
 
-This describes the stock application image mcuapp_firmware.bin (18440 bytes, linked at 0x08002800, version 10.001.01 of 2025-12-12, sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f) as reconstructed in a matching decompile, which is not published. build/link.sh rebuilds a byte-identical image from that source. Addresses are image addresses. Every statement comes from the code unless it ends with "(inference)". Nothing here was measured on hardware.
+This describes the stock application image mcuapp_firmware.bin (18440 bytes, linked at 0x08002800, version 10.001.01 of 2025-12-12, sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f) as reconstructed in src/. build/link.sh rebuilds a byte-identical image from src/ (steps in docs/BUILD.md). Addresses are image addresses. Every statement comes from the code unless it ends with "(inference)". Nothing here was measured on hardware.
 
 Chip and image
 

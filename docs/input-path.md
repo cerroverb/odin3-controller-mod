@@ -1,4 +1,4 @@
-Input path of the Odin 3 controller MCU firmware (image 10.001.01, 2025-12-12), from the matching decompile (not published). Addresses are in the image linked at 0x08002800. Timings marked "estimate" come from instruction counts, not from hardware. docs/firmware-overview.md has the full description and the evidence.
+Input path of the Odin 3 controller MCU firmware (image 10.001.01, 2025-12-12), from the decompile in src/. Addresses are in the image linked at 0x08002800. Timings marked "estimate" come from instruction counts, not from hardware. docs/firmware-overview.md has the full description and the evidence.
 
 Chip and build
 - GigaDevice GD32E23x (Cortex-M23 class part run as Cortex-M0 code), 12 MHz crystal, PLL x6 = 72 MHz, AHB and APB at 72 MHz.

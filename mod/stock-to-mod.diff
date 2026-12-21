@@ -1,0 +1,1111 @@
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/drivers/fputc.c src/drivers/fputc.c
+--- ../src/drivers/fputc.c	2026-12-21 09:09:48.779741503 +0000
++++ src/drivers/fputc.c	2026-12-21 09:09:48.762199574 +0000
+@@ -2,9 +2,23 @@
+ /* stdio.h of Arm Compiler holds pragmas, so FILE is declared here as stdio.h does */
+ typedef struct __FILE FILE;
+ #include "board.h"
++#include "../include/mod_config.h"
++#include "../diag/diag.h"
+ 
+ int fputc(int ch, FILE *f)
+ {
++#if MOD_LINK_SPEED
++    /* Waiting here inside an interrupt loses host bytes, USART1 keeps only the newest one */
++    if (__builtin_arm_rsr("ipsr")) {
++#if MOD_DIAG
++        diag_debug_char(1);
++#endif
++        return ch;
++    }
++#endif
++#if MOD_DIAG
++    diag_debug_char(0);
++#endif
+     usart_data_transmit(USART0, (uint8_t)ch);
+     while (RESET == usart_flag_get(USART0, USART_FLAG_TBE))
+         ;
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/drivers/timer_config.c src/drivers/timer_config.c
+--- ../src/drivers/timer_config.c	2026-12-21 09:09:48.780887688 +0000
++++ src/drivers/timer_config.c	2026-12-21 09:09:48.763335291 +0000
+@@ -1,6 +1,13 @@
+ /* TIMER2 time base, as timer_config() of the GD32E23x examples */
+ #include "board.h"
+ 
++#if MOD_ADC_TRIGGER_SCAN
++/* Change 5 (mod/README.md): an update every 55 us, at or above the time of one ADC scan (about 53 us) */
++#define TIMER2_PERIOD 54
++#else
++#define TIMER2_PERIOD 10
++#endif
++
+ void timer_config(void)
+ {
+     timer_parameter_struct timer_initpara;
+@@ -12,7 +19,7 @@
+     timer_initpara.prescaler         = 71;
+     timer_initpara.alignedmode       = TIMER_COUNTER_EDGE;
+     timer_initpara.counterdirection  = TIMER_COUNTER_UP;
+-    timer_initpara.period            = 10;
++    timer_initpara.period            = TIMER2_PERIOD;
+     timer_initpara.clockdivision     = TIMER_CKDIV_DIV1;
+     timer_initpara.repetitioncounter = 0;
+     timer_init(TIMER2, &timer_initpara);
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/drivers/uart1.c src/drivers/uart1.c
+--- ../src/drivers/uart1.c	2026-12-21 09:09:48.782445465 +0000
++++ src/drivers/uart1.c	2026-12-21 09:09:48.764790105 +0000
+@@ -1,4 +1,5 @@
+ /* Android link UART USART1 on PA2 and PA3, 115200 8N1 */
++#include <string.h>
+ #include "board.h"
+ 
+ void uart1_config(void)
+@@ -22,8 +23,50 @@
+     DMA_Config();
+ }
+ 
++#if MOD_TX_DMA
++/* Frames go out by DMA channel 3, which DMA_Config sets up (memory to USART1_TDATA, 8 bit, USART1 DENT on)
++   and leaves disabled. The restart sequence (channel off, flags cleared, address and count, channel on)
++   follows tx_kick() in src/link.c of AYNThorOS/thor-gamepad-mcu (https://github.com/AYNThorOS/thor-gamepad-mcu,
++   commit 8b3df3f, Copyright (c) 2026, The ThorOS Project, BSD-3-Clause, see ../recovery/LICENSE-ThorOS). */
++extern uint8_t usart1_dma_tx_buffer[USART1_DMA_TX_SIZE];
++
++static unsigned int uart1_dma_bytes_left(void)
++{
++    if (!(DMA_CH3CTL & DMA_CHXCTL_CHEN))
++        return 0;
++    return DMA_CH3CNT;
++}
++
++#if MOD_STICK_ASYNC
++unsigned int uart1_tx_bytes_left(void)
++{
++    return uart1_dma_bytes_left();
++}
++#endif
++
++void uart1_tx_wait(unsigned int bytes_left)
++{
++    while (uart1_dma_bytes_left() > bytes_left)
++        ;
++}
++
++void uart1_send_frame_dma(const uint8_t *frame, uint16_t length)
++{
++    uart1_tx_wait(0);
++    memcpy(usart1_dma_tx_buffer, frame, length);
++    DMA_CH3CTL &= ~DMA_CHXCTL_CHEN;
++    DMA_INTC = DMA_FLAG_ADD(DMA_INTC_GIFC, DMA_CH3);
++    DMA_CH3MADDR = (uint32_t)usart1_dma_tx_buffer;
++    DMA_CH3CNT = length;
++    DMA_CH3CTL |= DMA_CHXCTL_CHEN;
++}
++#endif
++
+ void uart1_send_byte(uint8_t ch)
+ {
++#if MOD_TX_DMA
++    uart1_tx_wait(0);
++#endif
+     while (RESET == usart_flag_get(USART1, USART_FLAG_TBE))
+         ;
+     usart_data_transmit(USART1, ch);
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/drivers/uart1_frame.c src/drivers/uart1_frame.c
+--- ../src/drivers/uart1_frame.c	2026-12-21 09:09:48.783242503 +0000
++++ src/drivers/uart1_frame.c	2026-12-21 09:09:48.765353511 +0000
+@@ -1,5 +1,8 @@
+ /* Android link frame helpers, names inferred from the code order */
+ #include "board.h"
++#if MOD_FRAME_CRC
++#include "../link/link_speed.h"
++#endif
+ 
+ /* frame sequence number, 1 to 255 */
+ int mcu_frame_seq;
+@@ -36,11 +39,21 @@
+     else
+         mcu_frame_seq++;
+     frame[FRAME_SEQ] = mcu_frame_seq;
++#if MOD_FRAME_CRC
++    if (link_report_crc && frame[FRAME_CMD] == FRAME_CMD_STATUS)
++        checksum_index = link_report_crc_append(frame);
++#endif
+     end = ((struct frame_head *)frame)->length + FRAME_DATA;
+     checksum = 0;
+     for (i = FRAME_SEQ; i < end; i++)
+         checksum ^= frame[i];
+     frame[checksum_index] = checksum;
++#if MOD_TX_DMA
++    if (checksum_index < USART1_DMA_TX_SIZE) {
++        uart1_send_frame_dma(frame, checksum_index + 1);
++        return;
++    }
++#endif
+     for (n = 0; n < (uint16_t)(checksum_index + 1); n++)
+         uart1_send_byte(frame[n]);
+ }
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/i2c_kth/data.c src/i2c_kth/data.c
+--- ../src/i2c_kth/data.c	2026-12-21 09:09:48.784062249 +0000
++++ src/i2c_kth/data.c	2026-12-21 09:09:48.766167267 +0000
+@@ -1,6 +1,10 @@
+ /* Stick sensor sampling and the two 128-sample ADC averages. */
+ #include "i2c_kth.h"
+ #include "../include/odin3_mcu.h"
++#include "../diag/diag.h"
++#if MOD_STICK_ASYNC
++#include "stick_async.h"
++#endif
+ 
+ #define ADC_SAMPLES 128
+ /* Second averaging stage has length 0 here, the clamp form reproduces the firmware code */
+@@ -21,9 +25,18 @@
+ 
+ void data_acquire(void)
+ {
++#if MOD_STICK_ASYNC
++    /* change 7: the stepped read run to its end, which also updates the report axes */
++    stick_read_blocking();
++#else
++#if MOD_DIAG
++    diag_stick_read();
++#else
+     KTH577XReadMeasureData();
++#endif
+     get_left_stick(&joystick_report.record.left_axis[0], &joystick_report.record.left_axis[1]);
+     get_right_stick(&joystick_report.record.right_axis[0], &joystick_report.record.right_axis[1]);
++#endif
+ }
+ 
+ int data_filter_adc0(int sample)
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/i2c_kth/delay.c src/i2c_kth/delay.c
+--- ../src/i2c_kth/delay.c	2026-12-19 15:27:43.029672801 +0000
++++ src/i2c_kth/delay.c	2026-12-21 09:09:48.766722027 +0000
+@@ -1,6 +1,10 @@
+ /* Busy-wait delays. delay_ms assumes that mcu_time_ms wraps at 60000. */
+ #include <stdint.h>
+ #include "../include/odin3_mcu.h"
++#include "../include/mod_config.h"
++#if MOD_RECOVERY
++#include "../recovery/recovery.h"
++#endif
+ 
+ #define TICK_WRAP 60000U
+ 
+@@ -11,6 +15,10 @@
+     volatile uint32_t start = mcu_time_ms;
+ 
+     for (;;) {
++#if MOD_RECOVERY
++        /* Ends only when the time base runs, which is what the feed checks */
++        recovery_feed_watchdog();
++#endif
+         if (mcu_time_ms >= start) {
+             if (mcu_time_ms - start >= ms)
+                 break;
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/i2c_kth/i2c_kth.h src/i2c_kth/i2c_kth.h
+--- ../src/i2c_kth/i2c_kth.h	2026-12-19 15:43:50.909175522 +0000
++++ src/i2c_kth/i2c_kth.h	2026-12-20 06:48:30.050170975 +0000
+@@ -3,6 +3,7 @@
+ 
+ #include <stdint.h>
+ #include "../include/odin3_mcu.h"
++#include "../include/mod_config.h"
+ 
+ /* One bit-banged I2C bus: pin operations and the half-bit delay (delay_us loops). */
+ typedef struct {
+@@ -58,6 +59,13 @@
+ 
+ int puts(const char *s);
+ 
++/* Debug line of a missing acknowledge (USART0, polled, about 2.3 ms per line at 115200). */
++#if MOD_QUIET_I2C
++#define IIC_FAIL_PRINTF(...) ((void)0)
++#else
++#define IIC_FAIL_PRINTF(...) printf(__VA_ARGS__)
++#endif
++
+ uint8_t KTH577XReadDataIIC_DUAL(uint8_t mode, uint16_t wait);
+ uint8_t KTH577XReadMeasureData(void);
+ uint8_t KTH577XReadReg(uint8_t reg, uint8_t *left, uint8_t *right, uint8_t len);
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/i2c_kth/iic.c src/i2c_kth/iic.c
+--- ../src/i2c_kth/iic.c	2026-12-19 09:49:51.000000000 +0000
++++ src/i2c_kth/iic.c	2026-12-20 06:10:41.910396277 +0000
+@@ -1,5 +1,7 @@
+ /* Bit-banged I2C on the two KTH577X stick sensor buses. The _dual functions drive both buses in step. */
++#include "../include/mod_config.h"
+ #include "i2c_kth.h"
++#include "../diag/diag.h"
+ 
+ #define BUS (*kth57cc_iic_current)
+ #define BUS0 kth57cc_iic_00_left
+@@ -83,6 +85,8 @@
+     return receive;
+ }
+ 
++#if !MOD_FAST_I2C
++/* Change 4 has its own iic_read_byte_dual and iic_send_byte_dual (iic_fast.c). */
+ void iic_read_byte_dual(uint8_t *left, uint8_t *right)
+ {
+     uint8_t i = 8;
+@@ -104,6 +108,7 @@
+         delay_us(BUS.delay);
+     }
+ }
++#endif
+ 
+ void iic_send_byte(uint8_t txd)
+ {
+@@ -125,6 +130,7 @@
+     }
+ }
+ 
++#if !MOD_FAST_I2C
+ void iic_send_byte_dual(uint8_t txd)
+ {
+     uint8_t t;
+@@ -152,6 +158,7 @@
+         txd <<= 1;
+     }
+ }
++#endif
+ 
+ void iic_start(void)
+ {
+@@ -234,10 +241,12 @@
+         err_time++;
+         delay_us(BUS.delay);
+         if (err_time > 250) {
++            DIAG_ACK(DIAG_ACK_SINGLE, kth57cc_iic_current == &BUS1, err_time, 1);
+             iic_stop();
+             return 1;
+         }
+     }
++    DIAG_ACK(DIAG_ACK_SINGLE, kth57cc_iic_current == &BUS1, err_time, 0);
+     BUS.scl_low();
+     return 0;
+ }
+@@ -245,6 +254,9 @@
+ uint8_t iic_wait_ack_dual(void)
+ {
+     uint8_t err_time;
++#if MOD_DIAG
++    uint8_t left_polls;
++#endif
+ 
+     BUS0.sda_in();
+     BUS0.scl_high();
+@@ -256,21 +268,29 @@
+         delay_us(BUS.delay);
+         err_time++;
+         if (err_time > 250) {
++            DIAG_ACK(diag_dual_stage, SENSOR_LEFT, err_time, 1);
+             kth57cc_iic_current = &BUS0;
+             iic_stop();
+             return 1;
+         }
+     }
++    DIAG_ACK(diag_dual_stage, SENSOR_LEFT, err_time, 0);
++#if MOD_DIAG
++    /* the right bus continues the stock count of the left one */
++    left_polls = err_time;
++#endif
+     BUS0.scl_low();
+     while (BUS1.sda_read()) {
+         delay_us(BUS.delay);
+         err_time++;
+         if (err_time > 250) {
++            DIAG_ACK(diag_dual_stage, SENSOR_RIGHT, err_time - left_polls, 1);
+             kth57cc_iic_current = &BUS1;
+             iic_stop();
+             return 1;
+         }
+     }
++    DIAG_ACK(diag_dual_stage, SENSOR_RIGHT, err_time - left_polls, 0);
+     BUS1.scl_low();
+     return 0;
+ }
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/i2c_kth/kth577x.c src/i2c_kth/kth577x.c
+--- ../src/i2c_kth/kth577x.c	2026-12-21 09:09:48.784654299 +0000
++++ src/i2c_kth/kth577x.c	2026-12-21 09:09:48.768625774 +0000
+@@ -2,6 +2,7 @@
+ #include <string.h>
+ #include "i2c_kth.h"
+ #include "../include/odin3_mcu.h"
++#include "../diag/diag.h"
+ 
+ uint8_t KTH577XAddress = 0x50;
+ uint8_t axis_data_left[5];
+@@ -49,6 +50,7 @@
+ 
+     iic_start_dual();
+     iic_send_byte_dual(KTH577XAddress | I2C_READ);
++    DIAG_DUAL_STAGE(DIAG_ACK_READ_ADDRESS);
+     if (iic_wait_ack_dual()) {
+         iic_stop_dual();
+         return 1;
+@@ -96,20 +98,20 @@
+         measure = axis_data_right;
+     if (iic_wait_ack() == 1) {
+ #line 111
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     iic_send_byte(KTH577X_CMD_MEASURE);
+     if (iic_wait_ack() == 1) {
+ #line 118
+-        printf("iic error %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_MEASURE);
++        IIC_FAIL_PRINTF("iic error %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_MEASURE);
+         return 1;
+     }
+     iic_start();
+     iic_send_byte(KTH577XAddress | I2C_READ);
+     if (iic_wait_ack() == 1) {
+ #line 126
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     delay_us(20);
+@@ -150,20 +152,20 @@
+         measure = axis_data_right;
+     if (iic_wait_ack() == 1) {
+ #line 680
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     iic_send_byte(KTH577X_CMD_READ_RAW);
+     if (iic_wait_ack() == 1) {
+ #line 687
+-        printf("iic error %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_READ_REG);
++        IIC_FAIL_PRINTF("iic error %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_READ_REG);
+         return 1;
+     }
+     iic_start();
+     iic_send_byte(KTH577XAddress | I2C_READ);
+     if (iic_wait_ack() == 1) {
+ #line 695
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     delay_us(80);
+@@ -260,32 +262,32 @@
+     iic_send_byte(KTH577XAddress);
+     if (iic_wait_ack() == 1) {
+ #line 210
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     iic_send_byte(KTH577X_CMD_READ_REG);
+     if (iic_wait_ack() == 1) {
+ #line 217
+-        printf("iic error %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_READ_REG);
++        IIC_FAIL_PRINTF("iic error %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_READ_REG);
+         return 1;
+     }
+     iic_send_byte(reg);
+     if (iic_wait_ack() == 1) {
+ #line 224
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     iic_send_byte(len / 2);
+     if (iic_wait_ack() == 1) {
+ #line 231
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     iic_start();
+     iic_send_byte(KTH577XAddress | I2C_READ);
+     if (iic_wait_ack() == 1) {
+ #line 239
+-        printf("iic error %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("iic error %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     delay_ms(3);
+@@ -309,18 +311,20 @@
+ {
+     iic_start_dual();
+     iic_send_byte_dual(KTH577XAddress);
++    DIAG_DUAL_STAGE(DIAG_ACK_ADDRESS);
+     if (iic_wait_ack_dual()) {
+         iic_stop_dual();
+ #line 32
+-        printf("%s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF("%s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     while (len) {
+         iic_send_byte_dual(*cmd);
++        DIAG_DUAL_STAGE(DIAG_ACK_COMMAND);
+         if (iic_wait_ack_dual()) {
+             iic_stop_dual();
+ #line 40
+-            printf("%s %d\r\n", __func__, __LINE__);
++            IIC_FAIL_PRINTF("%s %d\r\n", __func__, __LINE__);
+             return 1;
+         }
+         cmd++;
+@@ -350,32 +354,32 @@
+     iic_send_byte(KTH577XAddress);
+     if (iic_wait_ack() == 1) {
+ #line 283
+-        printf(" wait ack fail %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF(" wait ack fail %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     iic_send_byte(KTH577X_CMD_WRITE_REG);
+     if (iic_wait_ack() == 1) {
+ #line 290
+-        printf(" wait ack fail %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_WRITE_REG);
++        IIC_FAIL_PRINTF(" wait ack fail %s %d %x\r\n", __func__, __LINE__, KTH577X_CMD_WRITE_REG);
+         return 1;
+     }
+     iic_send_byte(reg);
+     if (iic_wait_ack() == 1) {
+ #line 297
+-        printf(" wait ack fail %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF(" wait ack fail %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     iic_send_byte(len / 2);
+     if (iic_wait_ack() == 1) {
+ #line 304
+-        printf(" wait ack fail %s %d reg %x \r\n", __func__, __LINE__, reg);
++        IIC_FAIL_PRINTF(" wait ack fail %s %d reg %x \r\n", __func__, __LINE__, reg);
+         return 1;
+     }
+     for (i = 0; i < len; i++) {
+         iic_send_byte(reg_bytes[i]);
+         if (iic_wait_ack() == 1) {
+ #line 312
+-            printf(" wait ack fail %s %d\r\n", __func__, __LINE__);
++            IIC_FAIL_PRINTF(" wait ack fail %s %d\r\n", __func__, __LINE__);
+             return 1;
+         }
+     }
+@@ -383,7 +387,7 @@
+     iic_send_byte(KTH577XAddress | I2C_READ);
+     if (iic_wait_ack() == 1) {
+ #line 321
+-        printf(" wait ack fail %s %d\r\n", __func__, __LINE__);
++        IIC_FAIL_PRINTF(" wait ack fail %s %d\r\n", __func__, __LINE__);
+         return 1;
+     }
+     delay_ms(5);
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/i2c_kth/kth577x_measure.c src/i2c_kth/kth577x_measure.c
+--- ../src/i2c_kth/kth577x_measure.c	2026-12-19 15:32:06.365019051 +0000
++++ src/i2c_kth/kth577x_measure.c	2026-12-21 09:09:48.769426875 +0000
+@@ -1,7 +1,12 @@
+ /* Starts a measurement on both sensors and reads it back. */
++#include "../include/mod_config.h"
+ #include "i2c_kth.h"
+ 
++#if MOD_I2C_DELAY
++static uint8_t read_measure_data(void)
++#else
+ uint8_t KTH577XReadMeasureData(void)
++#endif
+ {
+     uint8_t cmd = KTH577X_CMD_MEASURE;
+ 
+@@ -9,3 +14,19 @@
+         return 1;
+     return 0;
+ }
++
++#if MOD_I2C_DELAY
++/* Fallback of change 4, the stock read with a shorter wait */
++uint8_t KTH577XReadMeasureData(void)
++{
++    uint16_t stock_delay = kth57cc_iic_00_left.delay;
++    uint8_t ret;
++
++    kth57cc_iic_00_left.delay = MOD_I2C_DELAY;
++    kth57cc_iic_01_right.delay = MOD_I2C_DELAY;
++    ret = read_measure_data();
++    kth57cc_iic_00_left.delay = stock_delay;
++    kth57cc_iic_01_right.delay = stock_delay;
++    return ret;
++}
++#endif
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/include/mod_config.h src/include/mod_config.h
+--- ../src/include/mod_config.h	1970-01-01 00:00:00.000000000 +0000
++++ src/include/mod_config.h	2026-12-21 05:06:35.592195882 +0000
+@@ -0,0 +1,133 @@
++/* All off builds the stock image byte for byte (mod/README.md). */
++#ifndef MOD_CONFIG_H
++#define MOD_CONFIG_H
++
++#ifndef MOD_RECOVERY
++#define MOD_RECOVERY 0
++#endif
++
++#ifndef MOD_TX_DMA
++#define MOD_TX_DMA 0
++#endif
++
++/* The stick read takes 7 to 10 byte times at 115200, so it ends near the end of the previous frame. */
++#ifndef MOD_TX_LEAD_BYTES
++#define MOD_TX_LEAD_BYTES 8
++#endif
++
++#ifndef MOD_DIAG
++#define MOD_DIAG 0
++#endif
++
++/* The GENI host UART hands bytes over only after an idle gap, so reports during a switch hold the reply back. */
++#ifndef MOD_LINK_QUIET
++#define MOD_LINK_QUIET 0
++#endif
++
++#ifndef MOD_STICK_ASYNC
++#define MOD_STICK_ASYNC 0
++#endif
++
++/* Longest frame is 65 bytes, the diag status reply 189, with MOD_STICK_ASYNC 197. */
++#if MOD_DIAG && MOD_STICK_ASYNC
++#define USART1_DMA_TX_SIZE 200
++#elif MOD_DIAG
++#define USART1_DMA_TX_SIZE 192
++#else
++#define USART1_DMA_TX_SIZE 72
++#endif
++
++#ifndef MOD_LINK_SPEED
++#define MOD_LINK_SPEED 0
++#endif
++
++#ifndef MOD_FAST_I2C
++#define MOD_FAST_I2C 0
++#endif
++
++/* Replaces the stock delay_us(8) of the stick read, 0 keeps it. */
++#ifndef MOD_I2C_DELAY
++#define MOD_I2C_DELAY 0
++#endif
++
++#ifndef MOD_I2C_SAMPLE_LATE
++#define MOD_I2C_SAMPLE_LATE 0
++#endif
++
++/* One ADC scan of both channels takes about 53 us, so a trigger every 11 us gains nothing. */
++#ifndef MOD_ADC_TRIGGER_SCAN
++#define MOD_ADC_TRIGGER_SCAN 0
++#endif
++
++#ifndef MOD_LOOP_IDLE
++#define MOD_LOOP_IDLE 0
++#endif
++
++/* Each missed acknowledge prints 26 characters on USART0, 2.26 ms per failed read. */
++#ifndef MOD_QUIET_I2C
++#define MOD_QUIET_I2C 0
++#endif
++
++#ifndef MOD_FRAME_CRC
++#define MOD_FRAME_CRC 0
++#endif
++
++/* Without the 1 ms floor the line never idles and the GENI host UART loses bytes. */
++#ifndef MOD_CRC_CAP
++#define MOD_CRC_CAP 0
++#endif
++
++#ifndef MOD_KEY_FAST
++#define MOD_KEY_FAST 0
++#endif
++
++#if MOD_TX_DMA && !MOD_RECOVERY
++#error "MOD_TX_DMA needs MOD_RECOVERY: no image without the recovery layer may be flashed"
++#endif
++#if MOD_LINK_SPEED && !MOD_TX_DMA
++#error "MOD_LINK_SPEED is built on change 2 (MOD_TX_DMA): the switch waits for the DMA transmit path"
++#endif
++#if MOD_FAST_I2C && !MOD_RECOVERY
++#error "MOD_FAST_I2C needs MOD_RECOVERY: no image without the recovery layer may be flashed"
++#endif
++#if MOD_I2C_DELAY && !MOD_RECOVERY
++#error "MOD_I2C_DELAY needs MOD_RECOVERY: no image without the recovery layer may be flashed"
++#endif
++#if MOD_I2C_SAMPLE_LATE && !MOD_FAST_I2C
++#error "MOD_I2C_SAMPLE_LATE changes the bit loop of change 4 (MOD_FAST_I2C)"
++#endif
++#if MOD_QUIET_I2C && !MOD_RECOVERY
++#error "MOD_QUIET_I2C needs MOD_RECOVERY: no image without the recovery layer may be flashed"
++#endif
++#if MOD_ADC_TRIGGER_SCAN && !MOD_RECOVERY
++#error "MOD_ADC_TRIGGER_SCAN needs MOD_RECOVERY: no image without the recovery layer may be flashed"
++#endif
++#if MOD_LOOP_IDLE && !MOD_LINK_SPEED
++#error "MOD_LOOP_IDLE scales the transmit lead with the link rate of change 3 (MOD_LINK_SPEED)"
++#endif
++#if MOD_DIAG && !MOD_TX_DMA
++#error "MOD_DIAG times the transmit waits of change 2 (MOD_TX_DMA)"
++#endif
++#if MOD_DIAG && MOD_FAST_I2C
++#error "MOD_DIAG counts the acknowledge waits of the stock stick read (iic.c), not those of change 4"
++#endif
++#if MOD_STICK_ASYNC && !(MOD_I2C_DELAY && MOD_QUIET_I2C && MOD_LINK_SPEED) || MOD_STICK_ASYNC && (MOD_FAST_I2C || MOD_LOOP_IDLE)
++#error "MOD_STICK_ASYNC cuts the 4i stick read into steps: it needs MOD_I2C_DELAY, MOD_QUIET_I2C and MOD_LINK_SPEED, without MOD_FAST_I2C and MOD_LOOP_IDLE"
++#endif
++#if MOD_LINK_QUIET && !MOD_LINK_SPEED
++#error "MOD_LINK_QUIET holds reports back during a switch of change 3 (MOD_LINK_SPEED)"
++#endif
++#if MOD_FRAME_CRC && !MOD_LINK_SPEED
++#error "MOD_FRAME_CRC is asked for with the link speed request of change 3 (MOD_LINK_SPEED)"
++#endif
++#if MOD_CRC_CAP && !(MOD_FRAME_CRC && MOD_STICK_ASYNC)
++#error "MOD_CRC_CAP keeps the report floor of change 7 (MOD_STICK_ASYNC) with change 8 (MOD_FRAME_CRC)"
++#endif
++#if MOD_KEY_FAST && !(MOD_STICK_ASYNC && MOD_FRAME_CRC)
++#error "MOD_KEY_FAST sends key edges from the report path of change 7 (MOD_STICK_ASYNC), only with the CRC of change 8"
++#endif
++#if MOD_I2C_DELAY && (MOD_I2C_DELAY < 1 || MOD_I2C_DELAY > 7)
++#error "MOD_I2C_DELAY is 1 to 7, below the stock delay_us(8)"
++#endif
++
++#endif
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/include/odin3_mcu.h src/include/odin3_mcu.h
+--- ../src/include/odin3_mcu.h	2026-12-21 09:09:48.786494456 +0000
++++ src/include/odin3_mcu.h	2026-12-21 09:09:48.770266203 +0000
+@@ -4,6 +4,7 @@
+ 
+ #include <stddef.h>
+ #include <stdint.h>
++#include "mod_config.h"
+ 
+ /* Buttons, 1 = pressed, named after the rsinput driver keymap */
+ struct keys_low {
+@@ -157,12 +158,25 @@
+ void uart0_config(void);
+ void uart1_config(void);
+ void uart1_send_byte(uint8_t ch);
++#if MOD_TX_DMA
++/* Waits until at most bytes_left bytes of the frame in flight are left for the DMA to hand to USART1. */
++void uart1_tx_wait(unsigned int bytes_left);
++#if MOD_STICK_ASYNC
++/* Bytes of the frame in flight not yet handed to USART1, 0 when the channel is free. */
++unsigned int uart1_tx_bytes_left(void);
++#endif
++void uart1_send_frame_dma(const uint8_t *frame, uint16_t length);
++#endif
+ void waiting_queue_process(void);
+ void write_frame(uint8_t *frame, uint16_t checksum_index);
+ 
+ /* microlib output (debug UART through fputc) */
+ int printf(const char *format, ...);
+ int sprintf(char *buffer, const char *format, ...);
++#if MOD_DIAG
++extern volatile uint32_t diag_printf_calls;    /* diag/diag.c */
++#define printf(...) (diag_printf_calls++, printf(__VA_ARGS__))
++#endif
+ 
+ /* RAM objects used by more than one source file, one declaration each. The comment names the defining file. */
+ 
+@@ -226,6 +240,8 @@
+ /* time base (main/systick.c, main/system_init.c) */
+ extern uint32_t SystemCoreClock;
+ extern volatile uint32_t mcu_time_ms;       /* ms since boot */
++extern volatile uint32_t mcu_ticks;         /* SysTick ticks (10 kHz), wraps at MCU_TICKS_WRAP */
++#define MCU_TICKS_WRAP 60000
+ extern uint16_t tick_ms_pending;            /* ms steps not yet consumed by Timer_GetFlag */
+ 
+ /* parameters and state set from Android (protocol/protocol.c) */
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/main/dma_config.c src/main/dma_config.c
+--- ../src/main/dma_config.c	2026-12-19 15:41:03.934195031 +0000
++++ src/main/dma_config.c	2026-12-19 15:45:14.043429906 +0000
+@@ -1,8 +1,13 @@
+ #include "../drivers/gd32e23x.h"
++#include "../include/mod_config.h"
+ 
+ /* USART1 (0x40004400) DMA channels: CH3 transmit, CH4 receive (GD32E23x library calls) */
+ 
++#if MOD_TX_DMA
++uint8_t usart1_dma_tx_buffer[USART1_DMA_TX_SIZE];  /* USART1 DMA transmit buffer, used by uart1_send_frame_dma */
++#else
+ uint8_t usart1_dma_tx_buffer[32];  /* USART1 DMA transmit buffer */
++#endif
+ uint8_t usart1_dma_rx_buffer[32];  /* USART1 DMA receive buffer */
+ 
+ void DMA_Config(void)
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/main/handlers.c src/main/handlers.c
+--- ../src/main/handlers.c	2026-12-19 09:46:11.000000000 +0000
++++ src/main/handlers.c	2026-12-19 15:45:14.044314339 +0000
+@@ -1,12 +1,16 @@
++#include "../include/mod_config.h"
++
+ void NMI_Handler(void)
+ {
+ }
+ 
++#if !MOD_RECOVERY
+ void HardFault_Handler(void)
+ {
+     while (1)
+         ;
+ }
++#endif
+ 
+ void SVC_Handler(void)
+ {
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/main/joystick_process.c src/main/joystick_process.c
+--- ../src/main/joystick_process.c	2026-12-19 15:43:20.389011735 +0000
++++ src/main/joystick_process.c	2026-12-21 09:09:48.772265569 +0000
+@@ -1,10 +1,87 @@
+ #include "../include/odin3_mcu.h"
++#include "../diag/diag.h"
++#if MOD_LOOP_IDLE || MOD_LINK_QUIET || MOD_FRAME_CRC
++#include "../link/link_speed.h"
++#endif
++#if MOD_STICK_ASYNC
++#include "../i2c_kth/stick_async.h"
++#endif
++#if MOD_KEY_FAST
++#include "key_fast.h"
++#endif
++
++#if MOD_DIAG
++#define report_tx_wait diag_tx_wait
++#else
++#define report_tx_wait uart1_tx_wait
++#endif
+ 
+ #define REPORT_LENGTH 14            /* keys, triggers, axes */
+ #define REPORT_LENGTH_CAL 26        /* plus the raw sensor words */
+ 
+ sensor_flags data_cal_setup;
+ 
++#if MOD_STICK_ASYNC
++/* Change 7, one stick read step per loop pass, reports at most once per REPORT_PERIOD_MIN_MS */
++static uint32_t last_report_ms;
++
++/* back to back frames lose bytes at the host and pass spliced frames as reports (mod/README.md, change 7) */
++#define REPORT_PERIOD_MIN_MS 1
++
++static int report_due(void)
++{
++    uint32_t period = frame_rate < REPORT_PERIOD_MIN_MS ? REPORT_PERIOD_MIN_MS : frame_rate;
++
++#if MOD_FRAME_CRC && !MOD_CRC_CAP
++    /* the host drops spliced reports by their CRC */
++    if (link_report_crc && frame_rate < 1)
++        period = 0;
++#endif
++    if (uart1_tx_bytes_left())
++        return 0;
++#if MOD_KEY_FAST
++    /* change 9: a key edge goes out without waiting for the period, only while the host checks the CRC */
++    if (key_edge && link_report_crc)
++        return 1;
++#endif
++    return mcu_time_ms - last_report_ms >= period;
++}
++
++static void report_send(void)
++{
++    if (debounce) {
++        joystick_report.record.trigger[0] = get_adc_value(ADC_CHANNEL_TRIGGER_LEFT);
++        joystick_report.record.trigger[1] = get_adc_value(ADC_CHANNEL_TRIGGER_RIGHT);
++    }
++    report_tx_wait(0);
++    read_key();
++    sendCmdBuf(FRAME_CMD_STATUS, (const unsigned char *)&joystick_report, REPORT_LENGTH);
++    last_report_ms = mcu_time_ms;
++}
++
++static int report_with_async_sticks(void)
++{
++    if (data_cal_active != 0 || (data_cal_setup.all & CAL_BOTH) != 0) {
++        stick_read_finish();
++        return 0;
++    }
++#if MOD_KEY_FAST
++    /* a key edge does not wait for the next stick step */
++    if (key_edge && report_due())
++        report_send();
++#endif
++    if (debounce) {
++        stick_read_step();
++        /* main calls joystick_process only every 10 ms in this mode: a whole read per report, as before */
++        if (frame_rate == FRAME_RATE_TIMED)
++            stick_read_finish();
++    }
++    if (report_due())
++        report_send();
++    return 1;
++}
++#endif
++
+ void joystick_process(void)
+ {
+     int length;
+@@ -13,7 +90,25 @@
+         return;
+     if (mcu_work_mode == WORK_MODE_UPGRADE_WAIT)
+         return;
++#if MOD_LINK_QUIET
++    /* a quiet line after the switch reply lets the host UART hand the reply over at once */
++    if (link_speed_switching())
++        return;
++#endif
++#if MOD_STICK_ASYNC
++    if (report_with_async_sticks())
++        return;
++#endif
++#if MOD_TX_DMA
++    /* Keys last so that they are the newest values in the report */
++#if MOD_LOOP_IDLE
++    report_tx_wait(link_tx_lead_bytes);
++#else
++    report_tx_wait(MOD_TX_LEAD_BYTES);
++#endif
++#else
+     read_key();
++#endif
+     if ((data_cal_active & CAL_BOTH) == 0) {
+         if (data_cal_setup.all & CAL_BOTH) {
+             if (data_cal_setup.bit.left) {
+@@ -65,6 +160,10 @@
+         }
+     }
+ send:
++#if MOD_TX_DMA
++    report_tx_wait(0);
++    read_key();
++#endif
+     sendCmdBuf(FRAME_CMD_STATUS, (const unsigned char *)&joystick_report, length);
+     if (frame_rate >= 1)
+         delay_ms(frame_rate);
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/main/main.c src/main/main.c
+--- ../src/main/main.c	2026-12-19 15:43:20.408764911 +0000
++++ src/main/main.c	2026-12-21 09:09:48.772999226 +0000
+@@ -1,5 +1,12 @@
+ #include "../drivers/gd32e23x.h"
+ #include "../include/odin3_mcu.h"
++#include "../include/mod_config.h"
++#if MOD_RECOVERY
++#include "../recovery/recovery.h"
++#endif
++#if MOD_LINK_SPEED
++#include "../link/link_speed.h"
++#endif
+ 
+ char mcu_fw_version[48];
+ 
+@@ -32,6 +39,12 @@
+     while (!Timer_GetFlag(TIME_FLAG_10))
+         ;
+     while (1) {
++#if MOD_RECOVERY
++        recovery_poll();
++#endif
++#if MOD_LINK_SPEED
++        link_speed_poll();
++#endif
+         if (frame_rate >= 0)
+             joystick_process();
+         waiting_queue_process();
+@@ -44,9 +57,12 @@
+                 sendCmdData0(FRAME_CMD_COMMOD, COMMOD_NOP);
+         }
+         if (Timer_GetFlag(TIME_FLAG_1000)) {
++#if !MOD_LOOP_IDLE
++            /* Change 6, 2.6 ms of polled output delayed one report per second */
+ #line 135
+             printf("E:%s(%d) C%d S%d D%d F%d", __func__, __LINE__, mcu_time_ms, send_report_enable, debounce, mcu_work_mode);
+             printf("\r\n");
++#endif
+         }
+     }
+ }
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/main/read_key.c src/main/read_key.c
+--- ../src/main/read_key.c	2026-12-19 15:40:45.691707463 +0000
++++ src/main/read_key.c	2026-12-21 01:47:26.303120079 +0000
+@@ -1,24 +1,33 @@
+ #include "../drivers/gd32e23x.h"
+ #include "../include/odin3_mcu.h"
++#if MOD_KEY_FAST
++#include "key_fast.h"
++#define KEY_DOWN(gpio, pin) key_fast_down(gpio, pin)
++#else
++#define KEY_DOWN(gpio, pin) (gpio_input_bit_get(gpio, pin) == RESET)
++#endif
+ 
+ /* first two bytes of the report to Android: one bit per button, 1 = pressed (pins are active low) */
+ 
+ void read_key(void)
+ {
+-    joystick_report.record.keys_low.dpad_up = (gpio_input_bit_get(GPIOA, BIT(9)) == RESET);
+-    joystick_report.record.keys_low.dpad_down = (gpio_input_bit_get(GPIOA, BIT(10)) == RESET);
+-    joystick_report.record.keys_low.dpad_left = (gpio_input_bit_get(GPIOB, BIT(2)) == RESET);
+-    joystick_report.record.keys_low.dpad_right = (gpio_input_bit_get(GPIOA, BIT(8)) == RESET);
+-    joystick_report.record.keys_low.east = (gpio_input_bit_get(GPIOA, BIT(11)) == RESET);
+-    joystick_report.record.keys_low.south = (gpio_input_bit_get(GPIOA, BIT(12)) == RESET);
+-    joystick_report.record.keys_low.north = (gpio_input_bit_get(GPIOA, BIT(15)) == RESET);
+-    joystick_report.record.keys_low.west = (gpio_input_bit_get(GPIOB, BIT(3)) == RESET);
+-    joystick_report.record.keys_high.tl = (gpio_input_bit_get(GPIOA, BIT(7)) == RESET);
+-    joystick_report.record.keys_high.tr = (gpio_input_bit_get(GPIOB, BIT(1)) == RESET);
+-    joystick_report.record.keys_high.select = (gpio_input_bit_get(GPIOB, BIT(5)) == RESET);
+-    joystick_report.record.keys_high.start = (gpio_input_bit_get(GPIOB, BIT(8)) == RESET);
+-    joystick_report.record.keys_high.thumbl = (gpio_input_bit_get(GPIOA, BIT(13)) == RESET);
+-    joystick_report.record.keys_high.thumbr = (gpio_input_bit_get(GPIOA, BIT(14)) == RESET);
+-    joystick_report.record.keys_high.mode = (gpio_input_bit_get(GPIOB, BIT(4)) == RESET);
+-    joystick_report.record.keys_high.back = (gpio_input_bit_get(GPIOB, BIT(7)) == RESET);
++#if MOD_KEY_FAST
++    key_edge = 0;
++#endif
++    joystick_report.record.keys_low.dpad_up = KEY_DOWN(GPIOA, BIT(9));
++    joystick_report.record.keys_low.dpad_down = KEY_DOWN(GPIOA, BIT(10));
++    joystick_report.record.keys_low.dpad_left = KEY_DOWN(GPIOB, BIT(2));
++    joystick_report.record.keys_low.dpad_right = KEY_DOWN(GPIOA, BIT(8));
++    joystick_report.record.keys_low.east = KEY_DOWN(GPIOA, BIT(11));
++    joystick_report.record.keys_low.south = KEY_DOWN(GPIOA, BIT(12));
++    joystick_report.record.keys_low.north = KEY_DOWN(GPIOA, BIT(15));
++    joystick_report.record.keys_low.west = KEY_DOWN(GPIOB, BIT(3));
++    joystick_report.record.keys_high.tl = KEY_DOWN(GPIOA, BIT(7));
++    joystick_report.record.keys_high.tr = KEY_DOWN(GPIOB, BIT(1));
++    joystick_report.record.keys_high.select = KEY_DOWN(GPIOB, BIT(5));
++    joystick_report.record.keys_high.start = KEY_DOWN(GPIOB, BIT(8));
++    joystick_report.record.keys_high.thumbl = KEY_DOWN(GPIOA, BIT(13));
++    joystick_report.record.keys_high.thumbr = KEY_DOWN(GPIOA, BIT(14));
++    joystick_report.record.keys_high.mode = KEY_DOWN(GPIOB, BIT(4));
++    joystick_report.record.keys_high.back = KEY_DOWN(GPIOB, BIT(7));
+ }
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/main/systick.c src/main/systick.c
+--- ../src/main/systick.c	2026-12-19 15:27:43.028780404 +0000
++++ src/main/systick.c	2026-12-21 01:47:26.303330015 +0000
+@@ -1,10 +1,12 @@
+ #include <stdint.h>
+ #include "../include/odin3_mcu.h"
++#if MOD_KEY_FAST
++#include "key_fast.h"
++#endif
+ 
+-#define MCU_TICKS_WRAP 60000
+ #define TICKS_PER_MS 10             /* SysTick runs at 10 kHz (systick_init) */
+ 
+-volatile uint32_t mcu_ticks;            /* SysTick ticks, wraps at MCU_TICKS_WRAP */
++volatile uint32_t mcu_ticks;
+ volatile uint8_t mcu_time_subticks;     /* SysTick ticks within one time base step */
+ volatile uint32_t mcu_time_ms;
+ uint16_t tick_ms_pending;
+@@ -22,4 +24,8 @@
+         if (mcu_time_ms == 0xFFFFFFFFu)
+             mcu_time_ms = 0;
+     }
++#if MOD_KEY_FAST
++    if (mcu_time_subticks % KEY_SAMPLE_TICKS == 0)
++        key_fast_sample();
++#endif
+ }
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/protocol/protocol.h src/protocol/protocol.h
+--- ../src/protocol/protocol.h	2026-12-21 09:09:48.788453772 +0000
++++ src/protocol/protocol.h	2026-12-21 09:09:48.775620953 +0000
+@@ -1,10 +1,22 @@
+ #include <string.h>
+ #include "../include/odin3_mcu.h"
++#include "../include/mod_config.h"
+ 
++#if MOD_LINK_SPEED
++/* No log inside an interrupt, formatting outlasts the single byte USART1 buffers */
++#define LOGE(fmt, ...) do { if (!__builtin_arm_rsr("ipsr")) { printf("E:%s(%d) " fmt, __func__, __LINE__, ##__VA_ARGS__); printf("\r\n"); } } while (0)
++#else
+ #define LOGE(fmt, ...) do { printf("E:%s(%d) " fmt, __func__, __LINE__, ##__VA_ARGS__); printf("\r\n"); } while (0)
++#endif
+ 
+ #define RX_DATA_MAX 280
++#if MOD_DIAG && MOD_STICK_ASYNC
++#define SEND_PAYLOAD_MAX 192        /* the same with the two rates of change 7, 189 bytes */
++#elif MOD_DIAG
++#define SEND_PAYLOAD_MAX 184        /* the status reply with the diagnostic counters (diag/diag.h), 181 bytes */
++#else
+ #define SEND_PAYLOAD_MAX 56
++#endif
+ #define TEST_DATA_MAX 272
+ 
+ /* receive status of the last frame (comm_rx.status) */
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/protocol/usart_it.c src/protocol/usart_it.c
+--- ../src/protocol/usart_it.c	2026-12-19 15:45:14.035888949 +0000
++++ src/protocol/usart_it.c	2026-12-20 02:45:42.469558574 +0000
+@@ -1,5 +1,12 @@
+ #include "../drivers/gd32e23x.h"
+ #include "../include/odin3_mcu.h"
++#include "../include/mod_config.h"
++#if MOD_RECOVERY
++#include "../recovery/recovery.h"
++#endif
++#if MOD_LINK_SPEED
++#include "../link/link_speed.h"
++#endif
+ 
+ #define ASCII_MASK 0x7f
+ 
+@@ -18,6 +25,17 @@
+ 
+ void USART1_IRQHandler(void)
+ {
+-    if (usart_flag_get(USART1, USART_FLAG_RBNE))
+-        McuProtocolMain(usart_data_receive(USART1));
++    if (usart_flag_get(USART1, USART_FLAG_RBNE)) {
++        unsigned char byte;
++
++#if MOD_LINK_SPEED
++        link_speed_line_check();
++#endif
++        byte = usart_data_receive(USART1);
++
++#if MOD_RECOVERY
++        recovery_rx_byte(byte);
++#endif
++        McuProtocolMain(byte);
++    }
+ }
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/startup/startup_gd32e23x.s src/startup/startup_gd32e23x.s
+--- ../src/startup/startup_gd32e23x.s	2026-12-19 09:42:31.000000000 +0000
++++ src/startup/startup_gd32e23x.s	2026-12-21 06:40:50.432841582 +0000
+@@ -38,7 +38,12 @@
+ ;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
+ ; </h>
+ 
++; mod/build.sh shrinks the stack by what the mod adds to RW and ZI data, so the initial SP stays 0x20001120
++                IF      :DEF:MOD_STACK_SIZE
++Stack_Size      EQU     MOD_STACK_SIZE
++                ELSE
+ Stack_Size      EQU     0x00000800
++                ENDIF
+ 
+                 AREA    STACK, NOINIT, READWRITE, ALIGN=3
+ Stack_Mem       SPACE   Stack_Size
+@@ -129,6 +134,11 @@
+                 EXPORT  Reset_Handler                     [WEAK]
+                 IMPORT  SystemInit
+                 IMPORT  __main
++                IF      :DEF:MOD_RECOVERY
++                IMPORT  recovery_reset_entry
++                LDR     R0, =recovery_reset_entry
++                BLX     R0
++                ENDIF
+                 LDR     R0, =SystemInit
+                 BLX     R0
+                 LDR     R0, =__main
+@@ -223,7 +233,12 @@
+ I2C0_ER_IRQHandler
+ I2C1_ER_IRQHandler
+ 
++                IF      :DEF:MOD_RECOVERY
++                LDR     R0, =HardFault_Handler
++                BX      R0
++                ELSE
+                 B       .
++                ENDIF
+                 ENDP
+ 
+                 ALIGN
