@@ -7,7 +7,7 @@ Controller firmware mod for the AYN Odin 3 and Odin 3 Portal. 1000 reports per s
 | stick value changes at rest in 30 s, deadzones off | 0 | 1 | 0 |
 | gap between reports, mean / sd / max (us) | 2909 / 804 / 6768 | 364 / 109 / 3700 | 1002 / 113 / 3485 |
 
-- The uncapped image dropped to 861-1352/s for about 80 s in a game, hence the cap.
+- The uncapped image dropped to 861-1352/s for about 80 s in Monster Hunter Generations Ultimate, the capped key-edge image held 996-1005/s in the same game.
 - Idle draw is 1.99 W at 1000/s, 2.17 W uncapped, 1.98 W at 115200.
 - No ghost input in 60 s idle checks. The Portal measured the same.
 
