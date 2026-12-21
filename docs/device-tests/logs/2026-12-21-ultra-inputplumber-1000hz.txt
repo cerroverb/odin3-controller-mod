@@ -1,0 +1,19 @@
+direct (kernel evdev, stick injected): 10002 changes, median 0.057 ms, p10 0.012, p90 0.133, max 3.293
+direct (kernel evdev, button injected): 10001 changes, median 0.060 ms, p10 0.015, p90 0.086, max 2.446
+Removed '/etc/systemd/system/inputplumber.service'.
+Armada 0.83: bytes that change while idle (ignored): [4, 5, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+Armada 0.83: 10001 stick changes (1000/s), 8167 virtual reports (817/s), 0.82 per change
+Armada 0.83: 10001 matched, delay change -> virtual report: median 1.40 ms, p10 0.29, p90 2.50, max 15.34
+Armada 0.83: bytes that change while idle (ignored): [4, 5, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+Armada 0.83: 401 L3 presses and releases (40/s), 4852 virtual reports (485/s), 12.10 per change
+Armada 0.83: 400 matched, delay change -> virtual report: median 1.46 ms, p10 0.34, p90 2.46, max 27.21
+upstream 0.86.1: bytes that change while idle (ignored): [4, 5]
+upstream 0.86.1: 10008 stick changes (1001/s), 1251 virtual reports (125/s), 0.12 per change
+upstream 0.86.1: 9475 matched, delay change -> virtual report: median 5.32 ms, p10 1.10, p90 23.26, max 49.95
+upstream 0.86.1: bytes that change while idle (ignored): [4]
+upstream 0.86.1: 401 L3 presses and releases (40/s), 1251 virtual reports (125/s), 3.12 per change
+upstream 0.86.1: 400 matched, delay change -> virtual report: median 1.55 ms, p10 0.32, p90 2.60, max 27.63
+== restore direct mode
+Created symlink '/etc/systemd/system/inputplumber.service' → '/dev/null'.
+masked
+custom 69916b9dc26dd206952c735f8f410735bb514088064c0a8cc2a94b69a3b630fd motion_sensors=1 xbox_face_codes=1 forward_paddles=1 paddle_left=304 paddle_right=305 qam_chord=1 link_baud=1000000 frame_check=1 

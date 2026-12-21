@@ -2,6 +2,7 @@ Kernel update interface for the Odin 3 controller MCU in the rsinput driver of A
 
 Where it lives
 - Patch 1325-input-rsinput-optional-update-path-for-the-stock-mcu-bootloader.patch of cerroverb/armada-rsinput, on top of the rsinput patches 1319 to 1324. Patches 1326 (link_baud), 1327 (report_rate), 1328 (diagnostic counters), 1329 (frame_check), 1330 (later link requests) and 1331 (steps while a link request is pending) follow. The main workflow of cerroverb/armada-rsinput builds them into every module of its "modules" release, all off by default.
+- First test module built in fedora:44 with the armada-rsinput build-module.sh for Armada main f5af3abd (Linux 7.2.6, vermagic 7.2.6 SMP preempt mod_unload aarch64, sha256 784a8ca666a51a461ed282c0cc9ef9353ce354cc24ba8d3226609b4714743d9f, with patches 1326 to 1328 and the flash retry). W=1 gives no warning in rsinput.c. Sparse was not run (Fedora 44's sparse fails the kernel's checker test). The branch workflow builds the same for Armada's newest main as the artifact rsinput-mcu-update. If the Ultra runs an image whose kernel differs from f5af3abd, the module must be built for that image commit first. Since 2026-12-20 the main workflow of cerroverb/armada-rsinput builds patches 1325 to 1328 into every module of the "modules" release too (all off by default), so the module the devices fetch also has mcu_update and link_baud.
 - The flow, frames and timeouts are those of mod/tools/mcuflash.py (both ported from thor-gamepad.c in AYNThorOS/android_kernel_ayn_common-modules 8bb8fe8). The kernel owns the enable line, the supply and the UART, so power cycles and the probe right after power-on are timed in the kernel (recovery rule 9).
 
 What is inert
@@ -31,6 +32,144 @@ Result codes of a step (exit status of the write, number in the result line)
 - ECANCELED (-125). abort.
 - EINVAL (-22). Unknown word or an image that fails the checks.
 - EBUSY (-16). Another step runs.
+
+Round trip command sequence (2026-12-20)
+Run the blocks one at a time and read the output before the next. Each block below is one step. Stop at the first result that differs from the expected one and keep the device powered and the log running.
+
+1. Copy the test module to the Ultra.
+
+```
+echo "=== copy the test module to the Ultra ==="
+scp armada-rsinput/work/mcu/out/rsinput.ko ultra:/tmp/rsinput-mcu-update.ko
+```
+
+2. On the Ultra, stage the module and the stock image and check both. The stock image is the answer key on the Ultra, its sha256 must be fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f. The test module's vermagic must equal the one of the module that runs now.
+
+```
+echo "=== stage module and stock image ==="
+sudo install -D -m 0644 /tmp/rsinput-mcu-update.ko /var/opt/odin3-mcu-update/rsinput.ko
+sudo install -m 0644 /var/opt/odin3-mcu-answer-key/mcuapp_firmware.bin /var/opt/odin3-mcu-update/rsinput-mcu-update.bin
+echo "=== stock image hash (expect fbc935ba...5bfc5f) ==="
+sha256sum /var/opt/odin3-mcu-update/rsinput-mcu-update.bin
+echo "=== vermagic of the test module and of the running driver (must be equal) ==="
+modinfo -F vermagic /var/opt/odin3-mcu-update/rsinput.ko
+modinfo -F vermagic /var/lib/rsinput-gyro/rsinput.ko
+uname -r
+echo "=== stop the driver swap timer for the test ==="
+sudo systemctl stop rsinput-gyro-retry.timer
+echo "=== firmware search path before the test (empty is normal) ==="
+cat /sys/module/firmware_class/parameters/path
+```
+
+3. In a second SSH session on the Ultra, the monitor (recovery rule 10). It stays open for the whole test.
+
+```
+echo "=== kernel log, kept in a file ==="
+sudo dmesg -w | tee -a /var/opt/odin3-mcu-update/round-trip.log
+```
+
+4. Load the test module, with the byte log on and idle sleep held off. systemd-inhibit holds idle only, so the lid still suspends, and a running step refuses sleep anyway. Between steps a suspend would power the MCU off and on.
+
+```
+echo "=== firmware search path for the stock image ==="
+echo -n /var/opt/odin3-mcu-update | sudo tee /sys/module/firmware_class/parameters/path
+echo "=== load the test module with mcu_update=1 ==="
+sudo rmmod rsinput
+sudo insmod /var/opt/odin3-mcu-update/rsinput.ko $(cat /var/lib/rsinput-gyro/module.args) mcu_update=1
+echo "=== byte log ==="
+echo "=== stick calibration (a load resets the axis centres to the driver defaults) ==="
+sudo systemctl restart armada-input-calibration.service
+echo 'module rsinput +p' | sudo tee /proc/dynamic_debug/control
+echo "=== attribute ==="
+find /sys/bus/serial/devices/ -name mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+echo "=== hold idle sleep off while the test runs (leave this running) ==="
+sudo systemd-inhibit --what=idle --why="MCU round trip" sleep infinity &
+```
+
+If find prints another path than serial1-0, use that path in every block below.
+
+5. probe. Expect "mcu application answers" with the stock version and at least 10 reports. Changes nothing. Back out by unloading (block 12).
+
+```
+echo "=== probe ==="
+echo probe | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+```
+
+6. enter_bootloader (this erases the info page). Expect "mcu bootloader ready (0xEA)" or "no 0xEA, but the bootloader answers". If the log says "the application still answers: nothing was changed", stop, nothing changed. From a success on, the gamepad is dead until block 10 succeeds, and the only way back is flash.
+
+```
+echo "=== enter_bootloader ==="
+echo enter_bootloader | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+```
+
+7. probe. Expect "mcu bootloader answers" with a text starting with B. If the application answers, the info page was not erased, stop and unload (block 12).
+
+```
+echo "=== probe in the bootloader ==="
+echo probe | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+```
+
+8. power_cycle. This is the dead-application case. Expect "mcu power cycled (1000 ms off)", then "mcu bootloader answers". vdd_still_on_at_power_off 1 is expected on the Ultra (shared supply) and the log then also says "mcu supply stays on". The step then shows the bootloader after an enable-line cycle, which is the only power control the host has. If the MCU is silent, run block 8 once more. If it stays silent, software recovery is not shown on this device (docs/recovery.md, Consequence). Then flash (block 10) is still the way back to a working gamepad.
+
+```
+echo "=== power_cycle (probes at once after power on) ==="
+echo power_cycle | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+```
+
+9. probe cold. Expect the bootloader again.
+
+```
+echo "=== probe after the power cycle ==="
+echo probe | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+```
+
+10. flash the stock image. Expect the image line with sha256 fbc935ba...5bfc5f and 18440 bytes, "sending 18440 bytes in 73 frames", "0xEE received", then "mcu application answers" and at least 10 reports. A first try that fails is followed in the same write by "bootloader resident: power_cycle, 3000 ms, one more try" and the second try. If the result is EAGAIN with "bootloader still answers", run block 8 and then block 11. If the second try fails too or abort was written, the bootloader stays resident. Then run block 8 and block 10 again (one transfer per power cycle). abort from another session stops it between frames.
+
+```
+echo "=== flash the stock image ==="
+echo flash | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+```
+
+11. probe the application and check reports. Expect the stock version and at least 10 reports. Then the gamepad reports again, check it with evtest (sticks, triggers, every button). evtest on the Ultra is not checked, it may need a toolbox.
+
+```
+echo "=== probe the application ==="
+echo probe | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+echo "=== gamepad reports, pick the gamepad from the list, Ctrl+C to end ==="
+sudo evtest
+```
+
+12. Unload the test module and go back to the normal driver. rmmod waits for a running step.
+
+```
+echo "=== byte log off and firmware search path back to empty ==="
+echo 'module rsinput -p' | sudo tee /proc/dynamic_debug/control
+echo -n "" | sudo tee /sys/module/firmware_class/parameters/path
+echo "=== normal driver ==="
+sudo rmmod rsinput
+sudo modprobe rsinput
+sudo rm -f /run/rsinput-gyro.loaded
+sudo /var/lib/rsinput-gyro/swap.sh test
+sudo systemctl start rsinput-gyro-retry.timer
+echo "=== release the idle inhibitor ==="
+sudo pkill -f "[s]ystemd-inhibit --what=idle --why=MCU round trip"
+```
+
+What only the device could show before the round trip
+- Whether the stock application answers 0xE9 with 0xEA, and whether the bootloader answers GET_VERSION with a B text.
+- Whether the bootloader still answers after a power cycle with the info page erased (the gating question of docs/recovery.md).
+- Whether driving the enable line low removes the MCU's power (the shared supply stays on), and whether 1000 ms is enough for the MCU to reset.
+- Whether the closed UART leaves the TX line in a state that does not feed the MCU.
+- Whether the bootloader starts the application by itself after 0xEE or needs a power cycle (thor-gamepad.c pulses a reset line the Odin 3 node does not have).
+- Whether the resident bootloader answers 0xE9 with 0xEA, or only a fresh one does.
 
 Fast link after every boot
 - After a reboot swap.sh loads /var/lib/rsinput-gyro/rsinput.ko with /var/lib/rsinput-gyro/module.args. It drops every parameter the module does not declare, and the fetched modules had no link_baud until 2026-12-20, so the link came back at 115200. Now the fetched module has link_baud, and module.args needs link_baud=1000000.

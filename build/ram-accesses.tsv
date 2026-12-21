@@ -1,0 +1,621 @@
+200002d0	2	load	ADC1_COMP_IRQHandler	08002ba6
+200002c8	4	store	ADC1_COMP_IRQHandler	08002bae
+200002d2	2	load	ADC1_COMP_IRQHandler	08002bb0
+200002c8	-	arg r1 to #0x8003edc	ADC1_COMP_IRQHandler	08002bb2
+200002cc	4	store	ADC1_COMP_IRQHandler	08002bb8
+2000006c	4	load	ADC1_COMP_IRQHandler	08002bbc
+2000006c	4	store	ADC1_COMP_IRQHandler	08002bc0
+20000068	4	load	ADC1_COMP_IRQHandler	08002bc4
+200007ac	4	load	ADC1_COMP_IRQHandler	08002bc8
+2000006c	4	store	ADC1_COMP_IRQHandler	08002bd4
+200008dc	4	store	ADC1_COMP_IRQHandler	08002bd8
+200007ac	4	load	ADC1_COMP_IRQHandler	08002bda
+20000068	4	store	ADC1_COMP_IRQHandler	08002bdc
+20000004	1	load	KTH577XReadDataIIC_DUAL	08002d0e
+20000070	-	arg r0 to #0x80047fc	KTH577XReadDataIIC_DUAL	08002d42
+20000075	-	arg r1 to #0x80047fc	KTH577XReadDataIIC_DUAL	08002d42
+20000073	-	arg r0 to #0x80047fc	KTH577XReadDataIIC_DUAL	08002d9c
+20000078	-	arg r1 to #0x80047fc	KTH577XReadDataIIC_DUAL	08002d9c
+20000004	1	load	KTH577XReadMeasureDataIIC_SINGLE	08002de6
+20000073	1	store	KTH577XReadMeasureDataIIC_SINGLE	08002e72
+20000070	-	arg r1 to #0x8004734	KTH577XReadMeasureDataIIC_SINGLE	08002e74
+20000004	1	load	KTH577XReadRaweDataIIC	08002e98
+20000073	1	store	KTH577XReadRaweDataIIC	08002f64
+20000070	-	arg r1 to #0x8004734	KTH577XReadRaweDataIIC	08002f66
+200007b1	-	arg r1 to #0x8002f94	KTH577XReadRegAll	08002fe2
+200007f7	-	arg r2 to #0x8002f94	KTH577XReadRegAll	08002fe2
+200007b9	-	arg r1 to #0x8002f94	KTH577XReadRegAll	08002ff2
+200007ff	-	arg r2 to #0x8002f94	KTH577XReadRegAll	08002ff2
+200007c3	-	arg r1 to #0x8002f94	KTH577XReadRegAll	08003002
+20000809	-	arg r2 to #0x8002f94	KTH577XReadRegAll	08003002
+200007df	-	arg r1 to #0x8002f94	KTH577XReadRegAll	08003012
+20000825	-	arg r2 to #0x8002f94	KTH577XReadRegAll	08003012
+200007b1	1	load-indexed	KTH577XReadRegAll	08003020
+200007f7	1	load-indexed	KTH577XReadRegAll	0800303e
+200007c7	1	load	KTH577XReadRegAll	08003052
+20000004	1	load	KTH577XReadRegIIC_SINGAL	0800315c
+20000004	1	load	KTH577XSendCommandIIC	08003240
+20000004	1	load	KTH577XWriteRegIIC_SIGNAL	08003330
+20000004	1	load	KTH577XWriteToEEPROM	08003494
+20000004	1	load	KTH577XWriteToEEPROM	080034ac
+20000088	1	load	McuProtocolMain	08003536
+20000090	1	store-indexed	McuProtocolMain	08003592
+20000090	1	store-indexed	McuProtocolMain	0800359c
+20000090	2	store-indexed	McuProtocolMain	080035a8
+20000090	2	load-indexed	McuProtocolMain	080035b4
+20000090	2	store-indexed	McuProtocolMain	080035ba
+20000090	2	load-indexed	McuProtocolMain	080035e0
+20000090	1	store-indexed	McuProtocolMain	080035e2
+20000090	2	load-indexed	McuProtocolMain	080035e8
+20000090	2	load-indexed	McuProtocolMain	080035ea
+20000090	1	store-indexed	McuProtocolMain	080035f2
+20000090	1	load-indexed	McuProtocolMain	080035fa
+20000090	1	load-indexed	McuProtocolMain	08003600
+20000090	1	load	McuProtocolMain	08003618
+20000090	-	arg r0 to #0x80051a8	McuProtocolMain	0800362e
+20000090	1	store-indexed	McuProtocolMain	08003636
+20000091	1	store-indexed	McuProtocolMain	0800363c
+20000090	1	store	McuProtocolMain	08003640
+20000091	1	load-indexed	McuProtocolMain	08003644
+20000091	1	load-indexed	McuProtocolMain	0800364a
+20000091	1	store-indexed	McuProtocolMain	0800366c
+20000091	2	store-indexed	McuProtocolMain	08003674
+20000090	1	store-indexed	McuProtocolMain	08003686
+20000090	2	load-indexed	McuProtocolMain	080036ac
+20000090	1	load-indexed	McuProtocolMain	080036b4
+20000090	2	load-indexed	McuProtocolMain	080036d2
+20000090	2	load-indexed	McuProtocolMain	080036e2
+20000090	2	store-indexed	McuProtocolMain	080036e6
+20000090	1	store-indexed	McuProtocolMain	080036ee
+200007a8	4	load	SysTick_Handler	080037be
+200007a8	4	store	SysTick_Handler	080037c2
+200007a8	4	load	SysTick_Handler	080037c4
+200007a8	4	store	SysTick_Handler	080037ce
+200007b0	1	load	SysTick_Handler	080037d2
+200007b0	1	store	SysTick_Handler	080037d6
+200007b0	1	load	SysTick_Handler	080037d8
+200007b0	1	store	SysTick_Handler	080037e0
+200007ac	4	load	SysTick_Handler	080037e4
+200007ac	4	store	SysTick_Handler	080037e8
+200008da	2	load	SysTick_Handler	080037ec
+200008da	2	store	SysTick_Handler	080037f0
+200007ac	4	load	SysTick_Handler	080037f2
+200007ac	4	store	SysTick_Handler	080037fa
+200008dc	4	load	TIM3_IRQHandler	08003922
+200008dc	4	store	TIM3_IRQHandler	08003926
+200008da	2	load	Timer_GetFlag	08003938
+200008da	2	store	Timer_GetFlag	08003940
+2000008a	2	load	Timer_GetFlag	08003944
+2000008a	2	store	Timer_GetFlag	08003948
+2000008c	1	load	Timer_GetFlag	08003964
+2000008c	1	load	Timer_GetFlag	0800396c
+2000008c	1	store	Timer_GetFlag	080039c6
+2000008a	2	store	Timer_GetFlag	080039d8
+2000008c	1	store	Timer_GetFlag	080039e0
+2000008c	1	store	Timer_GetFlag	080039ea
+20000880	1	store	USART1_IRQHandler	08003a3a
+20000880	1	load	USART1_IRQHandler	08003a4c
+2000071e	-	arg r0 to #0x80043ac	data_acquire	08003e56
+20000720	-	arg r1 to #0x80043ac	data_acquire	08003e56
+20000722	-	arg r0 to #0x8004454	data_acquire	08003e62
+20000724	-	arg r1 to #0x8004454	data_acquire	08003e62
+200002d8	4	load	data_filter_adc0	08003e70
+200002e4	4	store-indexed	data_filter_adc0	08003e76
+200002d8	4	store	data_filter_adc0	08003e82
+200002e4	4	ldm	data_filter_adc0	08003e8c
+200002e0	4	load	data_filter_adc0	08003e9e
+200004e4	4	store-indexed	data_filter_adc0	08003ea4
+200002e0	4	store	data_filter_adc0	08003eb4
+200004e4	4	load	data_filter_adc0	08003eba
+200002dc	4	store	data_filter_adc0	08003ebe
+200002dc	4	load	data_filter_adc0	08003ec2
+200004e8	4	load	data_filter_adc1	08003ee0
+200004f4	4	store-indexed	data_filter_adc1	08003ee6
+200004e8	4	store	data_filter_adc1	08003ef2
+200004f4	4	ldm	data_filter_adc1	08003efc
+200004f0	4	load	data_filter_adc1	08003f0e
+200006f4	4	store-indexed	data_filter_adc1	08003f14
+200004f0	4	store	data_filter_adc1	08003f24
+200006f4	4	load	data_filter_adc1	08003f2a
+200004ec	4	store	data_filter_adc1	08003f2e
+200004ec	4	load	data_filter_adc1	08003f32
+200007ac	4	load	delay_ms	08004004
+200007ac	4	load	delay_ms	0800400a
+200007ac	4	load	delay_ms	0800400e
+200006fc	4	load	delay_us	0800403e
+200006fc	4	load	delay_us	08004044
+200006fc	4	store	delay_us	08004048
+200002c8	4	load	get_adc_value	08004322
+200002cc	4	load	get_adc_value	0800432a
+200006f8	4	load	get_adc_value	08004348
+20000073	1	load	get_left_stick	080043b2
+20000072	1	load	get_left_stick	080043b4
+20000071	1	load	get_left_stick	080043be
+20000070	1	load	get_left_stick	080043c0
+2000070c	2	load	get_left_stick	080043ca
+200006f8	4	load	get_left_stick	080043d2
+20000710	2	load-indexed	get_left_stick	080043ea
+2000070c	2	store	get_left_stick	080043fc
+2000070e	2	load	get_left_stick	08004402
+20000710	2	load	get_left_stick	0800440e
+20000710	2	load-indexed	get_left_stick	08004422
+2000070e	2	store	get_left_stick	0800442e
+20000710	2	store	get_left_stick	0800443c
+20000078	1	load	get_right_stick	0800445a
+20000077	1	load	get_right_stick	0800445c
+20000076	1	load	get_right_stick	08004466
+20000075	1	load	get_right_stick	08004468
+20000712	2	load	get_right_stick	08004472
+200006f8	4	load	get_right_stick	0800447a
+20000716	2	load-indexed	get_right_stick	08004492
+20000712	2	store	get_right_stick	080044a4
+20000714	2	load	get_right_stick	080044aa
+20000716	2	load	get_right_stick	080044b6
+20000716	2	load-indexed	get_right_stick	080044ca
+20000714	2	store	get_right_stick	080044d6
+20000716	2	store	get_right_stick	080044e4
+2000005c	4	load	iic_ack	080046bc
+2000005c	4	load	iic_ack	080046c2
+2000005c	4	load	iic_ack	080046c8
+2000005c	4	load	iic_ack	080046ce
+2000005c	4	load	iic_ack	080046d4
+2000005c	4	load	iic_ack	080046dc
+20000018	4	load	iic_ack_dual	080046e8
+20000040	4	load	iic_ack_dual	080046ee
+2000002c	4	load	iic_ack_dual	080046f2
+20000054	4	load	iic_ack_dual	080046f6
+20000020	4	load	iic_ack_dual	080046fa
+20000048	4	load	iic_ack_dual	080046fe
+20000014	4	load	iic_ack_dual	08004702
+2000003c	4	load	iic_ack_dual	08004706
+2000005c	4	load	iic_ack_dual	0800470c
+20000018	4	load	iic_ack_dual	08004714
+20000040	4	load	iic_ack_dual	08004718
+2000005c	4	store	iic_bus_select	08004730
+2000005c	4	load	iic_nack	08004738
+2000005c	4	load	iic_nack	0800473e
+2000005c	4	load	iic_nack	08004744
+2000005c	4	load	iic_nack	0800474a
+2000005c	4	load	iic_nack	08004752
+2000005c	4	load	iic_nack	08004758
+2000005c	4	load	iic_nack	08004760
+20000018	4	load	iic_nack_dual	0800476c
+20000040	4	load	iic_nack_dual	08004772
+2000002c	4	load	iic_nack_dual	08004776
+20000054	4	load	iic_nack_dual	0800477a
+2000001c	4	load	iic_nack_dual	0800477e
+20000044	4	load	iic_nack_dual	08004782
+2000005c	4	load	iic_nack_dual	08004788
+20000014	4	load	iic_nack_dual	08004790
+2000003c	4	load	iic_nack_dual	08004794
+2000005c	4	load	iic_nack_dual	08004798
+2000005c	4	load	iic_nack_dual	080047a0
+20000018	4	load	iic_nack_dual	080047a8
+20000040	4	load	iic_nack_dual	080047ac
+2000005c	4	load	iic_read_byte	080047ba
+2000005c	4	load	iic_read_byte	080047c4
+2000005c	4	load	iic_read_byte	080047ca
+2000005c	4	load	iic_read_byte	080047d2
+2000005c	4	load	iic_read_byte	080047d8
+2000005c	4	load	iic_read_byte	080047e0
+20000028	4	load	iic_read_byte_dual	08004806
+20000050	4	load	iic_read_byte_dual	0800480c
+20000018	4	load	iic_read_byte_dual	08004824
+20000040	4	load	iic_read_byte_dual	0800482a
+2000005c	4	load	iic_read_byte_dual	0800482e
+20000014	4	load	iic_read_byte_dual	08004836
+2000003c	4	load	iic_read_byte_dual	0800483c
+20000024	4	load	iic_read_byte_dual	08004840
+2000004c	4	load	iic_read_byte_dual	08004852
+2000005c	4	load	iic_read_byte_dual	08004866
+2000005c	4	load	iic_send_byte	08004882
+2000005c	4	load	iic_send_byte	08004888
+2000005c	4	load	iic_send_byte	0800489c
+2000005c	4	load	iic_send_byte	080048a2
+2000005c	4	load	iic_send_byte	080048aa
+2000005c	4	load	iic_send_byte	080048b0
+2000005c	4	load	iic_send_byte	080048b8
+2000005c	4	load	iic_send_byte	080048c0
+2000002c	4	load	iic_send_byte_dual	080048dc
+20000054	4	load	iic_send_byte_dual	080048e2
+20000018	4	load	iic_send_byte_dual	080048e6
+20000040	4	load	iic_send_byte_dual	080048ea
+20000030	4	load	iic_send_byte_dual	08004900
+20000058	4	load	iic_send_byte_dual	08004910
+2000005c	4	load	iic_send_byte_dual	08004916
+20000014	4	load	iic_send_byte_dual	08004920
+2000003c	4	load	iic_send_byte_dual	08004924
+2000005c	4	load	iic_send_byte_dual	0800492a
+2000005c	4	load	iic_send_byte_dual	08004932
+20000018	4	load	iic_send_byte_dual	0800493c
+20000040	4	load	iic_send_byte_dual	08004940
+2000005c	4	load	iic_start	08004958
+2000005c	4	load	iic_start	0800495e
+2000005c	4	load	iic_start	08004964
+2000005c	4	load	iic_start	0800496a
+2000005c	4	load	iic_start	08004970
+2000005c	4	load	iic_start	08004978
+2000005c	4	load	iic_start	08004980
+2000005c	4	load	iic_start	08004988
+2000005c	4	load	iic_start	08004990
+2000005c	4	load	iic_start	08004998
+2000005c	4	load	iic_start	080049a0
+2000002c	4	load	iic_start_dual	080049ac
+20000054	4	load	iic_start_dual	080049b2
+2000001c	4	load	iic_start_dual	080049b6
+20000044	4	load	iic_start_dual	080049ba
+20000014	4	load	iic_start_dual	080049be
+2000003c	4	load	iic_start_dual	080049c2
+20000020	4	load	iic_start_dual	080049c6
+20000048	4	load	iic_start_dual	080049ca
+2000005c	4	load	iic_start_dual	080049d0
+2000005c	4	load	iic_start_dual	080049d8
+2000005c	4	load	iic_start_dual	080049e0
+2000005c	4	load	iic_start_dual	080049e8
+2000005c	4	load	iic_start_dual	080049f0
+2000005c	4	load	iic_start_dual	080049f8
+20000018	4	load	iic_start_dual	08004a00
+20000040	4	load	iic_start_dual	08004a04
+2000005c	4	load	iic_stop	08004a1c
+2000005c	4	load	iic_stop	08004a22
+2000005c	4	load	iic_stop	08004a28
+2000005c	4	load	iic_stop	08004a2e
+2000005c	4	load	iic_stop	08004a36
+2000005c	4	load	iic_stop	08004a3c
+2000005c	4	load	iic_stop	08004a44
+2000005c	4	load	iic_stop	08004a4c
+2000005c	4	load	iic_stop	08004a54
+2000005c	4	load	iic_stop	08004a5c
+2000005c	4	load	iic_stop	08004a64
+2000002c	4	load	iic_stop_dual	08004a74
+20000054	4	load	iic_stop_dual	08004a7a
+20000018	4	load	iic_stop_dual	08004a7e
+20000040	4	load	iic_stop_dual	08004a82
+20000020	4	load	iic_stop_dual	08004a86
+20000048	4	load	iic_stop_dual	08004a8a
+2000005c	4	load	iic_stop_dual	08004a90
+20000014	4	load	iic_stop_dual	08004a98
+2000003c	4	load	iic_stop_dual	08004a9c
+2000005c	4	load	iic_stop_dual	08004aa0
+2000005c	4	load	iic_stop_dual	08004aa8
+2000005c	4	load	iic_stop_dual	08004ab0
+2000005c	4	load	iic_stop_dual	08004ab8
+2000005c	4	load	iic_stop_dual	08004ac0
+2000001c	4	load	iic_stop_dual	08004ac8
+20000044	4	load	iic_stop_dual	08004acc
+2000005c	4	load	iic_wait_ack	08004ae4
+2000005c	4	load	iic_wait_ack	08004aea
+2000005c	4	load	iic_wait_ack	08004af0
+2000005c	4	load	iic_wait_ack	08004afa
+2000005c	4	load	iic_wait_ack	08004b04
+20000028	4	load	iic_wait_ack_dual	08004b32
+20000014	4	load	iic_wait_ack_dual	08004b36
+20000050	4	load	iic_wait_ack_dual	08004b3c
+2000003c	4	load	iic_wait_ack_dual	08004b40
+2000005c	4	load	iic_wait_ack_dual	08004b46
+20000024	4	load	iic_wait_ack_dual	08004b50
+2000005c	4	load	iic_wait_ack_dual	08004b58
+2000005c	4	store	iic_wait_ack_dual	08004b68
+20000018	4	load	iic_wait_ack_dual	08004b6c
+2000004c	4	load	iic_wait_ack_dual	08004b70
+2000005c	4	load	iic_wait_ack_dual	08004b78
+2000005c	4	store	iic_wait_ack_dual	08004b88
+20000040	4	load	iic_wait_ack_dual	08004b92
+20000724	2	store	joystick_init	08004dea
+20000718	4	store	joystick_init	08004df0
+2000071c	4	store	joystick_init	08004df2
+20000720	4	store	joystick_init	08004df4
+200008d6	1	load	joystick_process	08004e12
+20000060	1	load	joystick_process	08004e1c
+200002d4	1	load	joystick_process	08004e2a
+200002d5	1	load	joystick_process	08004e34
+200002d5	1	load	joystick_process	08004e44
+200002d5	1	store	joystick_process	08004e4a
+200002d5	1	load	joystick_process	08004e58
+200002d5	1	store	joystick_process	08004e5e
+200002d4	1	load	joystick_process	08004e60
+200006f8	4	load	joystick_process	08004e68
+2000071a	2	store	joystick_process	08004e7a
+2000071c	2	store	joystick_process	08004e82
+200002d5	1	load	joystick_process	08004e86
+200002d4	1	load	joystick_process	08004e88
+200002d5	1	load	joystick_process	08004ea4
+200002d5	1	store	joystick_process	08004ea8
+200002d4	1	load	joystick_process	08004eaa
+200002d5	1	load	joystick_process	08004ec2
+200002d5	1	store	joystick_process	08004ec8
+200002d4	1	load	joystick_process	08004ece
+20000718	-	arg r0 to #0x80063c0	joystick_process	08004ee0
+20000722	-	arg r0 to #0x8004454	joystick_process	08004ef2
+20000724	-	arg r1 to #0x8004454	joystick_process	08004ef2
+200002d4	1	load	joystick_process	08004ef6
+20000718	-	arg r0 to #0x80063c0	joystick_process	08004f0a
+2000071e	-	arg r0 to #0x80043ac	joystick_process	08004f1a
+20000720	-	arg r1 to #0x80043ac	joystick_process	08004f1a
+20000718	-	arg r1 to #0x8005f60	joystick_process	08004f26
+20000700	4	load	joystick_process	08004f2c
+200006f8	4	load	joystick_process	08004f3c
+2000071a	2	store	joystick_process	08004f4c
+2000071c	2	store	joystick_process	08004f54
+20000778	-	arg r0 to #0x8006860	main	0800500e
+20000778	-	arg r3 to #0x8006840	main	0800502c
+20000700	4	load	main	0800504c
+20000700	4	load	main	08005064
+20000060	1	load	main	08005078
+200008d6	1	load	main	08005086
+200007ac	4	load	main	080050a0
+200008d6	1	load	main	080050a2
+200006f8	4	load	main	080050a6
+20000060	1	load	main	080050a8
+2000092e	4	load	main	080050d4
+200008e2	1	store	main	080050da
+20000090	1	load-indexed	processCMD	080051b0
+20000090	-	arg r2 to #0x8005364	processCMD	080051ba
+20000772	1	load	processCalibrationData	08005274
+20000772	1	store	processCalibrationData	08005278
+20000773	1	store	processCalibrationData	08005286
+20000772	1	store	processCalibrationData	0800528a
+2000087e	1	store	processCalibrationData	0800528e
+2000087f	1	store	processCalibrationData	08005292
+20000738	-	arg r0 to #0x80028fc	processCalibrationData	0800529e
+20000772	1	load	processCalibrationData	080052a2
+20000772	1	store	processCalibrationData	080052a8
+20000734	4	store	processCalibrationData	080052fa
+200008c5	1	load	processData	08005388
+200002d4	1	load	processData	080053a6
+200008c5	-	arg r1 to #0x8005234	processData	080053b6
+200002d4	1	load	processData	080053c6
+200002d4	1	store	processData	080053d2
+200008c5	1	load	processData	080053de
+200008c5	1	load	processData	080053fc
+200008c5	-	arg r0 to #0x80060e4	processData	08005412
+200008c5	1	load	processData	0800541a
+200008c5	1	store	processData	0800542c
+200008c5	1	load	processData	08005434
+20000060	-	arg r1 to #0x8005524	processData	0800543a
+20000061	1	store	processData	08005448
+200002d4	1	load	processData	0800544e
+200002d4	1	store	processData	08005458
+20000061	1	store	processData	08005462
+200002d4	1	store	processData	0800546e
+200002d4	-	arg r3 to #0x8005234	processData	08005472
+20000090	2	load-indexed	processTestData	0800552c
+200008c5	1	load	processTestData	08005586
+200008c5	1	store	processTestData	08005598
+20000884	4	store	processWaitingData	080055f8
+2000088a	2	store	processWaitingData	080055fc
+2000088c	1	store	processWaitingData	080055fe
+20000778	-	arg r0 to #0x8002944	processWaitingData	08005632
+20000778	-	arg r2 to #0x8005fd4	processWaitingData	0800563e
+20000884	4	store	processWaitingData	08005648
+2000088a	2	store	processWaitingData	0800564c
+2000088c	1	store	processWaitingData	08005650
+20000889	1	store	processWaitingData	08005652
+20000884	4	store	processWaitingData	0800565c
+2000088a	2	store	processWaitingData	08005660
+2000088c	2	store	processWaitingData	08005664
+20000889	1	store	processWaitingData	08005668
+20000884	-	arg r0 to #0x80067dc	processWaitingData	0800566c
+20000772	1	load	processWriteCalibration	080056da
+20000773	1	load	processWriteCalibration	080056de
+20000734	-	arg r1 to #0x8003320	processWriteCalibration	080056fa
+20000736	-	arg r1 to #0x8003320	processWriteCalibration	08005704
+200008d8	1	store	processWriteCalibration	0800570a
+200008d7	1	store	processWriteCalibration	0800570e
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	08005712
+20000734	4	load	processWriteCalibration	08005716
+200007c3	1	store	processWriteCalibration	0800571a
+200007c6	1	store	processWriteCalibration	0800571e
+200007c5	1	store	processWriteCalibration	08005722
+200007c4	1	store	processWriteCalibration	08005726
+200007b1	-	arg r1 to #0x8006d38	processWriteCalibration	0800572a
+20000772	1	load	processWriteCalibration	08005730
+20000738	-	arg r1 to #0x8003320	processWriteCalibration	08005740
+200008d8	1	store	processWriteCalibration	08005746
+200008d7	1	store	processWriteCalibration	0800574a
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	08005756
+200007c7	-	arg r0 to #0x80028fc	processWriteCalibration	08005762
+20000738	-	arg r1 to #0x80028fc	processWriteCalibration	08005762
+20000750	-	arg r1 to #0x8003320	processWriteCalibration	08005770
+200008d8	1	store	processWriteCalibration	08005776
+200008d7	1	store	processWriteCalibration	0800577c
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	08005782
+200007df	-	arg r0 to #0x80028fc	processWriteCalibration	08005794
+20000750	-	arg r1 to #0x80028fc	processWriteCalibration	08005794
+20000734	1	load-indexed	processWriteCalibration	0800579c
+20000734	1	store-indexed	processWriteCalibration	080057a6
+200008d8	1	store	processWriteCalibration	080057aa
+200008d7	1	store	processWriteCalibration	080057ae
+20000768	-	arg r1 to #0x8003320	processWriteCalibration	080057ba
+20000734	1	load-indexed	processWriteCalibration	080057c0
+200008d8	1	store	processWriteCalibration	080057c4
+20000734	1	load-indexed	processWriteCalibration	080057c6
+200008d7	1	store	processWriteCalibration	080057cc
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	080057d2
+200007ba	1	store	processWriteCalibration	080057d8
+20000770	2	load	processWriteCalibration	080057da
+200007c1	1	store	processWriteCalibration	080057dc
+2000076e	2	load	processWriteCalibration	080057de
+200007bf	1	store	processWriteCalibration	080057e0
+2000076c	2	load	processWriteCalibration	080057e2
+200007bd	1	store	processWriteCalibration	080057e4
+2000076a	2	load	processWriteCalibration	080057e6
+200007bb	1	store	processWriteCalibration	080057e8
+200007c2	1	store	processWriteCalibration	080057ec
+200007c0	1	store	processWriteCalibration	080057f0
+200007be	1	store	processWriteCalibration	080057f4
+200007bc	1	store	processWriteCalibration	080057f8
+20000734	1	load-indexed	processWriteCalibration	080057fa
+200007b9	1	load	processWriteCalibration	080057fc
+200007b9	1	store	processWriteCalibration	08005804
+200008d7	-	arg r1 to #0x800314c	processWriteCalibration	08005816
+200008d7	1	load	processWriteCalibration	0800581c
+200008d7	1	store	processWriteCalibration	08005822
+200008d8	1	load	processWriteCalibration	08005824
+200008d8	1	store	processWriteCalibration	0800582a
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	08005832
+20000772	1	store	processWriteCalibration	0800583c
+200002d4	1	load	processWriteCalibration	08005840
+200002d4	1	store	processWriteCalibration	08005846
+200002d5	1	load	processWriteCalibration	0800584a
+200002d5	1	store	processWriteCalibration	0800584e
+20000773	1	store	processWriteCalibration	08005852
+2000087e	1	load	processWriteCalibration	0800585c
+2000087f	1	load	processWriteCalibration	08005860
+20000840	-	arg r1 to #0x8003320	processWriteCalibration	0800587e
+20000842	-	arg r1 to #0x8003320	processWriteCalibration	08005888
+200008d8	1	store	processWriteCalibration	08005890
+200008d7	1	store	processWriteCalibration	08005894
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	08005898
+20000840	4	load	processWriteCalibration	0800589c
+20000809	1	store	processWriteCalibration	080058a0
+2000080c	1	store	processWriteCalibration	080058a4
+2000080b	1	store	processWriteCalibration	080058a8
+2000080a	1	store	processWriteCalibration	080058ac
+200007f7	-	arg r1 to #0x8006d38	processWriteCalibration	080058b0
+2000087e	1	load	processWriteCalibration	080058b4
+20000844	-	arg r1 to #0x8003320	processWriteCalibration	080058c4
+200008d8	1	store	processWriteCalibration	080058cc
+200008d7	1	store	processWriteCalibration	080058d0
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	080058dc
+2000080d	-	arg r0 to #0x80028fc	processWriteCalibration	080058e8
+20000844	-	arg r1 to #0x80028fc	processWriteCalibration	080058e8
+2000085c	-	arg r1 to #0x8003320	processWriteCalibration	080058f6
+200008d8	1	store	processWriteCalibration	080058fc
+200008d7	1	store	processWriteCalibration	08005902
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	08005908
+20000825	-	arg r0 to #0x80028fc	processWriteCalibration	0800591a
+2000085c	-	arg r1 to #0x80028fc	processWriteCalibration	0800591a
+20000840	1	load-indexed	processWriteCalibration	08005922
+20000840	1	store-indexed	processWriteCalibration	0800592c
+200008d8	1	store	processWriteCalibration	08005930
+200008d7	1	store	processWriteCalibration	08005934
+20000874	-	arg r1 to #0x8003320	processWriteCalibration	08005940
+20000840	1	load-indexed	processWriteCalibration	08005948
+200008d8	1	store	processWriteCalibration	0800594a
+20000840	1	load-indexed	processWriteCalibration	0800594c
+200008d7	1	store	processWriteCalibration	08005952
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	0800595a
+20000800	1	store	processWriteCalibration	08005960
+2000087c	2	load	processWriteCalibration	08005964
+20000807	1	store	processWriteCalibration	08005966
+2000087a	2	load	processWriteCalibration	08005968
+20000805	1	store	processWriteCalibration	0800596a
+20000878	2	load	processWriteCalibration	0800596c
+20000803	1	store	processWriteCalibration	0800596e
+20000876	2	load	processWriteCalibration	08005970
+20000801	1	store	processWriteCalibration	08005972
+20000808	1	store	processWriteCalibration	08005976
+20000806	1	store	processWriteCalibration	0800597a
+20000804	1	store	processWriteCalibration	0800597e
+20000802	1	store	processWriteCalibration	08005982
+20000840	1	load-indexed	processWriteCalibration	08005984
+200007ff	1	load	processWriteCalibration	08005986
+200007ff	1	store	processWriteCalibration	0800598e
+200008d7	-	arg r1 to #0x800314c	processWriteCalibration	080059a0
+200008d7	1	load	processWriteCalibration	080059a6
+200008d7	1	store	processWriteCalibration	080059ac
+200008d8	1	load	processWriteCalibration	080059ae
+200008d8	1	store	processWriteCalibration	080059b4
+200008d7	-	arg r1 to #0x8003320	processWriteCalibration	080059bc
+2000087e	1	store	processWriteCalibration	080059c6
+200002d4	1	load	processWriteCalibration	080059ca
+200002d4	1	store	processWriteCalibration	080059d0
+200002d5	1	load	processWriteCalibration	080059d4
+200002d5	1	store	processWriteCalibration	080059d8
+2000087f	1	store	processWriteCalibration	080059da
+20000718	1	load	read_key	08005cec
+20000718	1	store	read_key	08005cf6
+20000718	1	load	read_key	08005d06
+20000718	1	store	read_key	08005d10
+20000718	1	load	read_key	08005d22
+20000718	1	store	read_key	08005d2c
+20000718	1	load	read_key	08005d3e
+20000718	1	store	read_key	08005d48
+20000718	1	load	read_key	08005d58
+20000718	1	store	read_key	08005d62
+20000718	1	load	read_key	08005d72
+20000718	1	store	read_key	08005d7c
+20000718	1	load	read_key	08005d8c
+20000718	1	store	read_key	08005d96
+20000718	1	load	read_key	08005da6
+20000718	1	store	read_key	08005db0
+20000719	1	load	read_key	08005dc0
+20000719	1	store	read_key	08005dc8
+20000719	1	load	read_key	08005dd8
+20000719	1	store	read_key	08005de0
+20000719	1	load	read_key	08005df0
+20000719	1	store	read_key	08005df8
+20000719	1	load	read_key	08005e08
+20000719	1	store	read_key	08005e10
+20000719	1	load	read_key	08005e20
+20000719	1	store	read_key	08005e28
+20000719	1	load	read_key	08005e38
+20000719	1	store	read_key	08005e40
+20000719	1	load	read_key	08005e50
+20000719	1	store	read_key	08005e58
+20000719	1	load	read_key	08005e68
+20000719	1	store	read_key	08005e70
+200007c3	-	arg r1 to #0x8003320	restore_sensor_data	08005ea4
+200007c7	-	arg r1 to #0x8003320	restore_sensor_data	08005ec6
+200007df	-	arg r1 to #0x8003320	restore_sensor_data	08005ee8
+200007bb	-	arg r1 to #0x8003320	restore_sensor_data	08005f10
+200007ff	-	arg r1 to #0x8003320	restore_sensor_data	08005f22
+2000088b	1	store	sendCmdBuf	08005f80
+2000088a	1	store	sendCmdBuf	08005f82
+20000889	1	store	sendCmdBuf	08005f84
+20000884	4	store	sendCmdBuf	08005f88
+2000088c	-	arg r0 to #0x80028fc	sendCmdBuf	08005f90
+20000884	-	arg r0 to #0x80067dc	sendCmdBuf	08005f9a
+20000884	4	store	sendCmdData0	08005fbe
+2000088a	2	store	sendCmdData0	08005fc2
+2000088c	1	store	sendCmdData0	08005fc4
+20000889	1	store	sendCmdData0	08005fc6
+20000884	-	arg r2 to #0x80067dc	sendCmdData0	08005fcc
+20000884	-	arg r0 to #0x80067dc	sendCmdData0	08005fcc
+20000884	4	store	sendCmdData0Buf	08005ff4
+2000088c	1	store	sendCmdData0Buf	08005ff6
+20000889	1	store	sendCmdData0Buf	08005ff8
+2000088a	1	store	sendCmdData0Buf	08005ffc
+2000088b	1	store	sendCmdData0Buf	08006000
+2000088d	-	arg r0 to #0x80028fc	sendCmdData0Buf	0800600a
+20000884	-	arg r0 to #0x80067dc	sendCmdData0Buf	08006014
+20000090	2	load-indexed	sendUartTest	08006042
+20000774	4	load	sendUartTest	0800607c
+20000774	4	store	sendUartTest	08006084
+200008d6	1	store	set_parameter	080060f6
+200006f8	4	store	set_parameter	0800610e
+20000700	4	store	set_parameter	08006126
+200008c5	1	load	set_parameter	0800613a
+200008c5	1	store	set_parameter	0800614c
+20000008	4	load	systick_init	080061c0
+200007ac	4	store	timer_config	08006250
+2000007b	1	load	transform_stick_data	080063d0
+2000007a	1	load	transform_stick_data	080063d2
+2000007d	1	load	transform_stick_data	080063da
+2000007c	1	load	transform_stick_data	080063dc
+2000007f	1	load	transform_stick_data	080063e4
+2000007e	1	load	transform_stick_data	080063e6
+20000071	1	load	transform_stick_data	080063f0
+20000070	1	load	transform_stick_data	080063f2
+20000073	1	load	transform_stick_data	0800640e
+20000072	1	load	transform_stick_data	08006410
+20000082	1	load	transform_stick_data	0800642c
+20000081	1	load	transform_stick_data	0800642e
+20000084	1	load	transform_stick_data	08006436
+20000083	1	load	transform_stick_data	08006438
+20000086	1	load	transform_stick_data	08006440
+20000085	1	load	transform_stick_data	08006442
+20000076	1	load	transform_stick_data	0800644c
+20000075	1	load	transform_stick_data	0800644e
+20000078	1	load	transform_stick_data	0800646a
+20000077	1	load	transform_stick_data	0800646c
+200008c4	1	load	waiting_queue_process	080067b8
+200008c5	1	load	waiting_queue_process	080067ba
+200008c4	1	load	waiting_queue_process	080067c8
+200008c4	1	store	waiting_queue_process	080067d4
+20000061	1	load	write_frame	080067e2
+20000774	4	load	write_frame	080067ea
+20000774	4	store	write_frame	080067f8
+20000000	-	arg r2 to #0x80068a8	__2printf	0800684c
+20000000	-	arg r1 to #0x80042ec	putchar	08006d2c

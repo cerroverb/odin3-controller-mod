@@ -1,0 +1,201 @@
+0x20000000 size 4
+   offsets +0:-a
+   funcs __2printf putchar
+0x20000004 size 4
+   offsets +0:1l
+   funcs KTH577XReadDataIIC_DUAL KTH577XReadMeasureDataIIC_SINGLE KTH577XReadRaweDataIIC KTH577XReadRegIIC_SINGAL KTH577XSendCommandIIC KTH577XWriteRegIIC_SIGNAL KTH577XWriteToEEPROM
+0x20000008 size 4
+   offsets +0:4l
+   funcs systick_init
+0x2000000c size 40
+   offsets +8:4l +c:4l +10:4l +14:4l +18:4l +1c:4l +20:4l +24:4l
+   funcs iic_ack_dual iic_nack_dual iic_read_byte_dual iic_send_byte_dual iic_start_dual iic_stop_dual iic_wait_ack_dual
+0x20000034 size 40
+   offsets +8:4l +c:4l +10:4l +14:4l +18:4l +1c:4l +20:4l +24:4l
+   funcs iic_ack_dual iic_nack_dual iic_read_byte_dual iic_send_byte_dual iic_start_dual iic_stop_dual iic_wait_ack_dual
+0x2000005c size 4
+   offsets +0:4l/4s
+   funcs iic_ack iic_ack_dual iic_bus_select iic_nack iic_nack_dual iic_read_byte iic_read_byte_dual iic_send_byte iic_send_byte_dual iic_start iic_start_dual iic_stop iic_stop_dual iic_wait_ack iic_wait_ack_dual
+0x20000060 size 1
+   offsets +0:-a/1l
+   funcs joystick_process main processData
+0x20000061 size 7
+   offsets +0:1l/1s
+   funcs processData write_frame
+0x20000068 size 4
+   offsets +0:4l/4s
+   funcs ADC1_COMP_IRQHandler
+0x2000006c size 4
+   offsets +0:4l/4s
+   funcs ADC1_COMP_IRQHandler
+0x20000070 size 5
+   offsets +0:-a/1l +1:1l +2:1l +3:-a/1l/1s
+   funcs KTH577XReadDataIIC_DUAL KTH577XReadMeasureDataIIC_SINGLE KTH577XReadRaweDataIIC get_left_stick transform_stick_data
+0x20000075 size 5
+   offsets +0:-a/1l +1:1l +2:1l +3:-a/1l
+   funcs KTH577XReadDataIIC_DUAL get_right_stick transform_stick_data
+0x2000007a size 7
+   offsets +0:1l +1:1l +2:1l +3:1l +4:1l +5:1l
+   funcs transform_stick_data
+0x20000081 size 7
+   offsets +0:1l +1:1l +2:1l +3:1l +4:1l +5:1l
+   funcs transform_stick_data
+0x20000088 size 2
+   offsets +0:1l
+   funcs McuProtocolMain
+0x2000008a size 2
+   offsets +0:2l/2s
+   funcs Timer_GetFlag
+0x2000008c size 4
+   offsets +0:1l/1s
+   funcs Timer_GetFlag
+0x20000090 size 568
+   offsets +0:-a/1l/1lx/1s/1sx/2lx/2sx +1:1lx/1sx/2sx
+   funcs McuProtocolMain processCMD processTestData sendUartTest
+0x200002c8 size 4
+   offsets +0:-a/4l/4s
+   funcs ADC1_COMP_IRQHandler get_adc_value
+0x200002cc size 4
+   offsets +0:4l/4s
+   funcs ADC1_COMP_IRQHandler get_adc_value
+0x200002d0 size 4
+   offsets +0:2l +2:2l
+   funcs ADC1_COMP_IRQHandler
+0x200002d4 size 1
+   offsets +0:-a/1l/1s
+   funcs joystick_process processData processWriteCalibration
+0x200002d5 size 3
+   offsets +0:1l/1s
+   funcs joystick_process processWriteCalibration
+0x200002d8 size 4
+   offsets +0:4l/4s
+   funcs data_filter_adc0
+0x200002dc size 4
+   offsets +0:4l/4s
+   funcs data_filter_adc0
+0x200002e0 size 4
+   offsets +0:4l/4s
+   funcs data_filter_adc0
+0x200002e4 size 512
+   offsets +0:4l/4sx
+   funcs data_filter_adc0
+0x200004e4 size 4
+   offsets +0:4l/4sx
+   funcs data_filter_adc0
+0x200004e8 size 4
+   offsets +0:4l/4s
+   funcs data_filter_adc1
+0x200004ec size 4
+   offsets +0:4l/4s
+   funcs data_filter_adc1
+0x200004f0 size 4
+   offsets +0:4l/4s
+   funcs data_filter_adc1
+0x200004f4 size 512
+   offsets +0:4l/4sx
+   funcs data_filter_adc1
+0x200006f4 size 4
+   offsets +0:4l/4sx
+   funcs data_filter_adc1
+0x200006f8 size 4
+   offsets +0:4l/4s
+   funcs get_adc_value get_left_stick get_right_stick joystick_process main set_parameter
+0x200006fc size 4
+   offsets +0:4l/4s
+   funcs delay_us
+0x20000700 size 4
+   offsets +0:4l/4s
+   funcs joystick_process main set_parameter
+0x20000704 size 4
+   offsets 
+   funcs 
+0x20000708 size 4
+   offsets 
+   funcs 
+0x2000070c size 2
+   offsets +0:2l/2s
+   funcs get_left_stick
+0x2000070e size 2
+   offsets +0:2l/2s
+   funcs get_left_stick
+0x20000710 size 2
+   offsets +0:2l/2lx/2s
+   funcs get_left_stick
+0x20000712 size 2
+   offsets +0:2l/2s
+   funcs get_right_stick
+0x20000714 size 2
+   offsets +0:2l/2s
+   funcs get_right_stick
+0x20000716 size 2
+   offsets +0:2l/2lx/2s
+   funcs get_right_stick
+0x20000718 size 28
+   offsets +0:-a/1l/1s/4s +1:1l/1s +2:2s +4:2s/4s +6:-a +8:-a/4s +a:-a +c:-a/2s
+   funcs data_acquire joystick_init joystick_process read_key
+0x20000734 size 62
+   offsets +0:-a/1lx/1sx/4l/4s +2:-a +4:-a +1c:-a +34:-a +36:2l +38:2l +3a:2l +3c:2l
+   funcs processCalibrationData processWriteCalibration
+0x20000772 size 1
+   offsets +0:1l/1s
+   funcs processCalibrationData processWriteCalibration
+0x20000773 size 1
+   offsets +0:1l/1s
+   funcs processCalibrationData processWriteCalibration
+0x20000774 size 4
+   offsets +0:4l/4s
+   funcs sendUartTest write_frame
+0x20000778 size 48
+   offsets +0:-a
+   funcs main processWaitingData
+0x200007a8 size 4
+   offsets +0:4l/4s
+   funcs SysTick_Handler
+0x200007ac size 4
+   offsets +0:4l/4s
+   funcs ADC1_COMP_IRQHandler SysTick_Handler delay_ms main timer_config
+0x200007b0 size 1
+   offsets +0:1l/1s
+   funcs SysTick_Handler
+0x200007b1 size 70
+   offsets +0:-a/1lx +8:-a/1l/1s +9:1s +a:-a/1s +b:1s +c:1s +d:1s +e:1s +f:1s +10:1s +11:1s +12:-a/1s +13:1s +14:1s +15:1s +16:-a/1l +2e:-a
+   funcs KTH577XReadRegAll processWriteCalibration restore_sensor_data
+0x200007f7 size 73
+   offsets +0:-a/1lx +8:-a/1l/1s +9:1s +a:1s +b:1s +c:1s +d:1s +e:1s +f:1s +10:1s +11:1s +12:-a/1s +13:1s +14:1s +15:1s +16:-a +2e:-a
+   funcs KTH577XReadRegAll processWriteCalibration restore_sensor_data
+0x20000840 size 62
+   offsets +0:-a/1lx/1sx/4l +2:-a +4:-a +1c:-a +34:-a +36:2l +38:2l +3a:2l +3c:2l
+   funcs processWriteCalibration
+0x2000087e size 1
+   offsets +0:1l/1s
+   funcs processCalibrationData processWriteCalibration
+0x2000087f size 1
+   offsets +0:1l/1s
+   funcs processCalibrationData processWriteCalibration
+0x20000880 size 4
+   offsets +0:1l/1s
+   funcs USART1_IRQHandler
+0x20000884 size 64
+   offsets +0:-a/4s +5:1s +6:1s/2s +7:1s +8:-a/1s/2s +9:-a
+   funcs processWaitingData sendCmdBuf sendCmdData0 sendCmdData0Buf
+0x200008c4 size 18
+   offsets +0:1l/1s +1:-a/1l/1s
+   funcs processData processTestData set_parameter waiting_queue_process
+0x200008d6 size 1
+   offsets +0:1l/1s
+   funcs joystick_process main set_parameter
+0x200008d7 size 3
+   offsets +0:-a/1l/1s +1:1l/1s
+   funcs processWriteCalibration
+0x200008da size 2
+   offsets +0:2l/2s
+   funcs SysTick_Handler Timer_GetFlag
+0x200008dc size 4
+   offsets +0:4l/4s
+   funcs ADC1_COMP_IRQHandler TIM3_IRQHandler
+0x200008e0 size 32
+   offsets +2:1s
+   funcs main
+0x20000900 size 32
+   offsets +2e:4l
+   funcs main

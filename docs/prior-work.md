@@ -1,0 +1,6 @@
+Prior work found 2026-12-19 (GitHub code, repo and issue search, web search). No decompile of this firmware, matching or not, was found.
+
+- portare-ch/portareos issues 436 and 447 (2026-09-29/30), https://github.com/portare-ch/portareos/issues/447 and /436. Reverse engineering of the Retroid Pocket Nova gamepad MCU image, a sibling of this one (same vendor code base: app linked at 0x08002800 behind a 10 KB bootloader, validity marker page at 0x08002400, KTH577X sticks, A5 D3 5A 3D framing, V02.11.001.01). Findings there: command dispatcher and sub-command table, sub-command 0x05 sets a stick deadband and the report type (not a rate), the report cadence is the length of one free-running main loop pass, sub-command 0xE9 erases the marker page and resets into the bootloader, and the stock updater (librsinput.so in RsMapping.apk) protocol: file info 0xEB (size BE32, CRC-16/XMODEM as BE32), data frames cmd 0x03 of 256 bytes, finish 0xED. Analysis only, no source code. Used here as hints, to be verified against this image.
+- ashfall-rom/ashfall docs/stock-189/mcu-gamepad-189.txt: the UART link and frame format on AYN devices.
+- LineageOS/android_hardware_ayn extract_utils_ayn/mcuapp_firmware.py: reads the version string only.
+- armada-os/armada#808 (Diogo): report period 0 tops out at about 344 reports/s; the bootloader exists, custom firmware not attempted.

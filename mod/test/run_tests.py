@@ -1,7 +1,9 @@
 """Usage, from mod/: .venv/bin/python -I test/run_tests.py (needs the decompile build tree). Exit status 1 when a check fails."""
 import binascii
+import bisect
 import math
 import os
+import random
 import re
 import struct
 import subprocess
@@ -43,6 +45,7 @@ TIMER2_DMAINTEN, TIMER2_INTF = 0x4000040C, 0x40000410
 DMA_CH3CTL, DMA_CH3CNT, DMA_CH3MADDR = 0x40020044, 0x40020048, 0x40020050
 NVIC_ISER, SCB_AIRCR = 0xE000E100, 0xE000ED0C
 USART1_IRQ = 28
+SYSTICK_EXCEPTION = 15
 PORRSTF, FWDGTRSTF = 1 << 27, 1 << 29
 
 checks = 0
@@ -197,12 +200,16 @@ def uart_chars(data, tx_bit, rx_bit):
 
 
 class Line:
-    """Leaves out the TIMER2, ADC and SysTick interrupts, about a fifth of the CPU, so the firmware runs a little fast here."""
+    """Leaves out the TIMER2 and ADC interrupts, and SysTick unless systick is set, so the firmware runs a little fast here."""
 
-    def __init__(self, cycles_per_insn, baud=STOCK_BAUD):
+    def __init__(self, cycles_per_insn, baud=STOCK_BAUD, systick=False):
         self.insns_per_cycle = 1.0 / cycles_per_insn
         self.ms_insns = 72000 * self.insns_per_cycle
         self.next_ms = self.ms_insns
+        self.systick = systick
+        self.tick_insns = CORE_HZ / SYSTICK_HZ * self.insns_per_cycle
+        self.next_tick = self.tick_insns
+        self.tick_due = False
         self.baud = baud            # USART1 BAUD
         self.host = deque()         # (arrival time, byte, line error flags, USART1 BAUD that receives it)
         self.host_end = 0.0
@@ -315,6 +322,7 @@ class Mcu:
         self.key_period_us = None    # Line model: PB2 (dpad left) toggles with this period, None = keys released
         self.key_reads = []          # Line model: (instructions, PB2 pressed) of every GPIOB ISTAT read
         self.keys_released = False   # all key inputs of read_key read high (pull-ups, nobody touching the device)
+        self.key_wave = None         # Line model: f(us) -> (GPIOA, GPIOB) key pins held low, None = the flags above
         self.uc.hook_add(UC_HOOK_CODE, self._code)
         self.uc.hook_add(UC_HOOK_MEM_READ, self._read)
         self.uc.hook_add(UC_HOOK_MEM_WRITE, self._write)
@@ -348,27 +356,39 @@ class Mcu:
     def _line_tick(self, uc):
         line = self.line
         self.now += 1
-        if self.now >= line.next_ms:
+        if line.systick:
+            if self.now >= line.next_tick:
+                line.next_tick += line.tick_insns
+                line.tick_due = True
+        elif self.now >= line.next_ms:
             line.next_ms += line.ms_insns
             self.w32(self.sym["mcu_time_ms"], self.u32(self.sym["mcu_time_ms"]) + 1)
         if not line.in_irq and not line.irq_due and line.rx_ready(self.now) and \
                 uc.reg_read(UC_ARM_REG_PRIMASK) == 0:
             line.irq_due = True
             uc.emu_stop()
+        elif line.tick_due and not line.in_irq and uc.reg_read(UC_ARM_REG_PRIMASK) == 0:
+            uc.emu_stop()
 
     def _line_irq(self):
-        """USART1 interrupt between two instructions: entry with IPSR set, the handler, return."""
+        """The SysTick or the USART1 interrupt between two instructions: entry with IPSR set, the handler, return."""
         line = self.line
+        tick = line.tick_due and not line.irq_due
+        handler, exception = ("SysTick_Handler", SYSTICK_EXCEPTION) if tick else ("USART1_IRQHandler", 16 + USART1_IRQ)
         ctx = self.uc.context_save()
         line.in_irq = True
-        self.uc.reg_write(UC_ARM_REG_IPSR, 16 + USART1_IRQ)
+        self.uc.reg_write(UC_ARM_REG_IPSR, exception)
         self.uc.reg_write(UC_ARM_REG_SP, (self.uc.reg_read(UC_ARM_REG_SP) - 64) & ~7)
         self.uc.reg_write(UC_ARM_REG_LR, RETURN_MAGIC | 1)
-        self.uc.emu_start(self.sym["USART1_IRQHandler"] | 1, RETURN_MAGIC, count=2000000)
+        self.uc.emu_start(self.sym[handler] | 1, RETURN_MAGIC, count=2000000)
         if self.uc.reg_read(UC_ARM_REG_PC) != RETURN_MAGIC:
-            raise RuntimeError("USART1_IRQHandler did not return")
+            raise RuntimeError("%s did not return" % handler)
         self.uc.context_restore(ctx)
-        line.in_irq = line.irq_due = False
+        line.in_irq = False
+        if tick:
+            line.tick_due = False
+        else:
+            line.irq_due = False
 
     def line_call(self, name, sp, limit=20000000):
         """Calls name with the Line model running: the USART1 interrupt comes whenever a byte is due."""
@@ -381,10 +401,13 @@ class Mcu:
             pc = self.uc.reg_read(UC_ARM_REG_PC)
             if pc == RETURN_MAGIC:
                 return
-            if not self.line.irq_due or self.now - start >= limit:
+            if not (self.line.irq_due or self.line.tick_due) or self.now - start >= limit:
                 raise RuntimeError("%s did not return (pc 0x%08x)" % (name, pc))
             self._line_irq()
             pc |= 1
+
+    def line_us(self):
+        return self.now * self.cpi / (CORE_HZ / 1e6)
 
     def now_us(self):
         return self.total * self.cpi / (CORE_HZ / 1e6) if self.cpi else 0.0
@@ -467,11 +490,15 @@ class Mcu:
             self._track_release(ctl, t)
             self.samples.append(t)
             v = self.odr | (GPIOA_KEY_PINS if self.keys_released else 0)
+            if self.key_wave:
+                v = self.odr | GPIOA_KEY_PINS & ~self.key_wave(self.line_us())[0]
             for bus, ((_, sda), (_, sda_level)) in enumerate(zip(I2C_PINS, self.bus_lines(ctl))):
                 if sda_level and t - self.released_at[bus] < self.rise_us:
                     sda_level = 0       # still rising through the pull-up
                 v = (v & ~(1 << sda)) | (sda_level << sda)
             self.w32(address, v)
+        elif address == GPIOB_ISTAT and self.key_wave:
+            self.w32(address, 0xFFFF & ~self.key_wave(self.line_us())[1])
         elif address == GPIOB_ISTAT and self.key_period_us:
             pressed = int(self.now * self.cpi / (CORE_HZ / 1e6) // self.key_period_us) % 2
             self.key_reads.append((self.now, pressed))
@@ -1569,11 +1596,11 @@ def start_reports(mcu):
     return sp
 
 
-def run_stream(mcu, cpi, sim_ms, sp, sensors, usart_baud, key_period_us=None):
+def run_stream(mcu, cpi, sim_ms, sp, sensors, usart_baud, key_period_us=None, systick=False):
     mcu.sensors_attach(sensors)
     mcu.w32(USART1_BAUD, usart_baud)
     mcu.cpi, mcu.tick_count, mcu.key_period_us, mcu.key_reads = cpi, True, key_period_us, []
-    mcu.line, mcu.now, mcu.events = Line(cpi, usart_baud), 0, []
+    mcu.line, mcu.now, mcu.events = Line(cpi, usart_baud, systick), 0, []
     start_us = mcu.now_us()
     while mcu.now < sim_ms * mcu.line.ms_insns:
         main_loop_pass(mcu, sp)
@@ -1759,23 +1786,31 @@ FRAME_HEAD = b"\xa5\xd3\x5a\x3d"
 REPORT_PAYLOAD = slice(FRAME_DATA_AT, FRAME_DATA_AT + 14)
 
 
-def idle_stream(mcu, cpi, usart_baud, report_crc=False):
-    sp = start_reports(mcu)
-    if report_crc:
-        mcu.insns_per_ms = INSNS_PER_MS
-        mcu.irq_bytes(link_request(2, 1000000, LINK_FLAG_REPORT_CRC), sp)
-        mcu.call("link_speed_poll", sp=sp)
-        mcu.insns_per_ms = 0
-        mcu.irq_bytes(frame(3, 0x01, [0x02]), sp)
-        mcu.call("link_speed_poll", sp=sp)
-        check(mcu.uc.mem_read(mcu.sym["link_report_crc"], 1) == b"\x01", "link at 1000000 with the report CRC")
+def crc_link(mcu, sp):
+    mcu.insns_per_ms = INSNS_PER_MS
+    mcu.irq_bytes(link_request(2, 1000000, LINK_FLAG_REPORT_CRC), sp)
+    mcu.call("link_speed_poll", sp=sp)
+    mcu.insns_per_ms = 0
+    mcu.irq_bytes(frame(3, 0x01, [0x02]), sp)
+    mcu.call("link_speed_poll", sp=sp)
+    check(mcu.uc.mem_read(mcu.sym["link_report_crc"], 1) == b"\x01", "link at 1000000 with the report CRC")
+
+
+def rest_inputs(mcu, sim_ms):
     mcu.w32(mcu.sym["data_adc6_mean"], IDLE_TRIGGERS[0])
     mcu.w32(mcu.sym["data_adc8_mean"], IDLE_TRIGGERS[1])
-    reads = 2 * IDLE_SIM_MS
-    sensors = (I2cSensor(I2C_LEFT * reads, nack_every=NACK_EVERY[0]),
-               I2cSensor(I2C_RIGHT * reads, nack_every=NACK_EVERY[1]))
+    reads = 2 * sim_ms
+    return (I2cSensor(I2C_LEFT * reads, nack_every=NACK_EVERY[0]),
+            I2cSensor(I2C_RIGHT * reads, nack_every=NACK_EVERY[1]))
+
+
+def idle_stream(mcu, cpi, usart_baud, report_crc=False, systick=False):
+    sp = start_reports(mcu)
+    if report_crc:
+        crc_link(mcu, sp)
+    sensors = rest_inputs(mcu, IDLE_SIM_MS)
     mcu.keys_released = True
-    sent = run_stream(mcu, cpi, IDLE_SIM_MS, sp, sensors, usart_baud)[0]
+    sent = run_stream(mcu, cpi, IDLE_SIM_MS, sp, sensors, usart_baud, systick=systick)[0]
     mcu.keys_released = False
     return sent
 
@@ -1880,10 +1915,10 @@ def driver_payloads(buf, frame_check=False, report_crc=False):
     return payloads, rejected
 
 
-def idle_ghosts(name, mcu, cpi, frame_check=False, report_crc=False):
+def idle_ghosts(name, mcu, cpi, frame_check=False, report_crc=False, systick=False):
     usart_baud = LINK_RATES[1000000] if "link_speed_poll" in mcu.sym else STOCK_BAUD
     char_us = 10 * usart_baud / (CORE_HZ / 1e6)
-    part, steady = steady_part(line_frames(idle_stream(mcu, cpi, usart_baud, report_crc)))
+    part, steady = steady_part(line_frames(idle_stream(mcu, cpi, usart_baud, report_crc, systick)))
     reports = [f for _, f in part if f[5] == 0x02]
     check(steady[:2] == b"\0\0" and all(f[REPORT_PAYLOAD] == steady for f in reports),
           "%s: every report after the first stick read carries the same inputs, no key pressed (%d reports)"
@@ -1959,6 +1994,142 @@ def test_crc_cap(images, cpi):
         keys, axes, rejected = idle_ghosts(name, Mcu(*by_name[name]), cpi, frame_check=True, report_crc=True)
         check(not keys and not axes and not rejected, "%s: idle %d s, %d key changes, %d axis changes, %d frames "
               "rejected by frame_check" % (name, IDLE_SECONDS, len(keys), axes, rejected))
+
+
+KEY_FAST_IMAGE = CRC_CAP_IMAGE + "-keyfast"
+# (GPIOA pins, GPIOB pins) held low by a key, and its bit in the report key word
+KEY_DPAD_LEFT_PIN, KEY_MODE_PIN, KEY_A_PIN = (0, 1 << 2), (0, 1 << 4), (1 << 12, 0)
+REPORT_KEY_BIT = {KEY_DPAD_LEFT_PIN: 1 << 2, KEY_MODE_PIN: 1 << 14, KEY_A_PIN: 1 << 7}
+KEY_PRESSES = 40
+KEY_CYCLE_US = 16000.0     # every edge lands past the 5.2 ms lock of change 9
+# toggles (us) of a bounced press and release, each inside the 5.2 ms lock
+BOUNCES = (((0, 40, 90, 160, 300, 600, 1100), (0, 50, 120, 700, 2000)),
+           ((0, 15, 30, 2500, 2600), (0, 10, 4000)),
+           ((0, 300, 450, 4000, 4100), (0, 180, 230, 900, 3500, 3600, 5000)))
+CHORD_DELAYS_US = (0, 50, 150, 400, 900)
+# one sample period, a whole report frame still on the line and one stick read step
+KEY_EDGE_MAX_US = 200 + 250 + 150
+
+
+class KeyWave:
+    """Key pins over time from (us, key, pressed) events: f(us) -> (GPIOA, GPIOB) pins held low."""
+
+    def __init__(self, events):
+        self.times, self.levels, held = [], [], set()
+        for t, key, pressed in sorted(events):
+            (held.add if pressed else held.discard)(key)
+            self.times.append(t)
+            self.levels.append((sum(k[0] for k in held), sum(k[1] for k in held)))
+
+    def __call__(self, t):
+        i = bisect.bisect_right(self.times, t)
+        return self.levels[i - 1] if i else (0, 0)
+
+
+def key_stream(mcu, cpi, events, sim_ms):
+    sp = start_reports(mcu)
+    crc_link(mcu, sp)
+    sensors = rest_inputs(mcu, sim_ms)
+    mcu.key_wave = KeyWave(events)
+    sent = run_stream(mcu, cpi, sim_ms, sp, sensors, LINK_RATES[1000000], systick=True)[0]
+    mcu.key_wave = None
+    return line_frames(sent), sensors
+
+
+def report_keys(frames):
+    return [(t, f[FRAME_DATA_AT] | f[FRAME_DATA_AT + 1] << 8) for t, f in frames if f[5] == 0x02]
+
+
+def driver_key_changes(frames):
+    """Key words where they change at the driver with patch 1329 frame_check."""
+    payloads, rejected = driver_payloads(b"".join(f for _, f in frames), True, True)
+    words = [p[0] | p[1] << 8 for p in payloads]
+    return [w for previous, w in zip([0] + words, words) if w != previous], len(payloads), rejected
+
+
+def press_latencies(frames, events):
+    """Time (us) from each key event to the start of the first report that carries it."""
+    keys = report_keys(frames)
+    out = []
+    for t, key, pressed in events:
+        bit = REPORT_KEY_BIT[key]
+        out.append(next(r - t for r, word in keys if r >= t and bool(word & bit) == pressed))
+    return out
+
+
+def percentile(values, q):
+    values = sorted(values)
+    return values[min(len(values) - 1, int(q * len(values)))]
+
+
+def test_key_fast(images, cpi):
+    """Change 9 against the capped CRC image: key latency, rate, CRC, bounce, chords, idle and stick transactions."""
+    print("change 9, keys in SysTick and key edges sent at once, at %.2f cycles per instruction" % cpi)
+    by_name = {name: (image, mapf) for name, image, mapf in images}
+    rng = random.Random(9)
+    events = []
+    for k in range(KEY_PRESSES):
+        t = 3000 + k * KEY_CYCLE_US + rng.uniform(0, 2000)
+        events += [(t, KEY_DPAD_LEFT_PIN, True), (t + 6000 + rng.uniform(0, 2000), KEY_DPAD_LEFT_PIN, False)]
+    sim_ms = int((3000 + KEY_PRESSES * KEY_CYCLE_US) / 1000) + 2
+    char_us = 10 * LINK_RATES[1000000] / (CORE_HZ / 1e6)
+    reads = {}
+    for name in (CRC_CAP_IMAGE, KEY_FAST_IMAGE):
+        frames, sensors = key_stream(Mcu(*by_name[name]), cpi, events, sim_ms)
+        reads[name] = [bus_reads(x.log) for x in sensors]
+        reports = [(t, f) for t, f in frames if f[5] == 0x02]
+        lat = press_latencies(frames, events)
+        rate = len(reports) * 1000.0 / sim_ms
+        changes, accepted, rejected = driver_key_changes(frames)
+        print("  %s: %d presses and releases, report start %.0f us after the edge at most, median %.0f, 90 %% %.0f, "
+              "least %.0f (last byte %.0f us later); %.0f reports/s, %d key changes at the driver"
+              % (name, len(lat), max(lat), percentile(lat, 0.5), percentile(lat, 0.9), min(lat), 25 * char_us, rate,
+                 len(changes)))
+        check(all(crc_report_ok(f) for _, f in reports) and rejected == 0 and accepted == len(reports),
+              "%s: CRC valid on all %d reports, frame_check accepts all (%d accepted, %d rejected)"
+              % (name, len(reports), accepted, rejected))
+        check(changes == [REPORT_KEY_BIT[KEY_DPAD_LEFT_PIN], 0] * KEY_PRESSES,
+              "%s: the driver sees each of the %d presses and releases once" % (name, KEY_PRESSES))
+        if name == KEY_FAST_IMAGE:
+            check(max(lat) <= KEY_EDGE_MAX_US, "%s: every key edge on the line within %d us (most %.0f us)"
+                  % (name, KEY_EDGE_MAX_US, max(lat)))
+            check(950 <= rate <= 1000 + 2 * KEY_PRESSES * 1000.0 / sim_ms + 5,
+                  "%s: %.0f reports/s, about 1000 plus %.0f key edges/s" % (name, rate, 2 * KEY_PRESSES * 1000.0 / sim_ms))
+    n = min(len(reads[CRC_CAP_IMAGE][0]), len(reads[KEY_FAST_IMAGE][0])) - 1
+    check(n > 50 and all(a[:n] == b[:n] for a, b in zip(reads[CRC_CAP_IMAGE], reads[KEY_FAST_IMAGE])),
+          "%s: the first %d reads on both buses are the transactions of %s" % (KEY_FAST_IMAGE, n, CRC_CAP_IMAGE))
+
+    for name in (CRC_CAP_IMAGE, KEY_FAST_IMAGE):
+        bounce_events, t = [], 3000.0
+        for press, release in BOUNCES:
+            bounce_events += [(t + d, KEY_DPAD_LEFT_PIN, i % 2 == 0) for i, d in enumerate(press)]
+            bounce_events += [(t + 20000 + d, KEY_DPAD_LEFT_PIN, i % 2 == 1) for i, d in enumerate(release)]
+            t += 40000
+        frames = key_stream(Mcu(*by_name[name]), cpi, bounce_events, int(t / 1000))[0]
+        changes = driver_key_changes(frames)[0]
+        print("  %s, %d bounced presses and releases: %d key changes at the driver" % (name, len(BOUNCES),
+                                                                                      len(changes)))
+        if name == KEY_FAST_IMAGE:
+            check(changes == [REPORT_KEY_BIT[KEY_DPAD_LEFT_PIN], 0] * len(BOUNCES),
+                  "%s: each bounced press and release is one press and one release at the driver" % name)
+
+    mode, both = REPORT_KEY_BIT[KEY_MODE_PIN], REPORT_KEY_BIT[KEY_MODE_PIN] | REPORT_KEY_BIT[KEY_A_PIN]
+    chord_events, t = [], 3000.0
+    for d in CHORD_DELAYS_US:
+        chord_events += [(t, KEY_MODE_PIN, True), (t + d, KEY_A_PIN, True),
+                         (t + 20000, KEY_A_PIN, False), (t + 20000 + d, KEY_MODE_PIN, False)]
+        t += 40000
+    frames = key_stream(Mcu(*by_name[KEY_FAST_IMAGE]), cpi, chord_events, int(t / 1000))[0]
+    changes = driver_key_changes(frames)[0]
+    print("  %s, MODE then A after %s us, held 20 ms, A then MODE released: driver key words %s"
+          % (KEY_FAST_IMAGE, list(CHORD_DELAYS_US), " ".join("%04x" % w for w in changes)))
+    check(set(changes) <= {0, mode, both} and changes.count(both) == len(CHORD_DELAYS_US) and changes[-1] == 0,
+          "%s: every chord reaches MODE+A, A never without MODE, no change while held" % KEY_FAST_IMAGE)
+
+    keys, axes, rejected = idle_ghosts(KEY_FAST_IMAGE, Mcu(*by_name[KEY_FAST_IMAGE]), cpi, frame_check=True,
+                                       report_crc=True, systick=True)
+    check(not keys and not axes and not rejected, "%s: idle %d s, %d key changes, %d axis changes, %d frames rejected"
+          % (KEY_FAST_IMAGE, IDLE_SECONDS, len(keys), axes, rejected))
 
 
 def report_bytes(seq, payload, report_crc):
@@ -2059,8 +2230,11 @@ def test_reload_while_fast(images, cpi):
         mcu.sensors_attach((I2cSensor(I2C_LEFT * 4000, nack_every=NACK_EVERY[0]),
                             I2cSensor(I2C_RIGHT * 4000, nack_every=NACK_EVERY[1])))
         mcu.keys_released = True
+        fast_keys = "key_fast_sample" in mcu.sym
+        if fast_keys:
+            mcu.key_wave = KeyWave([(t * 1000.0 + 300, KEY_DPAD_LEFT_PIN, t % 2 == 0) for t in range(0, 2000, 7)])
         mcu.cpi, mcu.tick_count = cpi, True
-        mcu.line, mcu.now, mcu.events = Line(cpi, LINK_RATES[1000000]), 0, []
+        mcu.line, mcu.now, mcu.events = Line(cpi, LINK_RATES[1000000], fast_keys), 0, []
         run_line_until(mcu, sp, STREAM_MS)
         for n, flags in enumerate(RELOAD_FLAGS):
             label = "%s, load %d%s" % (name, n + 1, " with the CRC flag" if flags else "")
@@ -2079,7 +2253,7 @@ def test_reload_while_fast(images, cpi):
             check(mcu.line.baud == LINK_RATES[1000000] and state == 0, "%s: 1000000 committed" % label)
             check(reports and all(len(f) == (25 if want_flags else 23) for f in reports),
                   "%s: reports %s the CRC at the new rate" % (label, "with" if want_flags else "without"))
-        mcu.cpi, mcu.tick_count, mcu.line, mcu.keys_released = None, False, None, False
+        mcu.cpi, mcu.tick_count, mcu.line, mcu.keys_released, mcu.key_wave = None, False, None, False, None
 
 
 def test_request_during_start_up(mcu, snap, label):
@@ -2135,7 +2309,7 @@ def main():
               for name in ("recovery", "recovery-txdma", "recovery-txdma-link") + tuple(VARIANT_NAMES)]
     diag_images = [(name, MOD + "/out/odin3-mod-%s.bin" % name, MOD + "/work/%s/odin.map" % name) for name in DIAG_IMAGES]
     async_images = [(name, MOD + "/out/odin3-mod-%s.bin" % name, MOD + "/work/%s/odin.map" % name)
-                    for name in (LINK_QUIET_IMAGE, ASYNC_IMAGE, ASYNC_DIAG_IMAGE, CRC_IMAGE, CRC_CAP_IMAGE)]
+                    for name in (LINK_QUIET_IMAGE, ASYNC_IMAGE, ASYNC_DIAG_IMAGE, CRC_IMAGE, CRC_CAP_IMAGE, KEY_FAST_IMAGE)]
     status_bytes = dict({name: DIAG_STATUS_BYTES for name in DIAG_IMAGES}, **{ASYNC_DIAG_IMAGE: ASYNC_DIAG_STATUS_BYTES})
     for name, image, mapf in images + diag_images + async_images:
         mcu = Mcu(image, mapf)
@@ -2186,8 +2360,9 @@ def main():
     step7_cpi = test_step7_ghosts(images + async_images)
     test_splices(images + async_images, step7_cpi or fitted)
     test_crc_cap(async_images, step7_cpi or fitted)
-    test_reload_while_fast([i for i in async_images if i[0] in (ASYNC_IMAGE, CRC_IMAGE, CRC_CAP_IMAGE)],
+    test_reload_while_fast([i for i in async_images if i[0] in (ASYNC_IMAGE, CRC_IMAGE, CRC_CAP_IMAGE, KEY_FAST_IMAGE)],
                            step7_cpi or fitted)
+    test_key_fast(async_images, step7_cpi or fitted)
     print("%d checks, %d failed" % (checks, len(failures)))
     sys.exit(1 if failures else 0)
 

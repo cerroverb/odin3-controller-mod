@@ -1,0 +1,4 @@
+odin3 mcuapp_firmware.bin https://raw.githubusercontent.com/TheMuppets/proprietary_vendor_ayn_odin3/lineage-24.0/proprietary/vendor/firmware/mcuapp_firmware.bin
+odin3 mcuapp_firmware.txt https://raw.githubusercontent.com/TheMuppets/proprietary_vendor_ayn_odin3/lineage-24.0/proprietary/vendor/firmware/mcuapp_firmware.txt
+odin3portal mcuapp_firmware.bin https://raw.githubusercontent.com/TheMuppets/proprietary_vendor_ayn_odin3portal/lineage-24.0/proprietary/vendor/firmware/mcuapp_firmware.bin
+odin3portal mcuapp_firmware.txt https://raw.githubusercontent.com/TheMuppets/proprietary_vendor_ayn_odin3portal/lineage-24.0/proprietary/vendor/firmware/mcuapp_firmware.txt
