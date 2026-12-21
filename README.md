@@ -44,4 +44,4 @@ docs/ has the firmware analysis, the build notes and every device test.
 
 Thanks to AYNThorOS/thor-gamepad-mcu (BSD-3-Clause) for the recovery, link and key code, Iscle's thor-gamepad.c (GPL-2.0-only) for mcuflash.py, Zephyr's crc16_sw.c (Apache-2.0), and portare-ch/portareos issue 447 for the update protocol notes.
 
-MIT for my own code. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr). The stock firmware belongs to AYN and is not part of this repository.
+GPL-3.0-or-later for my own code, except mod/src which is MIT (mod/src/LICENSE) so it can be built into AYN's firmware. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr). The stock firmware belongs to AYN and is not part of this repository.
