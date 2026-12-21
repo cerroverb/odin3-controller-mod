@@ -538,8 +538,8 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +#endif
 diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/include/mod_config.h src/include/mod_config.h
 --- ../src/include/mod_config.h	1970-01-01 00:00:00.000000000 +0000
-+++ src/include/mod_config.h	2026-12-21 05:06:35.592195882 +0000
-@@ -0,0 +1,133 @@
++++ src/include/mod_config.h	2026-12-21 09:47:50.855016766 +0000
+@@ -0,0 +1,141 @@
 +/* All off builds the stock image byte for byte (mod/README.md). */
 +#ifndef MOD_CONFIG_H
 +#define MOD_CONFIG_H
@@ -623,6 +623,14 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +#define MOD_KEY_FAST 0
 +#endif
 +
++/* The tests calibrate their timing on the device rate of the step 7 image e8f99940 (no floor, no reply pad). */
++#ifndef MOD_STEP7_REBUILD
++#define MOD_STEP7_REBUILD 0
++#endif
++
++#if MOD_STEP7_REBUILD && (MOD_FRAME_CRC || !MOD_STICK_ASYNC)
++#error "MOD_STEP7_REBUILD rebuilds the change 7 image without the report CRC"
++#endif
 +#if MOD_TX_DMA && !MOD_RECOVERY
 +#error "MOD_TX_DMA needs MOD_RECOVERY: no image without the recovery layer may be flashed"
 +#endif
@@ -758,8 +766,8 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
  {
 diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/main/joystick_process.c src/main/joystick_process.c
 --- ../src/main/joystick_process.c	2026-12-19 15:43:20.389011735 +0000
-+++ src/main/joystick_process.c	2026-12-21 09:09:48.772265569 +0000
-@@ -1,10 +1,87 @@
++++ src/main/joystick_process.c	2026-12-21 09:47:50.853542860 +0000
+@@ -1,10 +1,93 @@
  #include "../include/odin3_mcu.h"
 +#include "../diag/diag.h"
 +#if MOD_LOOP_IDLE || MOD_LINK_QUIET || MOD_FRAME_CRC
@@ -792,8 +800,10 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +
 +static int report_due(void)
 +{
++#if !MOD_STEP7_REBUILD
 +    uint32_t period = frame_rate < REPORT_PERIOD_MIN_MS ? REPORT_PERIOD_MIN_MS : frame_rate;
 +
++#endif
 +#if MOD_FRAME_CRC && !MOD_CRC_CAP
 +    /* the host drops spliced reports by their CRC */
 +    if (link_report_crc && frame_rate < 1)
@@ -806,7 +816,11 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +    if (key_edge && link_report_crc)
 +        return 1;
 +#endif
++#if MOD_STEP7_REBUILD
++    return frame_rate < 1 || mcu_time_ms - last_report_ms >= (uint32_t)frame_rate;
++#else
 +    return mcu_time_ms - last_report_ms >= period;
++#endif
 +}
 +
 +static void report_send(void)
@@ -847,7 +861,7 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
  void joystick_process(void)
  {
      int length;
-@@ -13,7 +90,25 @@
+@@ -13,7 +96,25 @@
          return;
      if (mcu_work_mode == WORK_MODE_UPGRADE_WAIT)
          return;
@@ -873,7 +887,7 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
      if ((data_cal_active & CAL_BOTH) == 0) {
          if (data_cal_setup.all & CAL_BOTH) {
              if (data_cal_setup.bit.left) {
-@@ -65,6 +160,10 @@
+@@ -65,6 +166,10 @@
          }
      }
  send:

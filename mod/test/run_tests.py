@@ -1772,7 +1772,7 @@ def test_stick_async_diag(images, cpi):
 
 
 # Host model from qcom_geni_serial.c and rsinput.c of Armada kernel 7.2.6, without the qcom,rx-dma-len = 4 of the Odin 3.
-STEP7_IMAGE = MOD + "/work/step7-e8f99940/odin"
+STEP7_IMAGE = MOD + "/work/step7/odin"
 DEVICE_RATE_7 = 3470.0      # report_rate of the step 7 image at 1000000 (docs/device-tests/2026-12-20-ultra-step7.md)
 STEP7_GHOST_KEYS = 0xF107   # keymap bits of D-pad up, down, left, TL, THUMBL, THUMBR, MODE and BACK (Quick Access chord)
 IDLE_TRIGGERS = (0x072C, 0x06F1)    # trigger means at rest (the Ultra's step 2 log has 0x0729 and 0x06F5)

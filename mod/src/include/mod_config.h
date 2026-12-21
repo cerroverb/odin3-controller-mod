@@ -81,6 +81,14 @@
 #define MOD_KEY_FAST 0
 #endif
 
+/* The tests calibrate their timing on the device rate of the step 7 image e8f99940 (no floor, no reply pad). */
+#ifndef MOD_STEP7_REBUILD
+#define MOD_STEP7_REBUILD 0
+#endif
+
+#if MOD_STEP7_REBUILD && (MOD_FRAME_CRC || !MOD_STICK_ASYNC)
+#error "MOD_STEP7_REBUILD rebuilds the change 7 image without the report CRC"
+#endif
 #if MOD_TX_DMA && !MOD_RECOVERY
 #error "MOD_TX_DMA needs MOD_RECOVERY: no image without the recovery layer may be flashed"
 #endif

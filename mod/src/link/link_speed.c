@@ -98,7 +98,9 @@ static int link_reply(uint8_t status, uint32_t rate)
     uint8_t reply[1 + REQUEST_RATE_BYTES];
 #endif
     uint32_t start;
+#if !MOD_STEP7_REBUILD
     unsigned int pad;
+#endif
 
     reply[0] = status;
     reply[1] = (uint8_t)rate;
@@ -116,8 +118,10 @@ static int link_reply(uint8_t status, uint32_t rate)
         ;
     usart_flag_clear(USART1, USART_FLAG_TC);
     sendCmdData0Buf(FRAME_CMD_COMMOD, COMMOD_LINK_SPEED, reply, sizeof(reply));
+#if !MOD_STEP7_REBUILD
     for (pad = 0; pad < REPLY_PAD_BYTES; pad++)
         uart1_send_byte(0);
+#endif
     uart1_tx_wait(0);
     start = mcu_time_ms;
     while (usart_flag_get(USART1, USART_FLAG_TC) == RESET)

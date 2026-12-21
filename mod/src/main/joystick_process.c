@@ -30,8 +30,10 @@ static uint32_t last_report_ms;
 
 static int report_due(void)
 {
+#if !MOD_STEP7_REBUILD
     uint32_t period = frame_rate < REPORT_PERIOD_MIN_MS ? REPORT_PERIOD_MIN_MS : frame_rate;
 
+#endif
 #if MOD_FRAME_CRC && !MOD_CRC_CAP
     /* the host drops spliced reports by their CRC */
     if (link_report_crc && frame_rate < 1)
@@ -44,7 +46,11 @@ static int report_due(void)
     if (key_edge && link_report_crc)
         return 1;
 #endif
+#if MOD_STEP7_REBUILD
+    return frame_rate < 1 || mcu_time_ms - last_report_ms >= (uint32_t)frame_rate;
+#else
     return mcu_time_ms - last_report_ms >= period;
+#endif
 }
 
 static void report_send(void)

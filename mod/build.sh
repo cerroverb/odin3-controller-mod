@@ -1,5 +1,7 @@
 #!/bin/sh
 # The all-off baseline in work/baseline has no recovery layer and must never be flashed.
+# work/step7 is the step 7 image the tests calibrate on, never flash it.
+STEP7_SHA256=e8f99940e37f5ff3a9fe7a8a51e18d0c37c5b827660f72edf981b087769d7261
 set -eu
 # /opt is read-only on the Odin 3
 ROOT=/opt; [ -d /opt/odin3-mcu-matchcheck ] || ROOT=/var/opt
@@ -70,6 +72,11 @@ if cmp -s work/baseline/odin.bin "$KEY"; then
   echo "baseline: byte-identical to the stock image $KEY"
 else
   echo "FAIL baseline: differs from the stock image (src/ changed after mod/src was rebased, or a mod change leaks)"
+  exit 1
+fi
+build step7 "-DMOD_RECOVERY=1 -DMOD_TX_DMA=1 -DMOD_LINK_SPEED=1 -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_STEP7_REBUILD=1" 1
+if [ "$(sha256sum < work/step7/odin.bin | cut -d' ' -f1)" != "$STEP7_SHA256" ]; then
+  echo "FAIL step7: work/step7/odin.bin is not the device-tested step 7 image $STEP7_SHA256"
   exit 1
 fi
 build recovery "-DMOD_RECOVERY=1" 1
