@@ -1,4 +1,4 @@
-Modified Odin 3 controller MCU firmware, built from the decompiled stock source and described while it was made (2026-12-19 to 2026-12-21). Paths under src/ mean mod/src, ../src is the decompiled stock source. The published images are 4i-q (sha256 2995ca1d...), change 8 with the padded link reply (sha256 87ccd52e...) and the same with the 1 ms floor kept (MOD_CRC_CAP, sha256 48ab5985...) and that with change 9 (MOD_KEY_FAST, sha256 836a418c...). Section Tests refers to test/run_tests.py, build.sh rebuilds the step 7 image e8f99940 it calibrates on (MOD_STEP7_REBUILD, work/step7), the older step 4 and 8 images are not in the repository.
+Modified Odin 3 controller MCU firmware, built from the decompiled stock source and described while it was made (2026-12-19 to 2026-12-21). Paths under src/ mean mod/src, ../src is the decompiled stock source. The published images are 4i-q (sha256 2995ca1d...), change 8 with the padded link reply (sha256 87ccd52e...) and the same with the 1 ms floor kept (MOD_CRC_CAP, sha256 48ab5985...), that with change 9 (MOD_KEY_FAST, sha256 836a418c...), that with change 10 (MOD_ADC_IRQ_LOW, sha256 15750978...) and that with change 11 (MOD_RX_GAP, sha256 2fae09cd...). Section Tests refers to test/run_tests.py, build.sh rebuilds the step 7 image e8f99940 it calibrates on (MOD_STEP7_REBUILD, work/step7), the older step 4 and 8 images are not in the repository.
 
 The rule this follows is that no image may ever be flashed unless it stays recoverable even when it hangs. The only way into the stock bootloader is sub-command 0xE9 inside the application (../docs/recovery.md). So the first change makes the image keep that door open by itself, and every later change is built on top of it, never without it.
 
@@ -35,11 +35,13 @@ build.sh compiles mod/src with the same Arm Compiler builds, flags, startup file
 - out/odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc.bin, change 7 with change 8 (report CRC on request, MOD_FRAME_CRC, section Change 8), 20704 bytes, sha256 fcd85fdba2da6b7bc81e94a34cabe0aaa7fa86ed4e632fd6d946a48f97b6badc
 - out/odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap.bin, change 8 with the 1 ms floor of change 7 kept while the CRC is on (MOD_CRC_CAP, section Change 8), 20696 bytes, CRC-16/XMODEM 0x1b0a, sha256 48ab59851b644525de161514b476ccb2fef1eca62c7c75974c6ae1c602514747
 - out/odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast.bin, the crc-cap image with change 9 (keys in SysTick, key edges sent at once, MOD_KEY_FAST, section Change 9), 20936 bytes, CRC-16/XMODEM 0x7b19, sha256 836a418c61475d50fb2f89892700e3378c9ea22e4b9509ae7209cd91be0627ab
+- out/odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq.bin, the keyfast image with change 10 (ADC interrupt below USART1, MOD_ADC_IRQ_LOW, section Change 10), 20936 bytes, CRC-16/XMODEM 0x3a91, sha256 15750978991091afe26a68548a8a29f8085bcf37356b6fedddc9f6cfd6f7e3dc
+- out/odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap.bin, the adcirq image with change 11 (receive gap, MOD_RX_GAP, section Change 11), 20976 bytes, CRC-16/XMODEM 0x54db, sha256 2fae09cdac74620102df273a544d881db58536ce33783eaa8050c01e466c57d4
 - out/SHA256SUMS
 - work/baseline/odin.bin, all switches off, 18440 bytes. build.sh fails unless it is byte-identical to the factory image mcuapp_firmware.bin (sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f), which shows that mod/src without switches is still the stock firmware. It was identical on 2026-12-19 after the rebase. The factory file stays the rollback image.
 - stock-to-mod.diff, every change to the copied stock files (the new files src/recovery, src/link, src/diag, src/i2c_kth/iic_fast.c, src/i2c_kth/stick_async.c/.h and src/main/key_fast.c/.h are not in it).
 
-The switches are in src/include/mod_config.h (MOD_RECOVERY, MOD_TX_DMA, MOD_TX_LEAD_BYTES, MOD_LINK_SPEED, MOD_FAST_I2C, MOD_I2C_DELAY, MOD_I2C_SAMPLE_LATE, MOD_ADC_TRIGGER_SCAN, MOD_LOOP_IDLE, MOD_DIAG, MOD_QUIET_I2C, MOD_LINK_QUIET, MOD_STICK_ASYNC, MOD_FRAME_CRC, MOD_CRC_CAP, MOD_KEY_FAST). MOD_KEY_FAST without MOD_STICK_ASYNC and MOD_FRAME_CRC is a compile error. MOD_CRC_CAP without MOD_FRAME_CRC and MOD_STICK_ASYNC is a compile error. MOD_LINK_QUIET without MOD_LINK_SPEED is a compile error. MOD_STICK_ASYNC without MOD_I2C_DELAY, MOD_QUIET_I2C and MOD_LINK_SPEED or with MOD_FAST_I2C or MOD_LOOP_IDLE is a compile error. MOD_DIAG without MOD_TX_DMA or with MOD_FAST_I2C, MOD_TX_DMA, MOD_FAST_I2C, MOD_I2C_DELAY, MOD_QUIET_I2C or MOD_ADC_TRIGGER_SCAN without MOD_RECOVERY, MOD_LINK_SPEED without MOD_TX_DMA, MOD_I2C_SAMPLE_LATE without MOD_FAST_I2C and MOD_LOOP_IDLE without MOD_LINK_SPEED are compile errors. The images of steps 1 to 6 are byte-identical to the ones built before step 4g (same sha256 in out/SHA256SUMS, the 4d image 040ccbcf is the one running on the Ultra).
+The switches are in src/include/mod_config.h (MOD_RECOVERY, MOD_TX_DMA, MOD_TX_LEAD_BYTES, MOD_LINK_SPEED, MOD_FAST_I2C, MOD_I2C_DELAY, MOD_I2C_SAMPLE_LATE, MOD_ADC_TRIGGER_SCAN, MOD_LOOP_IDLE, MOD_DIAG, MOD_QUIET_I2C, MOD_LINK_QUIET, MOD_STICK_ASYNC, MOD_FRAME_CRC, MOD_CRC_CAP, MOD_KEY_FAST, MOD_ADC_IRQ_LOW, MOD_RX_GAP). MOD_ADC_IRQ_LOW without MOD_LINK_SPEED and MOD_RX_GAP without MOD_RECOVERY are compile errors. MOD_KEY_FAST without MOD_STICK_ASYNC and MOD_FRAME_CRC is a compile error. MOD_CRC_CAP without MOD_FRAME_CRC and MOD_STICK_ASYNC is a compile error. MOD_LINK_QUIET without MOD_LINK_SPEED is a compile error. MOD_STICK_ASYNC without MOD_I2C_DELAY, MOD_QUIET_I2C and MOD_LINK_SPEED or with MOD_FAST_I2C or MOD_LOOP_IDLE is a compile error. MOD_DIAG without MOD_TX_DMA or with MOD_FAST_I2C, MOD_TX_DMA, MOD_FAST_I2C, MOD_I2C_DELAY, MOD_QUIET_I2C or MOD_ADC_TRIGGER_SCAN without MOD_RECOVERY, MOD_LINK_SPEED without MOD_TX_DMA, MOD_I2C_SAMPLE_LATE without MOD_FAST_I2C and MOD_LOOP_IDLE without MOD_LINK_SPEED are compile errors. The images of steps 1 to 6 are byte-identical to the ones built before step 4g (same sha256 in out/SHA256SUMS, the 4d image 040ccbcf is the one running on the Ultra).
 
 check_image.py fails the build unless the image fits the 22 KB application area (the stock GET_APP_SIZE reply 06 16, so it ends below 0x08008000), the initial SP is the stock 0x20001120, the reset vector and every handler are odd and inside the image, the vector table has the stock layout (51 entries, zero where stock is zero), and the linked RAM ends at or below the initial SP. build.sh shrinks the stack by what the changes add to RAM (2024, 1984 and 1960 bytes instead of 2048) so the initial SP stays the stock value, whatever the bootloader checks. armlink's static call graph gives 144 bytes plus printf internals as the deepest path.
 
@@ -161,6 +163,21 @@ Change 9, keys sampled in SysTick, key edges sent at once (MOD_KEY_FAST, needs M
   At 2.85 cycles per instruction (4i fit): crc-cap median 545 us, 90 % 956 us, most 1079 us. Change 9 median 228 us, 90 % 405 us, most 520 us.
   The worst case is one sample period (200 us), a report frame still on the line (250 us) and the stick step that runs when the edge is seen.
   1101 reports/s with 124 edges/s, about 1000 plus the edges. CRC valid on every report, frame_check accepts all, no frame rejected. Three bounce patterns (up to 7 toggles within 5 ms): change 9 one press and one release each at the driver, crc-cap 8 to 14 key changes (bounce passed through). MODE then A after 0, 50, 150, 400 and 900 us: only 0000, 4000 and 4080 at the driver. 60 s idle with frame_check 0 key, 0 axis changes and 0 frames rejected. The first stick reads on both buses are the transactions of crc-cap. Link request, reply tail, request during start-up and three driver reloads at 1000000 (with key edges during the reloads) pass as for crc-cap.
+
+Change 10, ADC interrupt below USART1 (MOD_ADC_IRQ_LOW, needs MOD_LINK_SPEED, src/drivers/adc_config.c)
+
+- Fault (Portal 2026-12-21, keyfast 836a418c, test module 1331, ../docs/device-tests/2026-12-21-ultra-step16-keyfast.md). On load 19 of 20 the link reply came, then no GET_VERSION at 1000000 was answered, and no link request after it for about 17 s (two loads and every retry of patch 1330) while reports came at 115200. A sleep, which power-cycles the MCU, ended it. A reload does not reset the MCU: no "MCU Version" line after any reload, one after each sleep.
+- Cause. The stock ADC interrupt runs at priority 0 like USART1. Every 128th call it sums both 128-sample windows (data_filter_adc0 and data_filter_adc1), 1132 instructions, about 33 us at 2.10 cycles per instruction, once per 7 ms. USART1 waits, and at 1000000 baud (10 us per byte, overrun detection off) 2 or 3 received bytes are overwritten. At 115200 (87 us per byte) nothing is lost. The driver's first confirmation is A5 D3 5A 3D 03 01 01 00 02 01 on every load (sequence 3). Without two of bytes 4 to 8 the legacy_rx decoder of the recovery layer and McuProtocolMain both read a length of 256 to 258, below their limit of 280, and take the next 256 to 258 host bytes as its data. A link request is 15 bytes, so every request is lost for many seconds, while the reports go on.
+- Fix. The ADC interrupt at priority 2, below USART1 (0), as AYNThorOS/thor-gamepad-mcu (commit 8b3df3f, docs/DESIGN.md, Interrupt priorities) puts its ADC interrupt below its link interrupts. USART1 now interrupts the sums. The two handlers share no data. TIMER2 (18 instructions) stays at 0. The image differs from keyfast in 7 bytes of adc_config.
+- Model (test_confirm_against_adc_sums, Line model with the TIMER2 and ADC interrupts every 11 and 55 us and preemption by the NVIC priorities of the image). keyfast with the confirmation 45, 55, 65 or 75 us before the sums: 2 bytes lost, not answered, both parsers in a frame of 257 or 258 bytes. Back at 115200 after the 200 ms commit window, 3 link requests, 0 replies, both parsers still in that frame. Change 10: 0 bytes lost and answered at every lead.
+- Rate (inference from the model). The loss hits bytes 4 to 8 in about 20 us of each 7 ms cycle, so about 0.3 % of loads at the model's speed. Seen on the devices: Portal 1 of 20, Ultra 0 of 20 (87ccd52e), Nova 0 of 20.
+- Not changed here. Both parsers take any length below 280 and had no timeout between bytes, so a frame broken another way (line noise) could still hold them for up to 279 host bytes. Change 11 closes that.
+
+Change 11, receive gap (MOD_RX_GAP, needs MOD_RECOVERY, src/protocol/usart_it.c)
+
+- No source to port. AYNThorOS/thor-gamepad-mcu (8b3df3f) receives by circular DMA and its decoders (legacy_decode, tgp_decode in src/proto.c) have no timeout. thor-gamepad.c only empties a full receive buffer that does not parse, on the host side. The change is written for this firmware.
+- USART1_IRQHandler notes mcu_time_ms of every received byte. When 2 ms or more passed since the last byte, it puts the legacy_rx decoder of the recovery layer (recovery_rx_restart) and McuProtocolMain (cmd_parse_state) back to the frame start before the byte goes in. The driver writes each frame at once, so a whole frame takes at most 1.7 ms at 115200 (20 bytes) and 0.2 ms at 1000000. Its requests are 40 ms or more apart. A 2 ms pause inside a frame therefore means lost bytes, and the next frame is read from its start. With ms steps the pause that resets is 1 to 2 ms.
+- Model (test_rx_gap, Line model at 115200 and at 1000000 with the CRC). 12 GET_VERSION frames per rate with 2 random bytes lost (seed 11), each followed 5 ms later by a whole one. adcirq: the loss of bytes 7 and 8 leaves the next request unanswered at both rates (1 of 12 each, length 0x0102 from bytes 9 and the next frame). adcirq-rxgap: all 12 next requests answered at both rates.
 
 Change 4, stick read (MOD_FAST_I2C, needs MOD_RECOVERY, src/i2c_kth/iic_fast.c)
 
@@ -1075,6 +1092,105 @@ grep "type 1 (EV_KEY)" /tmp/odin3-keyfast-buttons.txt | grep "value 1$" | sed -E
 echo "releases" | tee -a ~/odin3-keyfast.txt
 grep "type 1 (EV_KEY)" /tmp/odin3-keyfast-buttons.txt | grep "value 0$" | sed -E 's/.*\((BTN_[A-Z_]+)\).*/\1/' | sort | uniq -c | tee -a ~/odin3-keyfast.txt
 sudo dmesg | grep "frame rejected" | tail -n 1 | tee -a ~/odin3-keyfast.txt
+```
+
+17. Change 10 on keyfast (adcirq, 15750978) on the Portal, where the fault was seen, with the test module of armada-rsinput patch 1331 (5f39d49c). Flash as in step 16, then 40 back-to-back reloads 6 s apart with link_baud=1000000 frame_check=1. Prediction "fast link on 40 of 40 loads", 0 "no answer" and 0 "does not answer" lines, about 1000 reports/s after each load. The fault came on 1 of 20 Portal loads with keyfast and about 0.3 % of loads in the model, so 40 clean loads are weak evidence on their own, the model result is the main evidence. At the first surprise flash keyfast (836a418c) with the block of step 16 or the factory image with the back-out. The log is ~/odin3-adcirq-reloads.txt.
+
+```
+echo "=== copy the image to the Portal ==="
+scp mod/out/odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq.bin portal:/tmp/odin3-mod-adcirq.bin
+```
+
+```
+echo "=== on the Portal: stage (expect 5f39d49c..., 15750978...) ==="
+sha256sum ~/odin3-stage/rsinput-1331.ko /tmp/odin3-mod-adcirq.bin
+sudo install -m 0644 /tmp/odin3-mod-adcirq.bin /var/opt/odin3-mcu-update/rsinput-mcu-update.bin
+echo -n /var/opt/odin3-mcu-update | sudo tee /sys/module/firmware_class/parameters/path
+echo "=== load without link_baud and frame_check ==="
+ARGS=$(sed -E 's/(link_baud|frame_check)=[^ ]*//g' /var/lib/rsinput-gyro/module.args)
+sudo rmmod rsinput
+sudo insmod ~/odin3-stage/rsinput-1331.ko $ARGS mcu_update=1
+echo "=== bootloader, flash, probe ==="
+echo enter_bootloader | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+echo flash | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+echo probe | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+echo "=== 40 reloads with link_baud=1000000 frame_check=1, 6 s apart ==="
+LOG=~/odin3-adcirq-reloads.txt
+: > $LOG
+FAST=0
+for i in $(seq 1 40); do
+  BEFORE=$(sudo dmesg | grep -c "mcu link at 1000000")
+  sudo rmmod rsinput
+  sudo insmod ~/odin3-stage/rsinput-1331.ko $ARGS mcu_update=1 link_baud=1000000 frame_check=1
+  sleep 6
+  NEW=$(( $(sudo dmesg | grep -c "mcu link at 1000000") - BEFORE ))
+  [ "$NEW" -gt 0 ] && FAST=$((FAST + 1))
+  echo "load $i fast_link_lines=$NEW rate=$(cat /sys/bus/serial/devices/serial1-0/report_rate)" | tee -a $LOG
+done
+echo "fast link on $FAST of 40 loads" | tee -a $LOG
+echo "=== unanswered link lines and frame rejects since boot ==="
+sudo dmesg | grep -E "no answer at|does not answer|frame rejected" | tail -n 20 | tee -a $LOG
+echo "=== normal driver back ==="
+echo -n "" | sudo tee /sys/module/firmware_class/parameters/path
+sudo rmmod rsinput
+sudo modprobe rsinput
+sudo rm -f /run/rsinput-gyro.loaded
+sudo /var/lib/rsinput-gyro/swap.sh test
+sudo systemctl start rsinput-gyro-retry.timer
+```
+
+18. Changes 10 and 11 on keyfast (adcirq-rxgap, 2fae09cd) on the Portal, with the test module of armada-rsinput patch 1331 (5f39d49c). Flash as in step 17, then 100 back-to-back reloads 6 s apart with link_baud=1000000 frame_check=1, then a 60 s idle check and the rate. Prediction "fast link on 100 of 100 loads", 0 "no answer" and 0 "does not answer" lines, about 1000 reports/s, 0 key and 0 axis events in 60 s idle. At the first surprise flash keyfast (836a418c) with the block of step 16 or the factory image with the back-out. The log is ~/odin3-rxgap.txt.
+
+```
+echo "=== copy the image to the Portal ==="
+scp mod/out/odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap.bin portal:/tmp/odin3-mod-rxgap.bin
+```
+
+```
+echo "=== on the Portal: stage (expect 5f39d49c..., 2fae09cd...) ==="
+sha256sum ~/odin3-stage/rsinput-1331.ko /tmp/odin3-mod-rxgap.bin
+sudo install -m 0644 /tmp/odin3-mod-rxgap.bin /var/opt/odin3-mcu-update/rsinput-mcu-update.bin
+echo -n /var/opt/odin3-mcu-update | sudo tee /sys/module/firmware_class/parameters/path
+echo "=== load without link_baud and frame_check ==="
+ARGS=$(sed -E 's/(link_baud|frame_check)=[^ ]*//g' /var/lib/rsinput-gyro/module.args)
+sudo rmmod rsinput
+sudo insmod ~/odin3-stage/rsinput-1331.ko $ARGS mcu_update=1
+echo "=== bootloader, flash, probe ==="
+echo enter_bootloader | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+echo flash | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+echo probe | sudo tee /sys/bus/serial/devices/serial1-0/mcu_update
+sudo cat /sys/bus/serial/devices/serial1-0/mcu_update
+echo "=== 100 reloads with link_baud=1000000 frame_check=1, 6 s apart ==="
+LOG=~/odin3-rxgap.txt
+: > $LOG
+FAST=0
+for i in $(seq 1 100); do
+  BEFORE=$(sudo dmesg | grep -c "mcu link at 1000000")
+  sudo rmmod rsinput
+  sudo insmod ~/odin3-stage/rsinput-1331.ko $ARGS mcu_update=1 link_baud=1000000 frame_check=1
+  sleep 6
+  NEW=$(( $(sudo dmesg | grep -c "mcu link at 1000000") - BEFORE ))
+  [ "$NEW" -gt 0 ] && FAST=$((FAST + 1))
+  echo "load $i fast_link_lines=$NEW rate=$(cat /sys/bus/serial/devices/serial1-0/report_rate)" | tee -a $LOG
+done
+echo "fast link on $FAST of 100 loads" | tee -a $LOG
+echo "=== unanswered link lines and frame rejects since boot ==="
+sudo dmesg | grep -E "no answer at|does not answer|frame rejected" | tail -n 20 | tee -a $LOG
+echo "=== report rate 3 times (each read takes 1 s) ==="
+for i in 1 2 3; do cat /sys/bus/serial/devices/serial1-0/report_rate; done | tee -a $LOG
+echo "=== 60 s idle, nobody touches the device: key events, then axis events ==="
+DEV=/dev/input/$(grep -l "rsinput-gamepad/input0" /sys/class/input/event*/device/phys | head -n 1 | cut -d/ -f5)
+sudo timeout 60 evtest $DEV > /tmp/odin3-rxgap-idle.txt
+grep -c "type 1 (EV_KEY)" /tmp/odin3-rxgap-idle.txt | tee -a $LOG
+grep -c "type 3 (EV_ABS)" /tmp/odin3-rxgap-idle.txt | tee -a $LOG
+echo "=== normal driver back ==="
+echo -n "" | sudo tee /sys/module/firmware_class/parameters/path
+sudo rmmod rsinput
+sudo modprobe rsinput
+sudo rm -f /run/rsinput-gyro.loaded
+sudo /var/lib/rsinput-gyro/swap.sh test
+sudo systemctl start rsinput-gyro-retry.timer
 ```
 
 Back-out, after every step and at the first surprise. Reflash the factory image through the proven bootloader path. 0xE9 is handled by the recovery layer in the receive interrupt at every link rate, and the driver asks for 115200 before the step. If the modified application does not answer at all, its watchdog and failed-boot escalation put the bootloader in charge after 6 failed boots, enter_bootloader then reports that the bootloader already answers, and flash works the same way.

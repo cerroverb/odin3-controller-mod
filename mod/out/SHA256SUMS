@@ -15,6 +15,8 @@ ebe2515e5bcc4b7f421c63849ccb5fc3042fb109086fb68fa0365d05205cfb90  ./odin3-mod-re
 54c022c6774f003b41c6a1901a475a65ae66c4d902b7280cd1559de2c61a612e  ./odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync.bin
 87ccd52ec71fbf36a92112d24fb3aa8a96cc63d99857c5257792dd729610458d  ./odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc.bin
 48ab59851b644525de161514b476ccb2fef1eca62c7c75974c6ae1c602514747  ./odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap.bin
+15750978991091afe26a68548a8a29f8085bcf37356b6fedddc9f6cfd6f7e3dc  ./odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq.bin
+2fae09cdac74620102df273a544d881db58536ce33783eaa8050c01e466c57d4  ./odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap.bin
 836a418c61475d50fb2f89892700e3378c9ea22e4b9509ae7209cd91be0627ab  ./odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast.bin
 a69c274861a8ad0f4c868e406ad421c2586c331c50ca5783e58e120d1881bf1c  ./odin3-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-diag.bin
 7b74926d2c7d062fc7053deaf042c2e61f2ec876ebe7a0aa08bcb3b79837af26  ./odin3-mod-recovery-txdma-link-i2cdelay6.bin

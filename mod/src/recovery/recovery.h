@@ -17,6 +17,10 @@
 void recovery_reset_entry(void);
 /* Handles 0xE9 inside the interrupt, so a hung main loop can still be reflashed. */
 void recovery_rx_byte(uint8_t byte);
+#if MOD_RX_GAP
+/* Change 11: drops the frame the decoder is in. */
+void recovery_rx_restart(void);
+#endif
 void recovery_poll(void);
 /* Feeds only when the 1 ms time base moved, so a stopped time base still resets. */
 void recovery_feed_watchdog(void);

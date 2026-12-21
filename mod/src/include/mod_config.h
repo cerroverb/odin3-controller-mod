@@ -81,6 +81,16 @@
 #define MOD_KEY_FAST 0
 #endif
 
+/* Change 11: both receive parsers drop a frame that pauses for RX_GAP_MS (src/protocol/usart_it.c). */
+#ifndef MOD_RX_GAP
+#define MOD_RX_GAP 0
+#endif
+
+/* Change 10: the ADC interrupt below USART1, whose bytes it held back at 1000000 baud (src/drivers/adc_config.c). */
+#ifndef MOD_ADC_IRQ_LOW
+#define MOD_ADC_IRQ_LOW 0
+#endif
+
 /* The tests calibrate their timing on the device rate of the step 7 image e8f99940 (no floor, no reply pad). */
 #ifndef MOD_STEP7_REBUILD
 #define MOD_STEP7_REBUILD 0
@@ -88,6 +98,12 @@
 
 #if MOD_STEP7_REBUILD && (MOD_FRAME_CRC || !MOD_STICK_ASYNC)
 #error "MOD_STEP7_REBUILD rebuilds the change 7 image without the report CRC"
+#endif
+#if MOD_RX_GAP && !MOD_RECOVERY
+#error "MOD_RX_GAP restarts the frame decoder of the recovery layer (MOD_RECOVERY)"
+#endif
+#if MOD_ADC_IRQ_LOW && !MOD_LINK_SPEED
+#error "MOD_ADC_IRQ_LOW is for the faster link of change 3 (MOD_LINK_SPEED)"
 #endif
 #if MOD_TX_DMA && !MOD_RECOVERY
 #error "MOD_TX_DMA needs MOD_RECOVERY: no image without the recovery layer may be flashed"

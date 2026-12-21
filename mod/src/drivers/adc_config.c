@@ -1,6 +1,11 @@
 /* ADC for the stick channels PA6 (channel 6) and PB0 (channel 8), as adc_config() of the GD32E23x examples */
 #include "board.h"
 
+#if MOD_ADC_IRQ_LOW
+/* the ADC priority of AYNThorOS/thor-gamepad-mcu (docs/DESIGN.md, commit 8b3df3f), below its link interrupts */
+#define ADC_IRQ_PRIORITY_LOW 2U
+#endif
+
 void adc_config(void)
 {
     adc_special_function_config(ADC_SCAN_MODE, ENABLE);
@@ -17,6 +22,11 @@ void adc_config(void)
     adc_calibration_enable();
     adc_dma_mode_enable();
     adc_interrupt_enable(ADC_INT_EOC);
+#if MOD_ADC_IRQ_LOW
+    /* change 10: every 128th call sums both windows for about 30 us, which lost bytes at 1000000 baud */
+    nvic_irq_enable(ADC_CMP_IRQn, ADC_IRQ_PRIORITY_LOW);
+#else
     nvic_irq_enable(ADC_CMP_IRQn, 0U);
+#endif
     adc_software_trigger_enable(ADC_REGULAR_CHANNEL);
 }

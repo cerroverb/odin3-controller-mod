@@ -1,3 +1,30 @@
+diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/drivers/adc_config.c src/drivers/adc_config.c
+--- ../src/drivers/adc_config.c	2026-12-21 09:09:48.778070190 +0000
++++ src/drivers/adc_config.c	2026-12-21 13:08:04.280711624 +0000
+@@ -1,6 +1,11 @@
+ /* ADC for the stick channels PA6 (channel 6) and PB0 (channel 8), as adc_config() of the GD32E23x examples */
+ #include "board.h"
+ 
++#if MOD_ADC_IRQ_LOW
++/* the ADC priority of AYNThorOS/thor-gamepad-mcu (docs/DESIGN.md, commit 8b3df3f), below its link interrupts */
++#define ADC_IRQ_PRIORITY_LOW 2U
++#endif
++
+ void adc_config(void)
+ {
+     adc_special_function_config(ADC_SCAN_MODE, ENABLE);
+@@ -17,6 +22,11 @@
+     adc_calibration_enable();
+     adc_dma_mode_enable();
+     adc_interrupt_enable(ADC_INT_EOC);
++#if MOD_ADC_IRQ_LOW
++    /* change 10: every 128th call sums both windows for about 30 us, which lost bytes at 1000000 baud */
++    nvic_irq_enable(ADC_CMP_IRQn, ADC_IRQ_PRIORITY_LOW);
++#else
+     nvic_irq_enable(ADC_CMP_IRQn, 0U);
++#endif
+     adc_software_trigger_enable(ADC_REGULAR_CHANNEL);
+ }
 diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/drivers/fputc.c src/drivers/fputc.c
 --- ../src/drivers/fputc.c	2026-12-21 09:09:48.779741503 +0000
 +++ src/drivers/fputc.c	2026-12-21 09:09:48.762199574 +0000
@@ -538,8 +565,8 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +#endif
 diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/include/mod_config.h src/include/mod_config.h
 --- ../src/include/mod_config.h	1970-01-01 00:00:00.000000000 +0000
-+++ src/include/mod_config.h	2026-12-21 09:47:50.855016766 +0000
-@@ -0,0 +1,141 @@
++++ src/include/mod_config.h	2026-12-21 13:08:04.279335082 +0000
+@@ -0,0 +1,157 @@
 +/* All off builds the stock image byte for byte (mod/README.md). */
 +#ifndef MOD_CONFIG_H
 +#define MOD_CONFIG_H
@@ -623,6 +650,16 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +#define MOD_KEY_FAST 0
 +#endif
 +
++/* Change 11: both receive parsers drop a frame that pauses for RX_GAP_MS (src/protocol/usart_it.c). */
++#ifndef MOD_RX_GAP
++#define MOD_RX_GAP 0
++#endif
++
++/* Change 10: the ADC interrupt below USART1, whose bytes it held back at 1000000 baud (src/drivers/adc_config.c). */
++#ifndef MOD_ADC_IRQ_LOW
++#define MOD_ADC_IRQ_LOW 0
++#endif
++
 +/* The tests calibrate their timing on the device rate of the step 7 image e8f99940 (no floor, no reply pad). */
 +#ifndef MOD_STEP7_REBUILD
 +#define MOD_STEP7_REBUILD 0
@@ -630,6 +667,12 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +
 +#if MOD_STEP7_REBUILD && (MOD_FRAME_CRC || !MOD_STICK_ASYNC)
 +#error "MOD_STEP7_REBUILD rebuilds the change 7 image without the report CRC"
++#endif
++#if MOD_RX_GAP && !MOD_RECOVERY
++#error "MOD_RX_GAP restarts the frame decoder of the recovery layer (MOD_RECOVERY)"
++#endif
++#if MOD_ADC_IRQ_LOW && !MOD_LINK_SPEED
++#error "MOD_ADC_IRQ_LOW is for the faster link of change 3 (MOD_LINK_SPEED)"
 +#endif
 +#if MOD_TX_DMA && !MOD_RECOVERY
 +#error "MOD_TX_DMA needs MOD_RECOVERY: no image without the recovery layer may be flashed"
@@ -1048,8 +1091,8 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
  /* receive status of the last frame (comm_rx.status) */
 diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.*' -x 'key_fast.*' -x LICENSE ../src/protocol/usart_it.c src/protocol/usart_it.c
 --- ../src/protocol/usart_it.c	2026-12-19 15:45:14.035888949 +0000
-+++ src/protocol/usart_it.c	2026-12-20 02:45:42.469558574 +0000
-@@ -1,5 +1,12 @@
++++ src/protocol/usart_it.c	2026-12-21 13:08:04.281720685 +0000
+@@ -1,8 +1,22 @@
  #include "../drivers/gd32e23x.h"
  #include "../include/odin3_mcu.h"
 +#include "../include/mod_config.h"
@@ -1062,7 +1105,17 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
  
  #define ASCII_MASK 0x7f
  
-@@ -18,6 +25,17 @@
++#if MOD_RX_GAP
++#include "protocol.h"
++/* The driver writes a frame at once, a pause this long inside one means bytes were lost, at every rate. */
++#define RX_GAP_MS 2u
++static uint32_t rx_last_ms;
++#endif
++
+ unsigned char rx_debug_byte;    /* last byte received on the debug UART, echoed back */
+ 
+ void USART0_IRQHandler(void)
+@@ -18,6 +32,24 @@
  
  void USART1_IRQHandler(void)
  {
@@ -1075,6 +1128,13 @@ diff -ruN -x NOTES.md -x recovery -x link -x iic_fast.c -x diag -x 'stick_async.
 +        link_speed_line_check();
 +#endif
 +        byte = usart_data_receive(USART1);
++#if MOD_RX_GAP
++        if (mcu_time_ms - rx_last_ms >= RX_GAP_MS) {
++            recovery_rx_restart();
++            cmd_parse_state = 0;    /* PARSE_HEAD_1 */
++        }
++        rx_last_ms = mcu_time_ms;
++#endif
 +
 +#if MOD_RECOVERY
 +        recovery_rx_byte(byte);

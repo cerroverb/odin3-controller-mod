@@ -101,6 +101,8 @@ build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-diag "$LINK -DMOD_I2C_DE
 build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1" 1
 build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1" 1
 build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1 -DMOD_KEY_FAST=1" 1
+build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1 -DMOD_KEY_FAST=1 -DMOD_ADC_IRQ_LOW=1" 1
+build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1 -DMOD_KEY_FAST=1 -DMOD_ADC_IRQ_LOW=1 -DMOD_RX_GAP=1" 1
 rm -f out/*.bin
 for name in recovery recovery-txdma recovery-txdma-link recovery-txdma-link-fasti2c \
     recovery-txdma-link-i2cdelay7 recovery-txdma-link-i2cdelay6 recovery-txdma-link-i2cdelay5 \
@@ -112,7 +114,9 @@ for name in recovery recovery-txdma recovery-txdma-link recovery-txdma-link-fast
     recovery-txdma-link-i2cdelay5-quieti2c-linkquiet \
     recovery-txdma-link-i2cdelay5-quieti2c-stickasync recovery-txdma-link-i2cdelay5-quieti2c-stickasync-diag \
     recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap \
-    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast; do
+    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast \
+    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq \
+    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap; do
   cp work/$name/odin.bin out/odin3-mod-$name.bin
 done
 (cd out && sha256sum ./*.bin > SHA256SUMS)

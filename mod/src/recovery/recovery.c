@@ -152,6 +152,13 @@ void recovery_rx_byte(uint8_t byte)
         status_requested = 1;
 }
 
+#if MOD_RX_GAP
+void recovery_rx_restart(void)
+{
+    recovery_rx.state = 0;
+}
+#endif
+
 static void put_le32(uint8_t *out, uint32_t value)
 {
     out[0] = (uint8_t)value;
