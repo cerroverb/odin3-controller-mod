@@ -1,5 +1,4 @@
 WORKLOG.md
-.claude/
 *.bin
 /src/
 mod/src/*/*
