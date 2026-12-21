@@ -1,4 +1,4 @@
-Overlap scan of every file in this repository, 2026-12-21.
+Overlap scan of the patcher, the deltas, the tools, the docs and the mod's own sources, 2026-12-21. The decompile in src/, added later, reproduces the stock firmware on purpose and shares 143 runs with it, so it is outside this result.
 
 Command, run from the repository root with the stock file and Arm Compiler 6.18 (build 22) installed
 
