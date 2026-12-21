@@ -4,6 +4,8 @@ mod/work/
 mod/out/*
 !mod/out/SHA256SUMS
 build/obj/
+build/odin.axf
+build/odin.map
 patcher/out/
 __pycache__/
 .venv/
