@@ -20,11 +20,11 @@ echo "=== build the images from the stock file ==="
 python3 -I patcher/apply_patch.py mcuapp_firmware.bin
 ```
 
-Use odin3-controller-mod-crc-cap-keyfast.bin, the capped image that reports a button press or release at once. Emulator press latency median about 0.2 ms against 0.6 ms for crc-cap, tap tests on the Ultra clean. The others are crc-cap, the uncapped and the no-CRC variants. ~/rsinput.ko below is the armada-rsinput module for your kernel.
+Use odin3-controller-mod-crc-cap-keyfast-adcirq-rxgap.bin, the capped image that reports a button press or release at once. Emulator press latency median about 0.2 ms against 0.6 ms for crc-cap, tap tests on the Ultra clean. It also fixes a rare stuck fast link after a driver reload, 100 of 100 reloads on both devices. The others are crc-cap-keyfast, crc-cap, the uncapped and the no-CRC variants. ~/rsinput.ko below is the armada-rsinput module for your kernel.
 
 ```
 echo "=== stage the image ==="
-sudo install -D -m 0644 patcher/out/odin3-controller-mod-crc-cap-keyfast.bin /var/opt/odin3-controller-mod/rsinput-mcu-update.bin
+sudo install -D -m 0644 patcher/out/odin3-controller-mod-crc-cap-keyfast-adcirq-rxgap.bin /var/opt/odin3-controller-mod/rsinput-mcu-update.bin
 echo -n /var/opt/odin3-controller-mod | sudo tee /sys/module/firmware_class/parameters/path
 echo "=== flash ==="
 sudo rmmod rsinput

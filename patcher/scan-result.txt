@@ -5,8 +5,8 @@ Command, run from the repository root with the stock file and Arm Compiler 6.18 
 python3 -I patcher/scan_overlap.py mcuapp_firmware.bin --lib mc_2.l --lib mc_8.l --lib mc_p.l --lib mc_w.l --lib mf_2.l --lib mf_8.l --lib mf_p.l --lib mf_w.l --names patcher/scan-names.txt $(git ls-files)
 
 - Reference data. The stock mcuapp_firmware.bin (sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f) and the executable sections of every member of the eight microlib archives in lib/armlib of Arm Compiler 6.18.
-- Each file is scanned as raw bytes and as decoded hex dumps (16 or more spaced hex bytes, or 32 or more hex digits in a row). The four deltas are also scanned as a whole and their literal data on its own.
-- Result. 0 runs of 16 or more bytes shared with the stock image or with microlib code. The literal data of all four deltas (see the scan output) has 0 such runs. make_delta.py copies every run of 8 or more bytes that the stock image also holds, so its literal data cannot hold one.
+- Each file is scanned as raw bytes and as decoded hex dumps (16 or more spaced hex bytes, or 32 or more hex digits in a row). The five deltas are also scanned as a whole and their literal data on its own.
+- Result. 0 runs of 16 or more bytes shared with the stock image or with microlib code. The literal data of all five deltas (see the scan output) has 0 such runs. make_delta.py copies every run of 8 or more bytes that the stock image also holds, so its literal data cannot hold one.
 - 51 runs lie inside the 11 identifiers of scan-names.txt and are listed as names, not counted. They are the names of stock functions and of the two stick bus objects. The stock image holds the same texts as debug strings (the function names its log lines print). The mod's own source calls these functions and objects by name, and the docs name them.
 
 What was removed from the published files to reach this result
